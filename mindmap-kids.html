@@ -1,0 +1,1953 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Карта мыслей — ментальные карты для детей</title>
+<style>
+  :root{
+    --ink:#1e293b;
+    --paper:#ffffff;
+    --shadow:0 3px 0 rgba(15,23,42,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:"Comic Sans MS","Segoe UI",system-ui,-apple-system,sans-serif;
+    color:var(--ink);
+    background:#eef6ff;
+    overflow:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ---------- header ---------- */
+  header{
+    height:62px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:0 14px;
+    background:linear-gradient(90deg,#3b82f6,#8b5cf6 55%,#ec4899);
+    color:#fff;
+    box-shadow:0 2px 8px rgba(30,41,59,.25);
+    position:relative;
+    z-index:30;
+  }
+  header .logo{font-size:24px}
+  header h1{font-size:19px;font-weight:700;letter-spacing:.3px;white-space:nowrap}
+  header .sub{font-size:12px;opacity:.85;margin-top:1px}
+  header .spacer{flex:1}
+  .btn{
+    border:none;
+    border-radius:999px;
+    padding:9px 14px;
+    font-family:inherit;
+    font-size:14px;
+    font-weight:700;
+    cursor:pointer;
+    background:#fff;
+    color:#1e293b;
+    box-shadow:var(--shadow);
+    transition:transform .1s, box-shadow .1s;
+    white-space:nowrap;
+  }
+  .btn:hover{transform:translateY(-1px)}
+  .btn:active{transform:translateY(1px);box-shadow:0 1px 0 rgba(15,23,42,.12)}
+  .btn.ghost{background:rgba(255,255,255,.18);color:#fff;box-shadow:none}
+  .btn.ghost:hover{background:rgba(255,255,255,.3)}
+
+  /* ---------- layout ---------- */
+  main{position:absolute;inset:62px 0 0 0}
+  #wrap{
+    position:absolute;
+    inset:0;
+    overflow:hidden;
+    cursor:grab;
+    background-color:#f8fbff;
+    background-image:radial-gradient(#cfe3ff 1.6px, transparent 1.6px);
+    background-size:26px 26px;
+  }
+  #wrap.grabbing{cursor:grabbing}
+  #world{
+    position:absolute;
+    left:50%;
+    top:50%;
+    width:0;
+    height:0;
+    transform-origin:0 0;
+  }
+  #links{
+    position:absolute;
+    left:-4000px;
+    top:-4000px;
+    width:8000px;
+    height:8000px;
+    overflow:visible;
+    pointer-events:none;
+  }
+  #nodes{position:absolute;left:0;top:0}
+
+  /* ---------- nodes ---------- */
+  .node{
+    position:absolute;
+    transform:translate(-50%,-50%);
+    padding:9px 15px;
+    border-radius:999px;
+    background:var(--bg,#fff);
+    color:var(--c,#334155);
+    border:2.5px solid var(--c,#334155);
+    font-weight:600;
+    font-size:14px;
+    max-width:176px;
+    text-align:center;
+    line-height:1.3;
+    cursor:pointer;
+    user-select:none;
+    box-shadow:var(--shadow);
+    transition:outline-color .12s, transform .12s;
+    word-wrap:break-word;
+  }
+  .node:hover{transform:translate(-50%,-50%) scale(1.04)}
+  .node.d1{
+    background:var(--c);
+    color:#fff;
+    font-size:16px;
+    font-weight:700;
+    padding:10px 17px;
+  }
+  .node.root{
+    background:#334155;
+    color:#fff;
+    border-color:#1e293b;
+    font-size:18px;
+    font-weight:700;
+    padding:13px 22px;
+    max-width:320px;
+    border-radius:24px;
+  }
+  .node.sel{
+    outline:3.5px solid #f59e0b;
+    outline-offset:3px;
+    z-index:5;
+  }
+  .node .badge{
+    position:absolute;
+    top:-9px;
+    right:-9px;
+    background:#1e293b;
+    color:#fff;
+    font-size:11px;
+    font-weight:700;
+    border-radius:999px;
+    padding:2px 7px;
+    box-shadow:0 2px 4px rgba(15,23,42,.3);
+  }
+
+  /* ---------- toolbar on selected node ---------- */
+  #toolbar{
+    position:absolute;
+    display:flex;
+    gap:6px;
+    padding:6px;
+    background:#fff;
+    border-radius:16px;
+    box-shadow:0 6px 18px rgba(30,41,59,.22);
+    z-index:20;
+    border:2px solid #e2e8f0;
+  }
+  #toolbar[hidden]{display:none}
+  #toolbar button{
+    border:none;
+    background:#f1f5f9;
+    border-radius:10px;
+    min-width:52px;
+    padding:6px 8px 5px;
+    font-family:inherit;
+    font-size:18px;
+    cursor:pointer;
+    line-height:1;
+    transition:background .12s, transform .1s;
+  }
+  #toolbar button small{display:block;font-size:10px;font-weight:700;color:#475569;margin-top:3px}
+  #toolbar button:hover{background:#e2e8f0;transform:translateY(-1px)}
+  #toolbar button.danger:hover{background:#fee2e2}
+
+  /* ---------- chips ---------- */
+  .chip{
+    position:absolute;
+    background:#fff;
+    border:2px solid #e2e8f0;
+    border-radius:16px;
+    padding:10px 14px;
+    box-shadow:0 6px 16px rgba(30,41,59,.14);
+    z-index:15;
+    font-size:14px;
+    font-weight:600;
+    max-width:340px;
+  }
+  #taskChip{left:14px;bottom:14px}
+  #taskChip .hint{
+    display:block;
+    font-weight:500;
+    font-size:13px;
+    color:#475569;
+    margin-top:6px;
+    line-height:1.35;
+  }
+  #taskChip .x{
+    position:absolute;
+    top:-10px;
+    right:-10px;
+    width:26px;height:26px;
+    border-radius:50%;
+    border:2px solid #e2e8f0;
+    background:#fff;
+    cursor:pointer;
+    font-size:13px;
+    font-weight:700;
+    color:#64748b;
+  }
+  #countChip{right:14px;bottom:176px;font-size:15px}
+  #zoomBox{
+    position:absolute;
+    right:14px;
+    bottom:14px;
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+    z-index:15;
+  }
+  #zoomBox button{
+    width:44px;height:44px;
+    border-radius:14px;
+    border:2px solid #e2e8f0;
+    background:#fff;
+    font-size:19px;
+    font-weight:700;
+    cursor:pointer;
+    box-shadow:var(--shadow);
+    font-family:inherit;
+  }
+  #zoomBox button:hover{background:#f1f5f9}
+
+  /* ---------- tasks sidebar ---------- */
+  #backdrop{
+    position:absolute;
+    inset:0;
+    background:rgba(15,23,42,.35);
+    z-index:39;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .18s;
+  }
+  #backdrop.on{opacity:1;pointer-events:auto}
+  #side{
+    position:absolute;
+    top:0;
+    left:0;
+    bottom:0;
+    width:340px;
+    max-width:88vw;
+    background:#f8fafc;
+    z-index:40;
+    transform:translateX(-105%);
+    transition:transform .22s ease;
+    box-shadow:6px 0 24px rgba(15,23,42,.2);
+    display:flex;
+    flex-direction:column;
+  }
+  #side.on{transform:none}
+  #side .side-head{
+    padding:18px 18px 12px;
+    background:linear-gradient(90deg,#3b82f6,#8b5cf6);
+    color:#fff;
+  }
+  #side .side-head h2{font-size:19px}
+  #side .side-head p{font-size:13px;opacity:.9;margin-top:4px;line-height:1.35}
+  #side .close{
+    position:absolute;
+    top:12px;right:12px;
+    width:32px;height:32px;
+    border-radius:50%;
+    border:none;
+    background:rgba(255,255,255,.25);
+    color:#fff;
+    font-size:16px;
+    cursor:pointer;
+    font-weight:700;
+  }
+  #taskList{overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+  .task-head{
+    font-size:12.5px;
+    font-weight:800;
+    color:#8b5cf6;
+    text-transform:uppercase;
+    letter-spacing:.6px;
+    margin-top:6px;
+  }
+  .task-head:first-child{margin-top:0}
+  .side-link{
+    display:block;
+    margin-top:9px;
+    color:#fff;
+    background:rgba(255,255,255,.22);
+    padding:8px 11px;
+    border-radius:11px;
+    font-size:13px;
+    font-weight:700;
+    text-decoration:none;
+    text-align:center;
+  }
+  .side-link:hover{background:rgba(255,255,255,.35)}
+
+  /* ---------- library panel ---------- */
+  #libPanel{
+    position:absolute;
+    top:0;
+    left:0;
+    bottom:0;
+    width:350px;
+    max-width:90vw;
+    background:#f8fafc;
+    z-index:41;
+    transform:translateX(-105%);
+    transition:transform .22s ease;
+    box-shadow:6px 0 24px rgba(15,23,42,.2);
+    display:flex;
+    flex-direction:column;
+  }
+  #libPanel.on{transform:none}
+  #libPanel .lib-head{background:linear-gradient(90deg,#0ea5e9,#8b5cf6)}
+  .lib-actions{padding:13px 14px 6px;display:flex;flex-direction:column;gap:8px;border-bottom:2px solid #e2e8f0}
+  .lib-row{display:flex;gap:8px}
+  .lib-row .btn{flex:1}
+  .btn.lib-primary{background:#3b82f6;color:#fff}
+  #libList{overflow:auto;padding:12px 14px 16px;display:flex;flex-direction:column;gap:9px}
+  .lib-empty{
+    font-size:13.5px;
+    color:#64748b;
+    line-height:1.5;
+    background:#fff;
+    border:2px dashed #cbd5e1;
+    border-radius:14px;
+    padding:16px 14px;
+    text-align:center;
+  }
+  .lib-item{
+    background:#fff;
+    border:2px solid #e2e8f0;
+    border-radius:14px;
+    padding:10px 12px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    cursor:pointer;
+    transition:border-color .12s, transform .1s;
+  }
+  .lib-item:hover{border-color:#93c5fd;transform:translateY(-1px)}
+  .lib-item.cur{border-color:#3b82f6;background:#eff6ff}
+  .li-main{flex:1;min-width:0}
+  .li-name{display:block;font-size:14.5px;font-weight:800;color:#1e293b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .li-meta{display:block;font-size:12px;color:#64748b;margin-top:2px}
+  .li-btns{display:flex;gap:5px}
+  .li-btns button{
+    width:32px;height:32px;
+    border:none;
+    background:#f1f5f9;
+    border-radius:9px;
+    cursor:pointer;
+    font-size:14px;
+  }
+  .li-btns button:hover{background:#e2e8f0}
+  .task-card{
+    background:#fff;
+    border:2px solid #e2e8f0;
+    border-radius:16px;
+    padding:13px 14px;
+    cursor:pointer;
+    transition:transform .12s, border-color .12s, box-shadow .12s;
+    text-align:left;
+    font-family:inherit;
+  }
+  .task-card:hover{transform:translateY(-2px);border-color:#93c5fd;box-shadow:0 6px 14px rgba(30,41,59,.12)}
+  .task-card.active{border-color:#3b82f6;background:#eff6ff}
+  .task-card .t{font-size:16px;font-weight:700;margin-bottom:3px}
+  .task-card .d{font-size:13px;color:#64748b;line-height:1.35}
+  .task-card .goal{font-size:12px;color:#8b5cf6;font-weight:700;margin-top:6px}
+
+  /* ---------- modal ---------- */
+  #modal{
+    position:absolute;
+    inset:0;
+    z-index:60;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:rgba(15,23,42,.45);
+    padding:20px;
+  }
+  #modal[hidden]{display:none}
+  .modal-box{
+    background:#fff;
+    border-radius:22px;
+    padding:24px;
+    width:min(460px,100%);
+    box-shadow:0 20px 50px rgba(15,23,42,.35);
+    max-height:86vh;
+    overflow:auto;
+  }
+  .modal-box h2{font-size:20px;margin-bottom:12px}
+  .modal-box h3{font-size:15px;margin:14px 0 6px;color:#3b82f6}
+  .modal-box p, .modal-box li{font-size:14.5px;line-height:1.5;color:#334155}
+  .modal-box ol,.modal-box ul{padding-left:20px;margin:6px 0}
+  .modal-box li{margin:5px 0}
+  .modal-box .msg{font-size:15.5px;line-height:1.5;margin-bottom:6px}
+  .modal-box input[type=text]{
+    width:100%;
+    font-family:inherit;
+    font-size:17px;
+    padding:13px 15px;
+    border:2.5px solid #cbd5e1;
+    border-radius:14px;
+    margin:10px 0 4px;
+    outline:none;
+  }
+  .modal-box input[type=text]:focus{border-color:#3b82f6}
+  .modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
+  .modal-actions .btn.primary{background:#3b82f6;color:#fff}
+  .modal-actions .btn.warn{background:#ef4444;color:#fff}
+
+  /* ---------- toast & confetti ---------- */
+  #toast{
+    position:absolute;
+    top:80px;
+    left:50%;
+    transform:translateX(-50%) translateY(-16px);
+    background:#1e293b;
+    color:#fff;
+    padding:13px 22px;
+    border-radius:999px;
+    font-size:16px;
+    font-weight:700;
+    z-index:70;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .25s, transform .25s;
+    box-shadow:0 10px 26px rgba(15,23,42,.35);
+    text-align:center;
+    max-width:90vw;
+  }
+  #toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+  .conf{
+    position:fixed;
+    top:-40px;
+    font-size:26px;
+    pointer-events:none;
+    z-index:80;
+    animation:fall 2.6s linear forwards;
+  }
+  @keyframes fall{
+    to{transform:translateY(115vh) rotate(700deg);opacity:0}
+  }
+
+  /* ---------- cards panel (project data) ---------- */
+  .cards-tab{
+    position:absolute;
+    right:0;
+    top:130px;
+    z-index:25;
+    border:none;
+    border-radius:14px 0 0 14px;
+    background:linear-gradient(180deg,#3b82f6,#8b5cf6);
+    color:#fff;
+    font-family:inherit;
+    font-size:15px;
+    font-weight:700;
+    padding:14px 10px;
+    cursor:pointer;
+    box-shadow:-4px 4px 12px rgba(30,41,59,.25);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:6px;
+    line-height:1;
+  }
+  .cards-tab .ct-label{writing-mode:vertical-rl;font-size:12px;letter-spacing:1px}
+  .cards-tab .ct-count{
+    background:rgba(255,255,255,.28);
+    border-radius:999px;
+    padding:3px 6px;
+    font-size:11px;
+  }
+  .cards-tab[hidden]{display:none}
+  #cardsPanel{
+    position:absolute;
+    right:0;
+    top:0;
+    bottom:0;
+    width:min(350px,92vw);
+    background:#f8fafc;
+    border-left:3px solid #e2e8f0;
+    box-shadow:-10px 0 26px rgba(15,23,42,.18);
+    z-index:26;
+    transform:translateX(106%);
+    transition:transform .22s ease;
+    display:flex;
+    flex-direction:column;
+  }
+  #cardsPanel.on{transform:none}
+  .cards-head{
+    padding:15px 16px;
+    background:linear-gradient(90deg,#8b5cf6,#ec4899);
+    color:#fff;
+    font-size:17px;
+    font-weight:700;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+  }
+  .cards-head button{
+    width:30px;height:30px;
+    border-radius:50%;
+    border:none;
+    background:rgba(255,255,255,.25);
+    color:#fff;
+    font-size:14px;
+    font-weight:700;
+    cursor:pointer;
+  }
+  .cards-sub{
+    padding:10px 14px;
+    font-size:13px;
+    color:#475569;
+    background:#eef2ff;
+    border-bottom:2px solid #e2e8f0;
+    line-height:1.4;
+  }
+  #cardsBody{overflow:auto;padding:12px;display:flex;flex-direction:column;gap:9px}
+  .cgroup{
+    font-size:12.5px;
+    font-weight:800;
+    color:#8b5cf6;
+    text-transform:uppercase;
+    letter-spacing:.6px;
+    margin-top:6px;
+  }
+  .cgroup:first-child{margin-top:0}
+  .ccard{
+    background:#fff;
+    border:2px solid #e2e8f0;
+    border-radius:14px;
+    padding:10px 12px;
+    cursor:pointer;
+    text-align:left;
+    font-family:inherit;
+    transition:transform .1s, border-color .12s, opacity .2s;
+    position:relative;
+  }
+  .ccard:hover{transform:translateY(-2px);border-color:#a78bfa;box-shadow:0 5px 12px rgba(30,41,59,.1)}
+  .ccard:active{transform:translateY(0)}
+  .ccard .cc-name{font-size:14.5px;font-weight:800;color:#1e293b;line-height:1.25;display:block;padding-right:22px}
+  .ccard .cc-key{position:absolute;top:8px;right:10px;font-size:13px}
+  .ccard .cc-kind{font-size:12.5px;color:#8b5cf6;font-weight:700;margin-top:2px}
+  .ccard .cc-fact{
+    font-size:12.5px;
+    color:#475569;
+    line-height:1.35;
+    margin-top:5px;
+    display:-webkit-box;
+    -webkit-line-clamp:2;
+    -webkit-box-orient:vertical;
+    overflow:hidden;
+  }
+  .ccard .cc-fact b{color:#b45309}
+  .ccard.done{opacity:.5;border-color:#bbf7d0;background:#f0fdf4}
+  .ccard.done::after{
+    content:"✓ на карте";
+    position:absolute;
+    bottom:8px;
+    right:10px;
+    font-size:11px;
+    font-weight:800;
+    color:#16a34a;
+  }
+  .ccard.done .cc-fact{-webkit-line-clamp:1;padding-right:78px}
+  #wrap.cards-open #zoomBox,
+  #wrap.cards-open #countChip{right:366px}
+  #zoomBox,#countChip{transition:right .22s ease}
+
+  @media (max-width:640px){
+    header h1{font-size:16px}
+    header .sub{display:none}
+    .btn{padding:8px 10px;font-size:13px}
+    #taskChip{max-width:calc(100vw - 90px)}
+  }
+  @media print{
+    header,#side,#libPanel,#backdrop,#toolbar,#zoomBox,#countChip,.modal-actions,.cards-tab,#cardsPanel{display:none!important}
+    main{inset:0}
+    #wrap{background:#fff}
+    body{overflow:visible}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="logo">🗺️</span>
+  <div>
+    <h1>Карта мыслей</h1>
+    <div class="sub">Ментальные карты для юных мыслителей</div>
+  </div>
+  <div class="spacer"></div>
+  <button class="btn ghost" id="btnTasks">📋 Задания</button>
+  <button class="btn ghost" id="btnLib">📚 Карты</button>
+  <button class="btn ghost" id="btnHelp">❓ Как строить</button>
+  <button class="btn ghost" id="btnPrint">🖨️</button>
+  <button class="btn ghost" id="btnNew">🆕 Новая</button>
+</header>
+
+<main>
+  <div id="wrap">
+    <div id="world">
+      <svg id="links"></svg>
+      <div id="nodes"></div>
+    </div>
+
+    <div id="toolbar" hidden>
+      <button data-act="add">➕<small>Ветка</small></button>
+      <button data-act="edit">✏️<small>Изменить</small></button>
+      <button data-act="collapse" id="btnCollapse">🔻<small>Свернуть</small></button>
+      <button data-act="del" class="danger" id="btnDel">🗑️<small>Удалить</small></button>
+    </div>
+
+    <div class="chip" id="taskChip" hidden>
+      <button class="x" id="taskChipX" title="Скрыть">✕</button>
+      <span id="taskChipTitle"></span>
+      <span class="hint" id="taskChipHint"></span>
+    </div>
+
+    <div class="chip" id="countChip">💡 Идей: 0</div>
+
+    <div id="zoomBox">
+      <button id="zoomIn" title="Ближе">➕</button>
+      <button id="zoomFit" title="Вместить">⌂</button>
+      <button id="zoomOut" title="Дальше">➖</button>
+    </div>
+  </div>
+
+  <button id="cardsTab" class="cards-tab" hidden>📚<span class="ct-label">Карточки</span><span class="ct-count" id="cardsCount"></span></button>
+  <div id="cardsPanel">
+    <div class="cards-head">
+      <span>📚 Карточки мест</span>
+      <button id="cardsClose" title="Свернуть">✕</button>
+    </div>
+    <div class="cards-sub" id="cardsSub"></div>
+    <div id="cardsBody"></div>
+  </div>
+
+  <div id="backdrop"></div>
+  <aside id="side">
+    <div class="side-head">
+      <button class="close" id="sideClose">✕</button>
+      <h2>📋 Задания</h2>
+      <p>Выбери задание — и вперёд! Сначала — карты по материалам твоего проекта AttractionsNN.</p>
+      <a class="side-link" href="https://artignat2000.github.io/AttractionsNN/" target="_blank" rel="noopener">Открыть презентацию «Нижний Новгород» →</a>
+    </div>
+    <div id="taskList"></div>
+  </aside>
+
+  <aside id="libPanel">
+    <div class="side-head lib-head">
+      <button class="close" id="libClose">✕</button>
+      <h2>📚 Мои карты</h2>
+      <p>Сохрани карту, чтобы вернуться к ней позже — или забери её файлом.</p>
+    </div>
+    <div class="lib-actions">
+      <button class="btn lib-primary" id="libSave">💾 Сохранить карту</button>
+      <div class="lib-row">
+        <button class="btn" id="libExport">⬇️ Файлом</button>
+        <button class="btn" id="libImport">⬆️ Из файла</button>
+      </div>
+    </div>
+    <div id="libList"></div>
+    <input type="file" id="fileInput" accept=".json,application/json" hidden>
+  </aside>
+</main>
+
+<div id="modal" hidden>
+  <div class="modal-box">
+    <h2 id="modalTitle"></h2>
+    <div id="modalBody"></div>
+    <div class="modal-actions">
+      <button class="btn" id="modalCancel">Отмена</button>
+      <button class="btn primary" id="modalOk">Готово</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+
+/* ================= data ================= */
+const PALETTE = ['#ef4444','#f97316','#10b981','#3b82f6','#a855f7','#ec4899'];
+const RADII   = [0, 260, 560, 870, 1180];
+function baseR(d){
+  if (d < RADII.length) return RADII[d];
+  return RADII[RADII.length - 1] + 230 * (d - RADII.length + 1);
+}
+const OFF     = 4000; // svg coordinate offset
+
+/* Данные проекта AttractionsNN (github.com/ArtIgnat2000/AttractionsNN):
+   27 достопримечательностей, маршрут из 6 зон, 4 признака. */
+const NN_ZONES=["Вокруг Кремля","Большая Покровская","Старые улочки","Стрелка и Заречная часть","Зелёные места","Автозавод и Сормово"];
+const NN_SIGNS=[{"t":"С историей","x":"У каждого места есть своя история: кто его построил и зачем."},{"t":"Красивое","x":"Сюда приходят смотреть, гулять и фотографировать."},{"t":"Интересное","x":"Здесь есть что рассказать: удивительные факты и тайны."},{"t":"Любимое","x":"Жители города гордятся этими местами и берегут их."}];
+const NN_SIGHTS=[{"n":"Нижегородский кремль","z":"Вокруг Кремля","k":"сердце города","h":"Древняя крепость над Волгой и Окой: стены и 13 башен из красного кирпича.","w":"В 2021 году Нижнему Новгороду исполнилось 800 лет!","key":true},{"n":"Художественный музей","z":"Вокруг Кремля","k":"гигантская картина","h":"Картина размером 6 на 7 метров!","w":"Размер «Воззвания Минина» — почти 7 на 6 метров","key":false},{"n":"Площадь Минина и Пожарского","z":"Вокруг Кремля","k":"главная площадь","h":"Главная площадь города у самых стен кремля.","w":"Напротив кремля здесь стоит памятник Кузьме Минину!","key":false},{"n":"Памятник Минину и Пожарскому","z":"Вокруг Кремля","k":"герои 1612 года","h":"Минин и Пожарский собрали народное ополчение, чтобы освободить Москву.","w":"В Москве на Красной площади стоит похожий памятник, только больше!","key":true},{"n":"Усадьба Рукавишниковых","z":"Вокруг Кремля","k":"голубой дворец","h":"Голубой дворец с каменными людьми на фасаде.","w":"Атланты будто держат балкон","key":true},{"n":"Чкаловская лестница","z":"Вокруг Кремля","k":"лестница на высоком береге Волги","h":"Огромная лестница спускается от памятника Чкалову к Нижневолжской набережной.","w":"Сверху её пролёты складываются в восьмёрку!","key":true},{"n":"Домик Петра Первого","z":"Вокруг Кремля","k":"дом с историей","h":"По преданию, здесь останавливался Пётр Первый.","w":"Рядом лавочка с видом на кремль","key":false},{"n":"Рождественская улица","z":"Вокруг Кремля","k":"историческая улица","h":"Купеческие дома и нарядный собор с пятью куполами.","w":"Дом с башенкой называется Блиновский пассаж","key":true},{"n":"Большая Покровская улица","z":"Большая Покровская","k":"нижегородский Арбат","h":"Главная пешеходная улица: театры, скульптуры и огоньки фонарей.","w":"В конце улицы видны красные башни кремля!","key":true},{"n":"Театр драмы им. Горького","z":"Большая Покровская","k":"театр-дворец","h":"Нарядное здание в духе старинных дворцов на Большой Покровской.","w":"Здесь сыграли все пьесы Максима Горького!","key":false},{"n":"Здание Госбанка","z":"Большая Покровская","k":"сказочный замок","h":"Кирпичный замок с башнями у конца Большой Покровской.","w":"Построен к 300-летию дома Романовых, а банк здесь работает до сих пор!","key":false},{"n":"Нижегородский театр кукол","z":"Большая Покровская","k":"академический театр кукол","h":"Один из двух академических кукольных театров всей России.","w":"Куклы из здешней мастерской ездили на выставки в Брюссель и Нью-Йорк!","key":false},{"n":"Палаты Афанасия Олисова","z":"Старые улочки","k":"купеческий особняк XVII века","h":"Каменный особняк в стиле русского узорочья на Ильинской горе.","w":"Напротив стоит Успенская церковь — её тоже построил Олисов!","key":false},{"n":"Домик Каширина","z":"Старые улочки","k":"музей детства","h":"Красный домик, где жил маленький Горький.","w":"По этим воспоминаниям Горький написал повесть «Детство»","key":false},{"n":"Серобусыгинский квартал","z":"Старые улочки","k":"дом-гигант","h":"Целый квартал соединённых домов!","w":"В доме 59 подъездов и гигантская арка","key":false},{"n":"Печерский монастырь","z":"Старые улочки","k":"белокаменный монастырь","h":"Белый монастырь с зелёными куполами.","w":"Колокольня слегка наклонена","key":false},{"n":"Пакгаузы","z":"Стрелка и Заречная часть","k":"зеркальные арки на Стрелке","h":"Металлические арки с зеркальными стенами.","w":"Издалека кажется, что внутри пусто — из-за зеркал","key":true},{"n":"Собор Александра Невского","z":"Стрелка и Заречная часть","k":"собор на Стрелке","h":"Жёлтый собор с тёмными шатрами и золотыми куполами там, где сливаются Ока и Волга.","w":"Построен в 1868 году в память о визите императора Александра II!","key":true},{"n":"Стадион «Нижний Новгород»","z":"Стрелка и Заречная часть","k":"арена чемпионата мира 2018","h":"Большой стадион на Стрелке, построенный к ЧМ-2018.","w":"Трибуны стадиона вмещают 45 000 зрителей!","key":true},{"n":"Нижегородская ярмарка","z":"Стрелка и Заречная часть","k":"главная ярмарка России","h":"Самая большая ярмарка России: сюда съезжались купцы со всей страны.","w":"В 1896 году здесь прошла Всероссийская промышленная выставка!","key":true},{"n":"Гребной канал","z":"Стрелка и Заречная часть","k":"прогулка у воды","h":"По набережной приятно гулять пешком и кататься на велосипеде.","w":"Найди на рисунке канатную дорогу, трамплин и колесо обозрения!","key":true},{"n":"Нижегородский цирк","z":"Стрелка и Заречная часть","k":"арена с 1883 года","h":"Цирк с двумя манежами, собственной конюшней и ветеринарной клиникой.","w":"После реконструкции зал вмещает 2000 зрителей!","key":false},{"n":"Музей паровозов","z":"Стрелка и Заречная часть","k":"музей под открытым небом","h":"Старинные паровозы на настоящей железнодорожной станции.","w":"Станция открылась в 1862 году и стала пятой в России!","key":false},{"n":"Парк «Швейцария»","z":"Зелёные места","k":"парк на склоне Оки","h":"Парк на склоне Оки, похожий на Альпы.","w":"Гимназисты назвали парк Швейцарией из-за холмов, как в Альпах","key":true},{"n":"Щёлковский хутор","z":"Зелёные места","k":"музей под открытым небом","h":"Старинные деревянные дома в зелёном парке.","w":"Здесь церковь, которой больше 350 лет","key":false},{"n":"Музей истории ГАЗ","z":"Автозавод и Сормово","k":"музей автозавода","h":"Музей о том, как построили Горьковский автомобильный завод.","w":"Здесь стоят автомобили тридцатых годов — в рабочем состоянии!","key":false},{"n":"Спасо-Преображенский собор","z":"Автозавод и Сормово","k":"«Копеечный» собор в Сормове","h":"Огромный собор в Сормове, который построили на пожертвования рабочих.","w":"Его называют «Копеечным»: строили по копейке с каждого рубля!","key":false}];
+
+const TASKS = [
+  { id:'nn-skeleton', emoji:'🗺', title:'Карта города',
+    desc:'Раздели достопримечательности Нижнего на маршруты-зоны.',
+    root:'Достопримечательности Нижнего Новгорода', goal:6,
+    hint:'В проекте маршрут из 6 частей: Вокруг Кремля · Большая Покровская · Старые улочки · Стрелка и Заречная часть · Зелёные места · Автозавод и Сормово. Сделай по ветке на каждую часть!',
+    starters:[] },
+  { id:'nn-fill', emoji:'🏛', title:'Наполняем карту местами',
+    desc:'Распредели 27 достопримечательностей по маршрутам.',
+    root:'Достопримечательности Нижнего Новгорода', goal:27, metric:'sights', cards:'zone',
+    hint:'Открой карточки 📚 справа: читай факт про место и нажимай на карточку — место встанет в свою ветку-маршрут. Цель: 27 из 27!',
+    starters:NN_ZONES.slice() },
+  { id:'nn-signs', emoji:'🌟', title:'Признаки мест',
+    desc:'Решай, к какому признаку относится каждое место.',
+    root:'Что я запомнил о местах', goal:10, metric:'sights', cards:'sign',
+    hint:'Сначала выбери ветку-признак («С историей», «Красивое», «Интересное», «Любимое»), потом жми на карточку справа — место попадёт под признак.',
+    starters:NN_SIGNS.map(s => s.t) },
+  { id:'storm', emoji:'🌪', title:'Мозговой шторм',
+    desc:'Придумай как можно больше идей — без фильтров!',
+    root:'Как сделать перемену весёлой?', goal:8,
+    hint:'Не отбраковывай идеи! Сначала пиши всё, что приходит в голову, потом выбирай лучшие.',
+    starters:[] },
+  { id:'story', emoji:'📖', title:'Придумай рассказ',
+    desc:'Сложи историю из веток: от героя до финала.',
+    root:'Мой рассказ', goal:10,
+    hint:'Каждая большая ветка — часть истории. Добавляй детали ветками поменьше.',
+    starters:['Герой','Место','Проблема','Решение','Финал'] },
+  { id:'groups', emoji:'🐾', title:'Разложи по группам',
+    desc:'Научись объединять идеи в группы — это порядок в голове.',
+    root:'Животные', goal:12,
+    hint:'В каждую ветку записывай животных, которые подходят. Группы помогают не запутаться!',
+    starters:['Где живут','Что едят','Как выглядят'] },
+  { id:'proscons', emoji:'⚖️', title:'За и против',
+    desc:'Взвесь решение с двух сторон.',
+    root:'Домашний питомец', goal:8,
+    hint:'Придумай побольше плюсов и минусов. Потом реши, что перевесит!',
+    starters:['Плюсы','Минусы'] },
+  { id:'assoc', emoji:'🔗', title:'Ассоциации',
+    desc:'Полети по мыслям от одного слова к другому.',
+    root:'Океан', goal:10,
+    hint:'Пиши первое, что приходит в голову. От «волн» может родиться «сёрфинг», от «рыб» — «акваланг».',
+    starters:[] },
+  { id:'improve', emoji:'🏫', title:'Сделай лучше',
+    desc:'Придумай, как улучшить то, что вокруг тебя.',
+    root:'Школьный двор', goal:8,
+    hint:'Думай о людях, местах и правилах. Каждая большая идея — отдельная ветка.',
+    starters:[] }
+];
+
+/* ================= state ================= */
+const $ = s => document.querySelector(s);
+let state = null;
+let selected = null;
+let zoom = 1, panX = 0, panY = 0;
+let celebrated = false;
+let chipHidden = false;
+let modalOnOk = null;
+let dragging = false, dragMoved = false, dragStart = null;
+
+const STORE = 'mindmap-kid-v1';
+
+function uid(){ return 'n' + (state.seq++); }
+function mkNode(text, parent, color){
+  const id = uid();
+  state.nodes[id] = { id, parent, text, color, collapsed:false };
+  return id;
+}
+function kids(id){ return Object.values(state.nodes).filter(n => n.parent === id); }
+function descendants(id){
+  let c = 0;
+  for (const k of kids(id)) c += 1 + descendants(k.id);
+  return c;
+}
+function depthOf(id){
+  let d = 0, p = state.nodes[id].parent;
+  while (p){ d++; p = state.nodes[p].parent; }
+  return d;
+}
+function totalIdeas(){ return Object.keys(state.nodes).length - 1; }
+
+function defaultState(){
+  state = { root:null, nodes:{}, task:null, seq:1, name:'Мои мысли', libId:null };
+  const r = mkNode('Мои мысли', null, '#334155');
+  state.root = r;
+  ['Кто я?','Любимое дело','Мечта'].forEach((t,i)=> mkNode(t, r, PALETTE[i]));
+  return state;
+}
+
+function serialize(){
+  const clean = {
+    root:state.root, task:state.task, seq:state.seq,
+    name:state.name || 'Моя карта', libId:state.libId || null,
+    nodes:{}
+  };
+  for (const id of Object.keys(state.nodes)){
+    const n = state.nodes[id];
+    clean.nodes[id] = { id:n.id, parent:n.parent, text:n.text, color:n.color, collapsed:!!n.collapsed };
+  }
+  return clean;
+}
+function save(){
+  try{ localStorage.setItem(STORE, JSON.stringify(serialize())); }catch(e){}
+}
+function load(){
+  try{
+    const s = JSON.parse(localStorage.getItem(STORE));
+    if (s && s.nodes && s.root && s.nodes[s.root]){
+      state = s;
+      state.seq = state.seq || 1;
+      state.name = state.name || 'Моя карта';
+      state.libId = state.libId || null;
+      return;
+    }
+  }catch(e){}
+  defaultState();
+}
+
+/* ================= link routing (линии не входят в карточки) ================= */
+const L_PAD = 3;      // зазор между линией и краем своей карточки
+const L_MARGIN = 14;  // отступ линии от чужих карточек
+
+function boxOf(n){ return { x:n._x - n._w/2, y:n._y - n._h/2, w:n._w, h:n._h }; }
+function grow(b, g){ return { x:b.x - g, y:b.y - g, w:b.w + 2*g, h:b.h + 2*g }; }
+
+// Точка, где луч из центра фигуры b в сторону (tx,ty) выходит за её границу.
+function rayExit(cx, cy, tx, ty, b){
+  const dx = tx - cx, dy = ty - cy;
+  const hw = b.w/2, hh = b.h/2;
+  let t = Infinity;
+  if (Math.abs(dx) > 1e-9) t = Math.min(t, hw/Math.abs(dx));
+  if (Math.abs(dy) > 1e-9) t = Math.min(t, hh/Math.abs(dy));
+  if (!isFinite(t) || t > 1) t = 1;
+  return { x: cx + dx*t, y: cy + dy*t };
+}
+
+// Пересекает ли отрезок ВНУТРЕННОСТЬ прямоугольника r (касание по краю — не пересечение).
+function segHits(x1, y1, x2, y2, r){
+  const e = 0.5;
+  const minX = r.x + e, maxX = r.x + r.w - e, minY = r.y + e, maxY = r.y + r.h - e;
+  if (maxX <= minX || maxY <= minY) return false;
+  let t0 = 0, t1 = 1;
+  const dx = x2 - x1, dy = y2 - y1;
+  const p = [-dx, dx, -dy, dy];
+  const q = [x1 - minX, maxX - x1, y1 - minY, maxY - y1];
+  for (let i = 0; i < 4; i++){
+    if (Math.abs(p[i]) < 1e-12){ if (q[i] < 0) return false; }
+    else {
+      const rr = q[i] / p[i];
+      if (p[i] < 0){ if (rr > t1) return false; if (rr > t0) t0 = rr; }
+      else { if (rr < t0) return false; if (rr < t1) t1 = rr; }
+    }
+  }
+  return t1 - t0 > 1e-3;
+}
+function segBlocked(x1, y1, x2, y2, obs){
+  for (const r of obs) if (segHits(x1, y1, x2, y2, r)) return true;
+  return false;
+}
+function pointBlocked(x, y, obs){
+  for (const r of obs) if (segHits(x, y, x, y, r)) return true;
+  return false;
+}
+
+// Обход: граф из углов чужих карточек, поиск кратчайшего пути (Дейкстра).
+function routeAStar(P, C, obs){
+  const pts = [ {x:P._x, y:P._y}, {x:C._x, y:C._y} ];
+  const seen = new Set([pts[0].x + ',' + pts[0].y, pts[1].x + ',' + pts[1].y]);
+  for (const r of obs){
+    for (const c of [[r.x, r.y], [r.x + r.w, r.y], [r.x, r.y + r.h], [r.x + r.w, r.y + r.h]]){
+      const k = Math.round(c[0]) + ',' + Math.round(c[1]);
+      if (seen.has(k)) continue;
+      seen.add(k);
+      pts.push({ x:c[0], y:c[1] });
+    }
+  }
+  const n = pts.length;
+  // прямоугольники, внутри которых лежат конечные точки — их не учитываем
+  // на рёбрах, которые к ним прикасаются (иначе путь из карточки невозможен)
+  const skip0 = new Set(obs.filter(r => segHits(pts[0].x, pts[0].y, pts[0].x, pts[0].y, r)));
+  const skip1 = new Set(obs.filter(r => segHits(pts[1].x, pts[1].y, pts[1].x, pts[1].y, r)));
+  const dist = new Float64Array(n).fill(Infinity);
+  const prev = new Int32Array(n).fill(-1);
+  const done = new Uint8Array(n);
+  dist[0] = 0;
+  for (;;){
+    let u = -1, best = Infinity;
+    for (let i = 0; i < n; i++) if (!done[i] && dist[i] < best){ best = dist[i]; u = i; }
+    if (u < 0 || u === 1) break;
+    done[u] = 1;
+    for (let v = 0; v < n; v++){
+      if (v === u || done[v]) continue;
+      const d = Math.hypot(pts[v].x - pts[u].x, pts[v].y - pts[u].y);
+      if (d < 1e-6 || dist[u] + d >= dist[v]) continue;
+      let blocked = false;
+      for (const r of obs){
+        if ((u === 0 && skip0.has(r)) || (v === 1 && skip1.has(r))) continue;
+        if (segHits(pts[u].x, pts[u].y, pts[v].x, pts[v].y, r)){ blocked = true; break; }
+      }
+      if (blocked) continue;
+      dist[v] = dist[u] + d;
+      prev[v] = u;
+    }
+  }
+  if (prev[1] < 0) return null;
+  const chain = [];
+  for (let cur = 1; cur >= 0; cur = prev[cur]){
+    chain.push(pts[cur]);
+    if (cur === 0) break;
+  }
+  return chain.reverse();
+}
+
+// Полилиния → путь со скруглёнными углами (внутри треугольника вершины — не вылезает за неё).
+function polyToPath(P){
+  const pts = [];
+  for (const p of P){
+    const l = pts[pts.length - 1];
+    if (!l || Math.hypot(p.x - l.x, p.y - l.y) > 0.5) pts.push(p);
+  }
+  if (pts.length < 2) return '';
+  if (pts.length === 2) return `M ${pts[0].x} ${pts[0].y} L ${pts[1].x} ${pts[1].y}`;
+  let d = `M ${pts[0].x} ${pts[0].y}`;
+  for (let i = 1; i < pts.length - 1; i++){
+    const a = pts[i-1], v = pts[i], b = pts[i+1];
+    const la = Math.hypot(v.x - a.x, v.y - a.y), lb = Math.hypot(b.x - v.x, b.y - v.y);
+    const r = Math.min(10, 0.35*la, 0.35*lb);
+    if (r < 2 || la < 1e-6 || lb < 1e-6){ d += ` L ${v.x} ${v.y}`; continue; }
+    const pa = { x: v.x + (a.x - v.x)*(r/la), y: v.y + (a.y - v.y)*(r/la) };
+    const pb = { x: v.x + (b.x - v.x)*(r/lb), y: v.y + (b.y - v.y)*(r/lb) };
+    d += ` L ${pa.x} ${pa.y} Q ${v.x} ${v.y} ${pb.x} ${pb.y}`;
+  }
+  const last = pts[pts.length - 1];
+  d += ` L ${last.x} ${last.y}`;
+  return d;
+}
+
+// Путь от родителя к потомку: не входит ни в одну карточку и обходит чужие.
+function edgePathStr(P, C, all){
+  const pBox = grow(boxOf(P), L_PAD);
+  const cBox = grow(boxOf(C), L_PAD);
+  const obsAll = [];
+  for (const o of all){
+    if (o.id === P.id || o.id === C.id) continue;
+    obsAll.push(grow(boxOf(o), L_MARGIN));
+  }
+  let obs = obsAll;
+  if (obsAll.length > 15){
+    const x1 = Math.min(P._x, C._x) - 260, x2 = Math.max(P._x, C._x) + 260;
+    const y1 = Math.min(P._y, C._y) - 260, y2 = Math.max(P._y, C._y) + 260;
+    obs = obsAll.filter(r => r.x < x2 && r.x + r.w > x1 && r.y < y2 && r.y + r.h > y1);
+  }
+
+  const S = rayExit(P._x, P._y, C._x, C._y, pBox);
+  const E = rayExit(C._x, C._y, P._x, P._y, cBox);
+
+  if (!segBlocked(S.x, S.y, E.x, E.y, obs)){
+    // прямая свободна — рисуем органичную дугу, но проверяем, что она не задевает карточки
+    const mx = (S.x + E.x)/2, my = (S.y + E.y)/2;
+    const dx = E.x - S.x, dy = E.y - S.y;
+    const len = Math.hypot(dx, dy) || 1;
+    const off = len * 0.14;
+    const ctrl = { x: mx + (-dy/len)*off, y: my + (dx/len)*off };
+    let bowOk = true;
+    for (let i = 1; i <= 12 && bowOk; i++){
+      const t = i / 13;
+      const x = (1-t)*(1-t)*S.x + 2*(1-t)*t*ctrl.x + t*t*E.x;
+      const y = (1-t)*(1-t)*S.y + 2*(1-t)*t*ctrl.y + t*t*E.y;
+      if (pointBlocked(x, y, obs)) bowOk = false;
+    }
+    if (bowOk) return `M ${S.x} ${S.y} Q ${ctrl.x} ${ctrl.y} ${E.x} ${E.y}`;
+    return `M ${S.x} ${S.y} L ${E.x} ${E.y}`;
+  }
+
+  // прямая пересекает чужую карточку — строим обход
+  const route = routeAStar(P, C, obs);
+  if (!route) return `M ${S.x} ${S.y} L ${E.x} ${E.y}`;
+  const poly = route.slice();
+  if (poly.length >= 2){
+    poly[0] = rayExit(P._x, P._y, poly[1].x, poly[1].y, pBox);
+    poly[poly.length - 1] = rayExit(C._x, C._y, poly[poly.length - 2].x, poly[poly.length - 2].y, cBox);
+  }
+  return polyToPath(poly);
+}
+
+// Радиус ветки считаем так, чтобы соседние карточки веера не пересекались:
+// хорда между ними должна быть не меньше суммы их половинных ширин с зазором.
+const GAP_NODES = 18;
+function fitRadii(visible){
+  const byParent = {};
+  visible.forEach(n => {
+    n._r = baseR(depthOf(n.id));
+    if (n.parent) (byParent[n.parent] = byParent[n.parent] || []).push(n);
+  });
+  for (const pid of Object.keys(byParent)){
+    const ch = byParent[pid].slice().sort((a,b) => a.ang - b.ang);
+    if (ch.length < 2) continue;
+    const wrap = pid === state.root; // дети корня — полный круг
+    const last = wrap ? ch.length : ch.length - 1;
+    for (let i = 0; i < last; i++){
+      const j = (i + 1) % ch.length;
+      let dAng = ch[j].ang - ch[i].ang;
+      if (dAng <= 0) dAng += 2 * Math.PI;
+      dAng = Math.min(dAng, Math.PI);
+      const need = (ch[i]._w + ch[j]._w) / 2 + GAP_NODES;
+      const sinH = Math.sin(dAng / 2);
+      let rReq = sinH > 1e-4 ? need / (2 * sinH) : Infinity;
+      rReq = Math.min(rReq, baseR(depthOf(ch[i].id)) * 4 + 400);
+      ch[i]._r = Math.max(ch[i]._r, rReq);
+      ch[j]._r = Math.max(ch[j]._r, rReq);
+    }
+  }
+}
+
+// Разводка карточек: добираем зазоры там, где аналитический радиус не помог
+// (границы секторов, разные ветки). Толкаем вдоль линии центров.
+function separateNodes(list){
+  const G = GAP_NODES;
+  const isRoot = n => n.id === state.root;
+  for (let iter = 0; iter < 80; iter++){
+    const pairs = [];
+    for (let i = 0; i < list.length; i++){
+      for (let j = i + 1; j < list.length; j++){
+        const a = list[i], b = list[j];
+        const ox = (Math.min(a._x + a._w/2, b._x + b._w/2) - Math.max(a._x - a._w/2, b._x - b._w/2)) + G;
+        const oy = (Math.min(a._y + a._h/2, b._y + b._h/2) - Math.max(a._y - a._h/2, b._y - b._h/2)) + G;
+        if (ox > 0 && oy > 0) pairs.push({ a, b, ox, oy });
+      }
+    }
+    if (!pairs.length) break;
+    pairs.sort((p, q) => (q.ox + q.oy) - (p.ox + p.oy));
+    for (const { a, b, ox, oy } of pairs){
+      let ux = b._x - a._x, uy = b._y - a._y;
+      const len = Math.hypot(ux, uy);
+      if (len < 1e-6){ ux = 1; uy = 0; }
+      else { ux /= len; uy /= len; }
+      // насколько нужно разойтись вдоль направления центров
+      const t = Math.min(ox / Math.max(Math.abs(ux), 1e-3), oy / Math.max(Math.abs(uy), 1e-3));
+      const step = Math.min(t, 240);
+      if (isRoot(a)) { b._x += ux * step; b._y += uy * step; }
+      else if (isRoot(b)){ a._x -= ux * step; a._y -= uy * step; }
+      else {
+        a._x -= ux * step / 2; a._y -= uy * step / 2;
+        b._x += ux * step / 2; b._y += uy * step / 2;
+      }
+    }
+  }
+}
+
+function drawLinks(visible){
+  const svg = $('#links');
+  visible.forEach(n => {
+    if (!n.parent) return;
+    const p = state.nodes[n.parent];
+    if (!p || p._x === undefined) return;
+    const dStr = edgePathStr(p, n, visible);
+    if (!dStr) return;
+    const path = document.createElementNS('http://www.w3.org/2000/svg','path');
+    path.setAttribute('d', shiftPath(dStr, OFF, OFF));
+    path.setAttribute('fill','none');
+    path.setAttribute('stroke', n.color);
+    const d = depthOf(n.id);
+    path.setAttribute('stroke-width', d === 1 ? 7 : d === 2 ? 4.5 : 3);
+    path.setAttribute('stroke-linecap','round');
+    path.setAttribute('stroke-linejoin','round');
+    path.setAttribute('opacity','0.9');
+    svg.appendChild(path);
+  });
+}
+
+// Сдвигает координаты пути на (dx,dy): M/L/Q используют x y через пробел.
+function shiftPath(d, dx, dy){
+  return d.replace(/([MLQ])\s*(-?[\d.]+)\s+(-?[\d.]+)(?:\s+(-?[\d.]+)\s+(-?[\d.]+))?/g,
+    (m, cmd, a, b, c, e) => {
+      const x1 = parseFloat(a) + dx, y1 = parseFloat(b) + dy;
+      if (c === undefined) return `${cmd} ${x1} ${y1}`;
+      return `${cmd} ${x1} ${y1} ${parseFloat(c) + dx} ${parseFloat(e) + dy}`;
+    });
+}
+
+/* ================= layout & render ================= */
+function render(){
+  const nodesEl = $('#nodes');
+  const svg = $('#links');
+  nodesEl.innerHTML = '';
+  svg.innerHTML = '';
+
+  // 1) visible nodes
+  const visible = [];
+  (function walk(id){
+    const n = state.nodes[id];
+    if (!n) return;
+    visible.push(n);
+    if (!n.collapsed) kids(id).forEach(k => walk(k.id));
+  })(state.root);
+
+  // 2) create DOM & measure
+  visible.forEach(n => {
+    const d = depthOf(n.id);
+    const el = document.createElement('div');
+    el.className = 'node d' + Math.min(d,3) + (n.id === state.root ? ' root' : '') + (n.id === selected ? ' sel' : '');
+    el.dataset.id = n.id;
+    el.style.setProperty('--c', n.color);
+    el.style.setProperty('--bg', n.color + '26');
+    el.textContent = n.text;
+    if (n.collapsed && kids(n.id).length){
+      const b = document.createElement('span');
+      b.className = 'badge';
+      b.textContent = descendants(n.id);
+      el.appendChild(b);
+    }
+    el.style.visibility = 'hidden';
+    el.style.left = '0px';
+    el.style.top = '0px';
+    nodesEl.appendChild(el);
+    n._w = el.offsetWidth;
+    n._h = el.offsetHeight;
+    n._el = el;
+  });
+
+  // 3) angles (radial, weighted by leaf count)
+  const leaf = {};
+  function countLeaves(id){
+    const n = state.nodes[id];
+    const ch = n.collapsed ? [] : kids(id);
+    if (!ch.length){ leaf[id] = 1; return 1; }
+    let s = 0;
+    for (const k of ch) s += countLeaves(k.id);
+    leaf[id] = s;
+    return s;
+  }
+  function assignAng(id, a0, a1){
+    const n = state.nodes[id];
+    n.ang = (a0 + a1) / 2;
+    const ch = n.collapsed ? [] : kids(id);
+    let a = a0;
+    for (const k of ch){
+      const span = (a1 - a0) * (leaf[k.id] / leaf[id]);
+      assignAng(k.id, a, a + span);
+      a += span;
+    }
+  }
+  if (kids(state.root).length){
+    countLeaves(state.root);
+    assignAng(state.root, -Math.PI, Math.PI);
+  } else {
+    state.nodes[state.root].ang = 0;
+  }
+
+  // 4) positions
+  fitRadii(visible);
+  visible.forEach(n => {
+    const d = depthOf(n.id);
+    const r = n._r !== undefined ? n._r : baseR(d);
+    n._x = d === 0 ? 0 : r * Math.sin(n.ang);
+    n._y = d === 0 ? 0 : -r * Math.cos(n.ang);
+    n._el.style.left = n._x + 'px';
+    n._el.style.top  = n._y + 'px';
+    n._el.style.visibility = 'visible';
+  });
+
+  // 4.5) развести пересекающиеся карточки
+  separateNodes(visible);
+  visible.forEach(n => {
+    n._el.style.left = n._x + 'px';
+    n._el.style.top  = n._y + 'px';
+  });
+
+  // 5) links
+  drawLinks(visible);
+
+  updateToolbar();
+  updateChips();
+}
+
+function applyTransform(){
+  $('#world').style.transform = `translate(${panX}px, ${panY}px) scale(${zoom})`;
+  updateToolbar();
+}
+
+function fit(){
+  const wrap = $('#wrap');
+  const vis = Object.values(state.nodes).filter(n => n._x !== undefined);
+  if (!vis.length) return;
+  let minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9;
+  vis.forEach(n => {
+    minX = Math.min(minX, n._x - n._w/2);
+    maxX = Math.max(maxX, n._x + n._w/2);
+    minY = Math.min(minY, n._y - n._h/2);
+    maxY = Math.max(maxY, n._y + n._h/2);
+  });
+  const pad = 70;
+  const bw = (maxX - minX) + pad*2;
+  const bh = (maxY - minY) + pad*2;
+  zoom = Math.min(wrap.clientWidth / bw, wrap.clientHeight / bh, 1.1);
+  zoom = Math.max(zoom, 0.25);
+  panX = -((minX + maxX) / 2) * zoom;
+  panY = -((minY + maxY) / 2) * zoom;
+  applyTransform();
+}
+
+function worldToScreen(x, y){
+  const wrap = $('#wrap');
+  return {
+    x: wrap.clientWidth/2 + panX + zoom * x,
+    y: wrap.clientHeight/2 + panY + zoom * y
+  };
+}
+
+/* ================= toolbar / chips ================= */
+function updateToolbar(){
+  const tb = $('#toolbar');
+  const n = selected && state.nodes[selected] && state.nodes[selected]._el ? state.nodes[selected] : null;
+  if (!n){ tb.hidden = true; return; }
+  tb.hidden = false;
+  const s = worldToScreen(n._x, n._y);
+  const w = tb.offsetWidth || 260;
+  const h = tb.offsetHeight || 60;
+  const cardsW = $('#cardsPanel').classList.contains('on') ? $('#cardsPanel').offsetWidth : 0;
+  const W = $('#wrap').clientWidth - cardsW, H = $('#wrap').clientHeight;
+  let left = s.x + (n._w * zoom) / 2 + 14;
+  let top  = s.y - h - 14;
+  if (left + w > W - 8) left = s.x - (n._w * zoom) / 2 - w - 14;
+  if (top + h > H - 8) top = s.y + (n._h * zoom) / 2 + 14;
+  left = Math.max(8, Math.min(left, W - w - 8));
+  top  = Math.max(8, Math.min(top, H - h - 8));
+  tb.style.left = left + 'px';
+  tb.style.top = top + 'px';
+  $('#btnCollapse').hidden = kids(n.id).length === 0;
+  $('#btnCollapse').querySelector('small').textContent = n.collapsed ? 'Открыть' : 'Свернуть';
+  $('#btnCollapse').firstChild.textContent = n.collapsed ? '🔼' : '🔻';
+  $('#btnDel').hidden = !n.parent;
+}
+
+function updateChips(){
+  $('#countChip').textContent = '💡 Идей: ' + totalIdeas();
+  const chip = $('#taskChip');
+  const t = TASKS.find(t => t.id === state.task);
+  if (!t || chipHidden){ chip.hidden = true; }
+  else {
+    chip.hidden = false;
+    const got = currentProgress();
+    const mark = t.metric === 'sights' ? '🏛' : '💡';
+    $('#taskChipTitle').textContent = `${t.emoji} ${t.title} · ${mark} ${got}/${t.goal}`;
+    $('#taskChipHint').textContent = t.hint;
+  }
+  updateCards();
+}
+
+function currentProgress(){
+  const t = TASKS.find(t => t.id === state.task);
+  if (t && t.metric === 'sights'){
+    const names = new Set(NN_SIGHTS.map(s => s.n));
+    return Object.values(state.nodes).filter(n => names.has(n.text)).length;
+  }
+  return totalIdeas();
+}
+
+function checkGoal(){
+  const t = TASKS.find(t => t.id === state.task);
+  if (!t || celebrated || currentProgress() < t.goal) return;
+  celebrated = true;
+  const mark = t.metric === 'sights' ? 'мест' : 'идей';
+  toast('🎉 Супер! ' + t.goal + ' ' + mark + ' — цель выполнена!');
+  confetti();
+}
+
+function afterChange(){ save(); render(); checkGoal(); }
+
+/* ================= cards (project data) ================= */
+let cardsMode = null; // 'zone' | 'sign' | null
+
+function openCards(mode){
+  cardsMode = mode;
+  buildCards();
+  $('#cardsPanel').classList.add('on');
+  $('#cardsTab').hidden = true;
+  $('#wrap').classList.add('cards-open');
+  updateCards();
+}
+function closeCards(){
+  cardsMode = null;
+  $('#cardsPanel').classList.remove('on');
+  $('#wrap').classList.remove('cards-open');
+  $('#cardsTab').hidden = true;
+}
+function showCardsTab(mode){
+  cardsMode = mode;
+  $('#cardsTab').hidden = !mode;
+  if (mode){
+    const t = TASKS.find(t => t.id === state.task);
+    $('#cardsCount').textContent = currentProgress() + '/' + (t ? t.goal : NN_SIGHTS.length);
+  }
+}
+
+function buildCards(){
+  const body = $('#cardsBody');
+  body.innerHTML = '';
+  const t = TASKS.find(t => t.id === state.task);
+  $('#cardsSub').textContent = t && t.cards === 'sign'
+    ? 'Сначала выбери ветку-признак на карте, потом нажми на карточку.'
+    : 'Нажми на карточку — место попадёт в свою ветку-маршрут.';
+
+  const addCard = (s) => {
+    const b = document.createElement('button');
+    b.className = 'ccard';
+    b.dataset.name = s.n;
+    b.innerHTML =
+      `<span class="cc-name">${s.n}</span>` +
+      (s.key ? '<span class="cc-key">⭐</span>' : '') +
+      `<span class="cc-kind">${s.k}</span>` +
+      `<span class="cc-fact">${s.h}<br><b>💡 ${s.w}</b></span>`;
+    b.onclick = () => addSight(s);
+    body.appendChild(b);
+  };
+
+  if (t && t.cards === 'zone'){
+    NN_ZONES.forEach(z => {
+      const g = document.createElement('div');
+      g.className = 'cgroup';
+      g.textContent = z;
+      body.appendChild(g);
+      NN_SIGHTS.filter(s => s.z === z).forEach(addCard);
+    });
+  } else {
+    NN_SIGHTS.forEach(addCard);
+  }
+}
+
+function updateCards(){
+  const panel = $('#cardsPanel');
+  if (!panel.classList.contains('on')) return;
+  const onMap = new Set(Object.values(state.nodes).map(n => n.text));
+  panel.querySelectorAll('.ccard').forEach(c => c.classList.toggle('done', onMap.has(c.dataset.name)));
+  const t = TASKS.find(t => t.id === state.task);
+  $('#cardsCount').textContent = currentProgress() + '/' + (t ? t.goal : NN_SIGHTS.length);
+}
+
+function addSight(s){
+  const t = TASKS.find(t => t.id === state.task);
+  if (!t) return;
+  let parentId;
+  if (t.cards === 'zone'){
+    let zoneNode = kids(state.root).find(k => k.text === s.z);
+    if (!zoneNode){
+      const id = mkNode(s.z, state.root, PALETTE[kids(state.root).length % PALETTE.length]);
+      zoneNode = state.nodes[id];
+    }
+    if (zoneNode.collapsed) zoneNode.collapsed = false;
+    parentId = zoneNode.id;
+  } else {
+    if (!selected || selected === state.root || depthOf(selected) !== 1){
+      toast('Сначала выбери ветку-признак ✨');
+      return;
+    }
+    parentId = selected;
+  }
+  if (kids(parentId).some(k => k.text === s.n)){
+    toast('«' + s.n + '» уже на карте ✓');
+    return;
+  }
+  const parent = state.nodes[parentId];
+  const nid = mkNode(s.n, parentId, parent.color);
+  afterChange();
+  if (t.cards === 'sign') select(parentId);   // чтобы подряд добавлять в один признак
+  else select(nid);
+}
+
+/* ================= selection & edits ================= */
+function select(id){
+  selected = id;
+  document.querySelectorAll('.node.sel').forEach(el => el.classList.remove('sel'));
+  if (id && state.nodes[id] && state.nodes[id]._el){
+    state.nodes[id]._el.classList.add('sel');
+    if (state.nodes[id]._x !== undefined) ensureVisible(state.nodes[id]);
+  }
+  updateToolbar();
+}
+
+function ensureVisible(n){
+  const wrap = $('#wrap');
+  const s = worldToScreen(n._x, n._y);
+  const m = 120;
+  let dx = 0, dy = 0;
+  if (s.x < m) dx = m - s.x;
+  else if (s.x > wrap.clientWidth - m) dx = (wrap.clientWidth - m) - s.x;
+  if (s.y < m) dy = m - s.y;
+  else if (s.y > wrap.clientHeight - m) dy = (wrap.clientHeight - m) - s.y;
+  if (dx || dy){ panX += dx; panY += dy; applyTransform(); }
+}
+
+function addBranch(parentId){
+  showModal({
+    title:'➕ Новая мысль',
+    input:true,
+    placeholder:'Коротко и ясно…',
+    okText:'Добавить',
+    onOk(text){
+      text = (text || '').trim();
+      if (!text) return false;
+      const parent = state.nodes[parentId];
+      if (parent.collapsed) parent.collapsed = false;
+      let color;
+      if (parentId === state.root){
+        color = PALETTE[kids(state.root).length % PALETTE.length];
+      } else {
+        color = parent.color;
+      }
+      const nid = mkNode(text, parentId, color);
+      afterChange();
+      select(nid);
+      return true;
+    }
+  });
+}
+
+function editNode(id){
+  const n = state.nodes[id];
+  showModal({
+    title:'✏️ Изменить мысль',
+    input:true,
+    value:n.text,
+    okText:'Готово',
+    onOk(text){
+      text = (text || '').trim();
+      if (!text) return false;
+      n.text = text;
+      afterChange();
+      select(id);
+      return true;
+    }
+  });
+}
+
+function deleteNode(id){
+  const n = state.nodes[id];
+  if (!n || !n.parent) return;
+  const hasKids = kids(id).length > 0;
+  const msg = hasKids
+    ? `Удалить «${n.text}» вместе со всеми ветками?`
+    : `Удалить мысль «${n.text}»?`;
+  confirmModal(msg, 'Удалить', true, () => {
+    (function kill(i){
+      kids(i).forEach(k => kill(k.id));
+      delete state.nodes[i];
+    })(id);
+    selected = n.parent;
+    afterChange();
+    select(selected);
+  });
+}
+
+function toggleCollapse(id){
+  const n = state.nodes[id];
+  if (!n || !kids(id).length) return;
+  n.collapsed = !n.collapsed;
+  afterChange();
+  select(id);
+}
+
+function newMap(){
+  confirmModal('Начать новую карту? Текущая карта будет заменена.', 'Начать', false, () => {
+    state = { root:null, nodes:{}, task:null, seq:1, name:'Новая карта', libId:null };
+    state.root = mkNode('Новая карта', null, '#334155');
+    celebrated = false; chipHidden = false; selected = null;
+    save(); render(); fit();
+    closeCards();
+  });
+}
+
+function openTask(t){
+  const go = () => {
+    state = { root:null, nodes:{}, task:t.id, seq:1, name:t.title, libId:null };
+    state.root = mkNode(t.root, null, '#334155');
+    (t.starters || []).forEach((s,i) => mkNode(s, state.root, PALETTE[i % PALETTE.length]));
+    celebrated = false; chipHidden = false; selected = null;
+    save(); render(); fit();
+    closeSide();
+    if (t.cards) openCards(t.cards); else closeCards();
+    toast(t.emoji + ' ' + t.title + ' — начали! ' + (t.starters && t.starters.length ? 'Ветки-подсказки уже на карте.' : ''));
+  };
+  if (totalIdeas() > 3){
+    confirmModal('Открыть задание «' + t.title + '»? Текущая карта будет заменена.', 'Открыть', false, go);
+  } else go();
+}
+
+/* ================= library & files ================= */
+const LIB = 'mindmap-lib-v1';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function loadLib(){
+  try{
+    const l = JSON.parse(localStorage.getItem(LIB));
+    if (l && Array.isArray(l.maps)) return l;
+  }catch(e){}
+  return { maps:[] };
+}
+function saveLib(l){ try{ localStorage.setItem(LIB, JSON.stringify(l)); }catch(e){} }
+
+function openLib(){
+  closeSide();
+  buildLibList();
+  $('#libPanel').classList.add('on');
+  $('#backdrop').classList.add('on');
+}
+function closeLib(){
+  $('#libPanel').classList.remove('on');
+  if (!$('#side').classList.contains('on')) $('#backdrop').classList.remove('on');
+}
+
+function buildLibList(){
+  const list = $('#libList');
+  list.innerHTML = '';
+  const lib = loadLib();
+  if (!lib.maps.length){
+    list.innerHTML = '<div class="lib-empty">Пока нет сохранённых карт.<br>Нажми «💾 Сохранить карту» — и она появится здесь.</div>';
+    return;
+  }
+  lib.maps.slice().sort((a,b) => b.updated - a.updated).forEach(m => {
+    const ideas = m.data && m.data.nodes ? Math.max(0, Object.keys(m.data.nodes).length - 1) : 0;
+    let date = '';
+    try{ date = new Date(m.updated).toLocaleDateString('ru-RU', { day:'numeric', month:'short' }); }catch(e){}
+    const cur = state.libId === m.id;
+    const el = document.createElement('div');
+    el.className = 'lib-item' + (cur ? ' cur' : '');
+    el.innerHTML =
+      `<div class="li-main"><span class="li-name">${esc(m.name)}</span>` +
+      `<span class="li-meta">💡 ${ideas} идей · ${date}${cur ? ' · открытая сейчас' : ''}</span></div>` +
+      `<div class="li-btns"><button data-a="ren" title="Переименовать">✏️</button>` +
+      `<button data-a="del" title="Удалить">🗑️</button></div>`;
+    el.onclick = e => {
+      const b = e.target.closest('button');
+      if (b){ e.stopPropagation(); if (b.dataset.a === 'ren') renameLib(m.id); else deleteLib(m.id); return; }
+      openFromLib(m.id);
+    };
+    list.appendChild(el);
+  });
+}
+
+function saveToLib(){
+  showModal({
+    title:'💾 Сохранить карту',
+    input:true,
+    value: state.name || 'Моя карта',
+    okText:'Сохранить',
+    onOk(text){
+      text = (text || '').trim();
+      if (!text) return false;
+      const lib = loadLib();
+      let entry = (state.libId && lib.maps.find(m => m.id === state.libId)) ||
+                  lib.maps.find(m => m.name === text);
+      if (entry){
+        entry.name = text;
+        entry.updated = Date.now();
+        entry.data = serialize();
+      } else {
+        entry = { id:'m' + Date.now() + Math.floor(Math.random()*1000), name:text, updated:Date.now(), data:serialize() };
+        lib.maps.push(entry);
+      }
+      state.name = text;
+      state.libId = entry.id;
+      saveLib(lib);
+      save();
+      buildLibList();
+      toast('💾 Сохранено: «' + text + '»');
+      return true;
+    }
+  });
+}
+
+function renameLib(id){
+  const lib = loadLib();
+  const m = lib.maps.find(x => x.id === id);
+  if (!m) return;
+  showModal({
+    title:'✏️ Переименовать карту',
+    input:true,
+    value:m.name,
+    okText:'Готово',
+    onOk(text){
+      text = (text || '').trim();
+      if (!text) return false;
+      m.name = text;
+      m.updated = Date.now();
+      saveLib(lib);
+      if (state.libId === id){ state.name = text; save(); }
+      buildLibList();
+      return true;
+    }
+  });
+}
+
+function deleteLib(id){
+  const lib = loadLib();
+  const m = lib.maps.find(x => x.id === id);
+  if (!m) return;
+  confirmModal('Удалить сохранённую карту «' + m.name + '»?', 'Удалить', true, () => {
+    lib.maps = lib.maps.filter(x => x.id !== id);
+    saveLib(lib);
+    if (state.libId === id){ state.libId = null; save(); }
+    buildLibList();
+    toast('🗑️ Карта удалена');
+  });
+}
+
+function openFromLib(id){
+  const lib = loadLib();
+  const m = lib.maps.find(x => x.id === id);
+  if (!m || !m.data) return;
+  const go = () => {
+    const data = JSON.parse(JSON.stringify(m.data));
+    data.seq = data.seq || (Object.keys(data.nodes).length + 1);
+    data.name = m.name;
+    data.libId = id;
+    state = data;
+    celebrated = false; chipHidden = false; selected = null;
+    save(); render(); fit();
+    const t = TASKS.find(t => t.id === state.task);
+    if (t && t.cards) openCards(t.cards); else closeCards();
+    closeLib();
+    toast('📚 Открыта карта: «' + m.name + '»');
+  };
+  if (totalIdeas() > 3){
+    confirmModal('Открыть «' + m.name + '»? Текущая карта будет заменена.', 'Открыть', false, go);
+  } else go();
+}
+
+function exportFile(){
+  const name = state.name || 'Моя карта';
+  const pack = { app:'mindmap-kids', version:1, name:name, savedAt:new Date().toISOString(), state:serialize() };
+  const blob = new Blob([JSON.stringify(pack, null, 2)], { type:'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = name.replace(/[\\/:*?"<>|\s]+/g, '-').replace(/^-+|-+$/g, '') + '.json';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+  toast('⬇️ Файл сохранён: ' + a.download);
+}
+
+function importFile(file){
+  if (!file) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    let pack = null;
+    try{ pack = JSON.parse(rd.result); }catch(e){}
+    const st = pack && pack.state ? pack.state : pack;
+    if (!st || !st.nodes || !st.root || !st.nodes[st.root]){
+      toast('❌ Не получилось прочитать файл карты');
+      return;
+    }
+    const go = () => {
+      st.seq = st.seq || (Object.keys(st.nodes).length + 1);
+      st.name = (pack && pack.name) || st.name || 'Моя карта';
+      st.libId = null;
+      state = st;
+      celebrated = false; chipHidden = false; selected = null;
+      save(); render(); fit();
+      const t = TASKS.find(t => t.id === state.task);
+      if (t && t.cards) openCards(t.cards); else closeCards();
+      closeLib();
+      toast('⬆️ Загружена карта: «' + state.name + '»');
+    };
+    if (totalIdeas() > 3){
+      confirmModal('Заменить текущую карту файлом «' + st.name + '»?', 'Загрузить', false, go);
+    } else go();
+  };
+  rd.readAsText(file);
+}
+
+/* ================= modal ================= */
+function showModal(opts){
+  const m = $('#modal');
+  $('#modalTitle').textContent = opts.title || '';
+  const body = $('#modalBody');
+  body.innerHTML = '';
+  if (opts.html){
+    body.innerHTML = opts.html;
+  } else if (opts.msg){
+    const p = document.createElement('div');
+    p.className = 'msg';
+    p.textContent = opts.msg;
+    body.appendChild(p);
+  }
+  let input = null;
+  if (opts.input){
+    input = document.createElement('input');
+    input.type = 'text';
+    input.placeholder = opts.placeholder || '';
+    input.value = opts.value || '';
+    input.maxLength = 60;
+    body.appendChild(input);
+  }
+  $('#modalCancel').hidden = !!opts.hideCancel;
+  $('#modalCancel').textContent = opts.cancelText || 'Отмена';
+  const ok = $('#modalOk');
+  ok.textContent = okText(opts);
+  ok.className = 'btn ' + (opts.danger ? 'warn' : 'primary');
+  modalOnOk = () => {
+    if (opts.onOk){
+      const res = opts.onOk(input ? input.value : null);
+      if (res === false){ if (input) input.focus(); return; }
+    }
+    hideModal();
+  };
+  m.hidden = false;
+  if (input){
+    setTimeout(()=>{ input.focus(); input.select(); }, 30);
+    input.onkeydown = e => { if (e.key === 'Enter') modalOnOk(); };
+  }
+  ok.focus();
+}
+function okText(o){
+  if (o.okText) return o.okText;
+  return 'Готово';
+}
+function confirmModal(msg, okTextStr, danger, onOk){
+  showModal({
+    title: danger ? '🗑️ Точно?' : '⚠️ Подожди',
+    msg, okText: okTextStr || 'Да', cancelText:'Отмена', danger, onOk: () => { onOk(); }
+  });
+}
+function hideModal(){ $('#modal').hidden = true; modalOnOk = null; }
+
+/* ================= toast / confetti ================= */
+let toastTimer = null;
+function toast(text){
+  const t = $('#toast');
+  t.textContent = text;
+  t.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=> t.classList.remove('on'), 3400);
+}
+function confetti(){
+  const em = ['🎉','⭐','✨','🎈','💫','🌟'];
+  for (let i = 0; i < 34; i++){
+    const s = document.createElement('span');
+    s.className = 'conf';
+    s.textContent = em[i % em.length];
+    s.style.left = (Math.random() * 100) + 'vw';
+    s.style.animationDelay = (Math.random() * 0.7) + 's';
+    s.style.fontSize = (18 + Math.random() * 16) + 'px';
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 3400);
+  }
+}
+
+/* ================= sidebar ================= */
+function buildTaskList(){
+  const list = $('#taskList');
+  list.innerHTML = '';
+  const head = txt => {
+    const h = document.createElement('div');
+    h.className = 'task-head';
+    h.textContent = txt;
+    list.appendChild(h);
+  };
+  const card = t => {
+    const b = document.createElement('button');
+    b.className = 'task-card' + (state.task === t.id ? ' active' : '');
+    const goalTxt = t.metric === 'sights' ? `Цель: ${t.goal} мест на карте` : `Цель: ${t.goal} идей`;
+    b.innerHTML = `<div class="t">${t.emoji} ${t.title}</div>
+                   <div class="d">${t.desc}</div>
+                   <div class="goal">${goalTxt}</div>`;
+    b.onclick = () => openTask(t);
+    list.appendChild(b);
+  };
+  head('🏛 Нижний Новгород — из твоего проекта');
+  TASKS.filter(t => t.id.startsWith('nn-')).forEach(card);
+  head('🎯 Другие задания');
+  TASKS.filter(t => !t.id.startsWith('nn-')).forEach(card);
+}
+function openSide(){ closeLib(); buildTaskList(); $('#side').classList.add('on'); $('#backdrop').classList.add('on'); }
+function closeSide(){ $('#side').classList.remove('on'); if (!$('#libPanel').classList.contains('on')) $('#backdrop').classList.remove('on'); }
+
+/* ================= help ================= */
+function showHelp(){
+  showModal({
+    title:'🗺️ Как строить ментальную карту',
+    hideCancel:true,
+    okText:'Понятно, вперёд!',
+    html:`
+      <ol>
+        <li><b>Главная мысль — в центре.</b> Например: «Мой рассказ» или «Как сделать двор лучше».</li>
+        <li><b>Нажми на мысль и добавь ветку ➕.</b> На каждой ветке — одна короткая идея.</li>
+        <li><b>Ветки растут.</b> От больших идей рождаются маленькие: нажимай ➕ прямо на новой ветке.</li>
+      </ol>
+      <h3>Правила супер-картографа</h3>
+      <ul>
+        <li>Одна мысль — одно короткое слово или фраза</li>
+        <li>Разные мысли — разные цвета 🎨</li>
+        <li>Сначала побольше идей, потом порядок</li>
+        <li>Ошибаться можно: любую мысль исправить ✏️ или удалить 🗑️</li>
+      </ul>
+      <h3>Как двигать карту</h3>
+      <ul>
+        <li>Тяни карту мышкой — она ездит</li>
+        <li>Колёсико мыши и кнопки ➖➕ — масштаб</li>
+        <li>⌂ — вернуть карту целиком в экран</li>
+      </ul>
+      <h3>Сохранение карт</h3>
+      <ul>
+        <li>«📚 Карты» — сохрани карту с именем или открой уже сохранённую</li>
+        <li>«⬇️ Файлом» — забери карту файлом, «⬆️ Из файла» — загрузи обратно</li>
+        <li>Карта сохраняется сама, даже если закрыть вкладку</li>
+      </ul>`,
+    onOk(){ showHelpSeen(); return true; }
+  });
+}
+function showHelpSeen(){ try{ localStorage.setItem('mk-help-seen','1'); }catch(e){} }
+
+/* ================= events ================= */
+function bind(){
+  $('#nodes').addEventListener('click', e => {
+    const el = e.target.closest('.node');
+    if (el){ e.stopPropagation(); select(el.dataset.id); }
+  });
+  $('#nodes').addEventListener('dblclick', e => {
+    const el = e.target.closest('.node');
+    if (el){ e.stopPropagation(); select(el.dataset.id); editNode(el.dataset.id); }
+  });
+
+  $('#toolbar').addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b || !selected) return;
+    e.stopPropagation();
+    const act = b.dataset.act;
+    if (act === 'add') addBranch(selected);
+    else if (act === 'edit') editNode(selected);
+    else if (act === 'collapse') toggleCollapse(selected);
+    else if (act === 'del') deleteNode(selected);
+  });
+
+  const wrap = $('#wrap');
+  wrap.addEventListener('pointerdown', e => {
+    if (e.target.closest('.node, #toolbar, .chip, #zoomBox')) return;
+    dragging = true; dragMoved = false;
+    dragStart = { x:e.clientX, y:e.clientY, panX, panY };
+    wrap.classList.add('grabbing');
+    wrap.setPointerCapture(e.pointerId);
+  });
+  wrap.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    const dx = e.clientX - dragStart.x, dy = e.clientY - dragStart.y;
+    if (Math.abs(dx) + Math.abs(dy) > 5) dragMoved = true;
+    panX = dragStart.panX + dx;
+    panY = dragStart.panY + dy;
+    applyTransform();
+  });
+  wrap.addEventListener('pointerup', e => {
+    if (!dragging) return;
+    dragging = false;
+    wrap.classList.remove('grabbing');
+    if (!dragMoved && !e.target.closest('.node, #toolbar, .chip, #zoomBox')) select(null);
+  });
+  wrap.addEventListener('pointercancel', () => { dragging = false; wrap.classList.remove('grabbing'); });
+
+  wrap.addEventListener('wheel', e => {
+    e.preventDefault();
+    const rect = wrap.getBoundingClientRect();
+    const mx = e.clientX - rect.left - rect.width/2;
+    const my = e.clientY - rect.top - rect.height/2;
+    const wx = (mx - panX) / zoom, wy = (my - panY) / zoom;
+    const nz = Math.min(2.2, Math.max(0.25, zoom * (e.deltaY < 0 ? 1.12 : 0.89)));
+    panX = mx - wx * nz;
+    panY = my - wy * nz;
+    zoom = nz;
+    applyTransform();
+  }, { passive:false });
+
+  $('#zoomIn').onclick = () => { zoom = Math.min(2.2, zoom * 1.2); applyTransform(); };
+  $('#zoomOut').onclick = () => { zoom = Math.max(0.25, zoom / 1.2); applyTransform(); };
+  $('#zoomFit').onclick = fit;
+
+  $('#btnTasks').onclick = openSide;
+  $('#sideClose').onclick = closeSide;
+  $('#btnLib').onclick = openLib;
+  $('#libClose').onclick = closeLib;
+  $('#libSave').onclick = saveToLib;
+  $('#libExport').onclick = exportFile;
+  $('#libImport').onclick = () => $('#fileInput').click();
+  $('#fileInput').onchange = e => { importFile(e.target.files[0]); e.target.value = ''; };
+  $('#backdrop').onclick = () => { closeSide(); closeLib(); };
+  $('#btnHelp').onclick = showHelp;
+  $('#btnPrint').onclick = () => window.print();
+  $('#btnNew').onclick = newMap;
+  $('#taskChipX').onclick = () => { chipHidden = true; updateChips(); };
+  $('#cardsTab').onclick = () => {
+    const t = TASKS.find(x => x.id === state.task);
+    if (t && t.cards) openCards(t.cards);
+  };
+  $('#cardsClose').onclick = () => {
+    const t = TASKS.find(x => x.id === state.task);
+    closeCards();
+    if (t && t.cards) showCardsTab(t.cards);
+  };
+
+  $('#modalOk').onclick = () => { if (modalOnOk) modalOnOk(); };
+  $('#modalCancel').onclick = hideModal;
+  $('#modal').addEventListener('click', e => { if (e.target === $('#modal')) hideModal(); });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape'){
+      if (!$('#modal').hidden){ hideModal(); return; }
+      if ($('#side').classList.contains('on')){ closeSide(); return; }
+      if ($('#libPanel').classList.contains('on')){ closeLib(); return; }
+      if ($('#cardsPanel').classList.contains('on')){
+        const t = TASKS.find(x => x.id === state.task);
+        closeCards();
+        if (t && t.cards) showCardsTab(t.cards);
+        return;
+      }
+      select(null);
+    }
+    if ((e.key === 'Delete' || e.key === 'Backspace') && selected && $('#modal').hidden){
+      if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
+      e.preventDefault();
+      deleteNode(selected);
+    }
+  });
+
+  window.addEventListener('resize', () => { updateToolbar(); });
+}
+
+/* ================= boot ================= */
+load();
+bind();
+render();
+requestAnimationFrame(() => {
+  fit();
+  const t0 = TASKS.find(x => x.id === state.task);
+  if (t0 && t0.cards) showCardsTab(t0.cards);
+  let seen = false;
+  try{ seen = !!localStorage.getItem('mk-help-seen'); }catch(e){}
+  if (!seen) setTimeout(showHelp, 450);
+});
+
+// для тестов и отладки
+window.__mk = { get state(){ return state; }, TASKS, NN_SIGHTS, edgePathStr, segHits, boxOf };
+
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>О проекте — Карта мыслей</title>
+<meta name="description" content="Как устроен сайт, откуда взялись данные о местах, как запустить его локально и что проверяют автотесты.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%97%BA%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="index.html">
+      <span class="logo">🗺️</span>
+      <span>Карта мыслей<small>ментальные карты для детей</small></span>
+    </a>
+    <nav class="nav">
+      <a href="mindmap-kids.html">Приложение</a>
+      <a href="mesta.html">Места</a>
+      <a href="plan.html">План занятий</a>
+      <a href="index.html#features">Возможности</a>
+      <a href="proekt.html" class="is-active">О проекте</a>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="mindmap-kids.html">Открыть приложение →</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap article-wrap">
+    <div class="article-head">
+      <div class="breacrumps"><a href="index.html">Главная</a> → О проекте</div>
+      <h1>О проекте</h1>
+      <p class="lead">Как устроен сайт, откуда взялись данные о местах, как запустить его локально и что проверяют автотесты.</p>
+      <div class="chips"><span class="chip green">устройство</span><span class="chip green">данные</span><span class="chip green">тесты</span></div>
+    </div>
+
+    <article class="article">
+      <nav class="toc" aria-label="На этой странице"><h4>На этой странице</h4><ul><li><a href="#stranitsy-sayta">Страницы сайта</a></li><li><a href="#struktura-faylov">Структура файлов</a></li><li><a href="#kak-zapustit-lokalno">Как запустить локально</a></li><li><a href="#publikatsiya">Публикация</a></li><li><a href="#kak-obnovit-tekstovye-stranitsy">Как обновить текстовые страницы</a></li><li><a href="#dannye-o-mestah">Данные о местах</a></li><li><a href="#testy">Тесты</a></li><li><a href="#kak-ustroeno-prilozhenie">Как устроено приложение</a></li><li><a href="#izvestnye-ogranicheniya">Известные ограничения</a></li><li><a href="#idei-na-buduschee">Идеи на будущее</a></li></ul></nav>
+      <p>Учебный сайт для детей 8–10 лет: ребёнок учится составлять <strong>ментальные карты</strong> на материале
+проекта <a href="https://github.com/ArtIgnat2000/AttractionsNN">AttractionsNN</a> — 27 достопримечательностей
+Нижнего Новгорода, собранных в 6 маршрутов.</p>
+<p>Главный экран — интерактивное приложение: 9 заданий, карточки с фактами о местах,
+автоматическая раскладка веток и линий, сохранение карт в браузере и экспорт файлом.</p>
+<h2 id="stranitsy-sayta">Страницы сайта</h2>
+<table>
+<thead>
+<tr>
+<th>Адрес</th>
+<th>Что это</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>index.html</code></td>
+<td>Главная: зачем нужен сайт, что внутри, с чего начать</td>
+</tr>
+<tr>
+<td><code>mindmap-kids.html</code></td>
+<td><strong>Само приложение</strong> — один самодостаточный файл (HTML + CSS + JS, без внешних зависимостей, работает офлайн)</td>
+</tr>
+<tr>
+<td><code>mesta.html</code></td>
+<td>Каталог 27 мест: шесть маршрутов, описание и факт о каждом (собирается из <code>data/nn-data.js</code>)</td>
+</tr>
+<tr>
+<td><code>plan.html</code></td>
+<td>План занятий на 4 раза для взрослого (собран из <code>plan-zanyatiy-mentalkarty.md</code>)</td>
+</tr>
+<tr>
+<td><code>proekt.html</code></td>
+<td>Эта страница: устройство проекта, данные, тесты</td>
+</tr>
+</tbody>
+</table>
+<h2 id="struktura-faylov">Структура файлов</h2>
+<pre><code>index.html                      главная страница сайта
+mindmap-kids.html               приложение (главный продукт)
+mesta.html                      каталог «27 мест» (собран из данных, не править руками)
+plan.html, proekt.html          собранные из markdown страницы (не править руками)
+
+plan-zanyatiy-mentalkarty.md    исходник плана занятий
+README.md                       исходник этой страницы
+HANDOFF.md                      заметка для разработчика: архитектура и тесты
+
+assets/site.css                 стили лендинга и текстовых страниц
+assets/shot-dense.png           скриншот: карта 27/27
+assets/shot-lib.png             скриншот: библиотека карт
+
+data/nn-data.js                 данные AttractionsNN (объект siteData)
+data/nn-embed.js                те же данные в виде строк для встраивания в приложение
+
+tests/smoke2.py                 регрессия: задания, карточки, признаки, автосохранение
+tests/smoke3.py                 плотная карта 27 мест, библиотека, экспорт/импорт JSON
+tests/route_test.py             юнит-тест обхода линий вокруг карточек
+
+tools/build_pages.py            собирает plan.html и proekt.html из markdown
+tools/build_places.py           собирает mesta.html из data/nn-data.js
+tools/sitekit.py                общая шапка и подвал генерируемых страниц
+
+mentalkarty-perenos.zip         исходный архив, с которого начат сайт
+</code></pre>
+<h2 id="kak-zapustit-lokalno">Как запустить локально</h2>
+<p>Нужен только Python 3 — приложение статическое, сборка не требуется:</p>
+<pre><code class="language-bash">python3 -m http.server 8000
+# открыть http://localhost:8000
+</code></pre>
+<p>Файл <code>mindmap-kids.html</code> можно открыть и просто двойным кликом — он работает и с <code>file://</code>.</p>
+<h2 id="publikatsiya">Публикация</h2>
+<p>Сайт статический — его можно раздать любым веб-сервером или открыть файлом.
+В репозитории есть workflow <code>.github/workflows/pages.yml</code>: после пуша в <code>main</code>
+он выкладывает сайт на GitHub Pages (в настройках репозитория нужно выбрать
+Settings → Pages → Source: <strong>GitHub Actions</strong>).</p>
+<h2 id="kak-obnovit-tekstovye-stranitsy">Как обновить текстовые страницы</h2>
+<p><code>plan.html</code> и <code>proekt.html</code> генерируются — правьте markdown, а не HTML:</p>
+<pre><code class="language-bash">pip install markdown
+python3 tools/build_pages.py    # plan.html и proekt.html из markdown
+python3 tools/build_places.py   # mesta.html из данных о местах
+</code></pre>
+<h2 id="dannye-o-mestah">Данные о местах</h2>
+<p>Карточки в приложении совпадают с <code>assets/data.js</code> проекта AttractionsNN: 27 мест,
+6 зон-маршрутов и 4 признака («С историей», «Красивое», «Интересное», «Любимое»).
+Если в AttractionsNN добавились места, обновите <code>data/nn-data.js</code>, перегенерируйте
+<code>data/nn-embed.js</code> и вставьте данные в блок <code>NN_SIGHTS</code> внутри <code>mindmap-kids.html</code>.</p>
+<h2 id="testy">Тесты</h2>
+<p>Нужны Python и Playwright с Chromium:</p>
+<pre><code class="language-bash">pip install playwright
+playwright install chromium
+
+python3 tests/smoke2.py
+python3 tests/smoke3.py
+python3 tests/route_test.py
+</code></pre>
+<p>Тесты открывают приложение через <code>file://</code>, проходят задания, проверяют, что линии
+не заходят в карточки и что сохранение/экспорт работают.</p>
+<h2 id="kak-ustroeno-prilozhenie">Как устроено приложение</h2>
+<ul>
+<li>Один файл, код в IIFE; состояние: <code>state = {root, nodes, task, name, libId, seq}</code>.</li>
+<li>Ключи хранилища: <code>mindmap-kid-v1</code> (текущая карта), <code>mindmap-lib-v1</code> (библиотека),
+  <code>mk-help-seen</code> (справка показана).</li>
+<li>Раскладка: <code>assignAng</code> (углы, взвешены по числу листьев) → <code>fitRadii</code> (зазоры по дуге) →
+  позиции → <code>separateNodes</code> (добивка зазоров) → <code>drawLinks</code> (<code>rayExit</code> / <code>segHits</code> / <code>routeAStar</code>).</li>
+<li>Линии обрываются у края своей карточки (зазор 3 px) и обходят чужие карточки по их углам.</li>
+<li>Точки входа для тестов: <code>window.__mk</code> (state, TASKS, NN_SIGHTS, edgePathStr, segHits, boxOf).</li>
+</ul>
+<h2 id="izvestnye-ogranicheniya">Известные ограничения</h2>
+<ul>
+<li>Сохранённые карты лежат в localStorage браузера и не переезжают на другое устройство —
+  для переноса есть экспорт файлом («⬇️ Файлом»).</li>
+<li>Нет ручного перетаскивания узлов: раскладка всегда рассчитывается автоматически.</li>
+<li>Обход линий строится по углам карточек; на экстремально плотных картах возможны длинные объезды.</li>
+</ul>
+<h2 id="idei-na-buduschee">Идеи на будущее</h2>
+<ul>
+<li>иконки-картинки у мест;</li>
+<li>перетаскивание веток;</li>
+<li>импорт мест из CSV;</li>
+<li>режим «проверь меня» (спрятать названия и вспомнить).</li>
+</ul>
+    </article>
+
+    <div class="end-nav">
+      <a class="btn btn-primary" href="mindmap-kids.html">🗺️ Открыть приложение</a>
+      <a class="btn btn-ghost" href="plan.html">📘 План занятий</a>
+      <a class="btn btn-ghost" href="index.html">← На главную</a>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="footer-note" style="margin:0 0 40px;border:0;padding:0">
+      Исходный markdown этой страницы: <a href="README.md">README.md</a>.
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>Приложение</h4>
+        <a href="mindmap-kids.html">Открыть карту мыслей</a>
+        <a href="mesta.html">27 мест Нижнего Новгорода</a>
+        <a href="plan.html">План занятий на 4 раза</a>
+        <a href="proekt.html">О проекте и файлах</a>
+      </div>
+      <div>
+        <h4>Материалы</h4>
+        <a href="https://artignat2000.github.io/AttractionsNN/" target="_blank" rel="noopener">Презентация «Нижний Новгород»</a>
+        <a href="data/nn-data.js" download>Данные о 27 местах (js)</a>
+        <a href="plan-zanyatiy-mentalkarty.md" download>План занятий (markdown)</a>
+      </div>
+      <div>
+        <h4>Проект</h4>
+        <a href="https://github.com/ArtIgnat2000/AttractionsNN" target="_blank" rel="noopener">AttractionsNN на GitHub</a>
+        <a href="https://github.com/ArtIgnat2000/mindmap" target="_blank" rel="noopener">Репозиторий сайта</a>
+        <a href="HANDOFF.md" download>HANDOFF.md для разработчика</a>
+      </div>
+    </div>
+    <div class="footer-note">
+      «Карта мыслей» — учебный проект для школьного задания по окружающему миру.
+      Данные о достопримечательностях — из проекта AttractionsNN. Карты хранятся в браузере (localStorage) и не покидают устройство.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

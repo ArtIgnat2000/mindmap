@@ -1,0 +1,45 @@
+# Публикация сайта на GitHub Pages при пуше в main.
+# В настройках репозитория: Settings → Pages → Source: «GitHub Actions».
+name: Deploy site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Собрать статический сайт
+        run: |
+          mkdir -p _site
+          cp -r index.html plan.html proekt.html mesta.html mindmap-kids.html _site/
+          cp -r assets data _site/
+          cp plan-zanyatiy-mentalkarty.md README.md HANDOFF.md _site/
+          touch _site/.nojekyll
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
