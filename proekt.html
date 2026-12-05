@@ -95,6 +95,7 @@ data/nn-embed.js                те же данные в виде строк д
 tests/smoke2.py                 регрессия: задания, карточки, признаки, автосохранение
 tests/smoke3.py                 плотная карта 27 мест, библиотека, экспорт/импорт JSON
 tests/smoke4.py                 перенос карт: архивы, имена файлов, импорт без дубликатов
+tests/smoke5.py                 линии не пропадают при 1..10 ветках (регрессия shiftPath)
 tests/route_test.py             юнит-тест обхода линий вокруг карточек
 
 tools/build_pages.py            собирает plan.html и proekt.html из markdown
@@ -162,6 +163,7 @@ playwright install chromium
 python3 tests/smoke2.py
 python3 tests/smoke3.py
 python3 tests/smoke4.py
+python3 tests/smoke5.py
 python3 tests/route_test.py
 </code></pre>
 <p>Тесты открывают приложение через <code>file://</code>, проходят задания, проверяют, что линии
@@ -174,6 +176,8 @@ python3 tests/route_test.py
 <li>Раскладка: <code>assignAng</code> (углы, взвешены по числу листьев) → <code>fitRadii</code> (зазоры по дуге) →
   позиции → <code>separateNodes</code> (добивка зазоров) → <code>drawLinks</code> (<code>rayExit</code> / <code>segHits</code> / <code>routeAStar</code>).</li>
 <li>Линии обрываются у края своей карточки (зазор 3 px) и обходят чужие карточки по их углам.</li>
+<li>Геометрия округляется до сотых (<code>rnd</code>), а <code>shiftPath</code> понимает числа вида <code>1e-14</code> —
+  иначе путь не сдвигался на <code>OFF</code> и линия уезжала в угол экрана.</li>
 <li>Точки входа для тестов: <code>window.__mk</code> (state, TASKS, NN_SIGHTS, edgePathStr, segHits, boxOf).</li>
 </ul>
 <h2 id="izvestnye-ogranicheniya">Известные ограничения</h2>

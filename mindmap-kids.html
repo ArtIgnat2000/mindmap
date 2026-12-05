@@ -851,6 +851,9 @@ function load(){
 const L_PAD = 3;      // зазор между линией и краем своей карточки
 const L_MARGIN = 14;  // отступ линии от чужих карточек
 
+// Округление до сотых: убирает шум вида 1e-14, из-за которого ломались пути SVG.
+function rnd(v){ return Math.round(v * 100) / 100; }
+
 function boxOf(n){ return { x:n._x - n._w/2, y:n._y - n._h/2, w:n._w, h:n._h }; }
 function grow(b, g){ return { x:b.x - g, y:b.y - g, w:b.w + 2*g, h:b.h + 2*g }; }
 
@@ -862,7 +865,7 @@ function rayExit(cx, cy, tx, ty, b){
   if (Math.abs(dx) > 1e-9) t = Math.min(t, hw/Math.abs(dx));
   if (Math.abs(dy) > 1e-9) t = Math.min(t, hh/Math.abs(dy));
   if (!isFinite(t) || t > 1) t = 1;
-  return { x: cx + dx*t, y: cy + dy*t };
+  return { x: rnd(cx + dx*t), y: rnd(cy + dy*t) };
 }
 
 // Пересекает ли отрезок ВНУТРЕННОСТЬ прямоугольника r (касание по краю — не пересечение).
@@ -950,8 +953,8 @@ function polyToPath(P){
     if (!l || Math.hypot(p.x - l.x, p.y - l.y) > 0.5) pts.push(p);
   }
   if (pts.length < 2) return '';
-  if (pts.length === 2) return `M ${pts[0].x} ${pts[0].y} L ${pts[1].x} ${pts[1].y}`;
-  let d = `M ${pts[0].x} ${pts[0].y}`;
+  if (pts.length === 2) return `M ${rnd(pts[0].x)} ${rnd(pts[0].y)} L ${rnd(pts[1].x)} ${rnd(pts[1].y)}`;
+  let d = `M ${rnd(pts[0].x)} ${rnd(pts[0].y)}`;
   for (let i = 1; i < pts.length - 1; i++){
     const a = pts[i-1], v = pts[i], b = pts[i+1];
     const la = Math.hypot(v.x - a.x, v.y - a.y), lb = Math.hypot(b.x - v.x, b.y - v.y);
@@ -991,7 +994,7 @@ function edgePathStr(P, C, all){
     const dx = E.x - S.x, dy = E.y - S.y;
     const len = Math.hypot(dx, dy) || 1;
     const off = len * 0.14;
-    const ctrl = { x: mx + (-dy/len)*off, y: my + (dx/len)*off };
+    const ctrl = { x: rnd(mx + (-dy/len)*off), y: rnd(my + (dx/len)*off) };
     let bowOk = true;
     for (let i = 1; i <= 12 && bowOk; i++){
       const t = i / 13;
@@ -1099,14 +1102,19 @@ function drawLinks(visible){
   });
 }
 
-// Сдвигает координаты пути на (dx,dy): M/L/Q используют x y через пробел.
+// Сдвигает координаты пути на (dx,dy). Понимает M/L/Q и числа вида 1.2e-14:
+// старый вариант на таких числах не срабатывал и линия уезжала в угол экрана.
 function shiftPath(d, dx, dy){
-  return d.replace(/([MLQ])\s*(-?[\d.]+)\s+(-?[\d.]+)(?:\s+(-?[\d.]+)\s+(-?[\d.]+))?/g,
-    (m, cmd, a, b, c, e) => {
-      const x1 = parseFloat(a) + dx, y1 = parseFloat(b) + dy;
-      if (c === undefined) return `${cmd} ${x1} ${y1}`;
-      return `${cmd} ${x1} ${y1} ${parseFloat(c) + dx} ${parseFloat(e) + dy}`;
-    });
+  const NUM = /-?\d*\.?\d+(?:e[-+]?\d+)?/gi;
+  return d.replace(/([MLQ])([^MLQ]+)/g, (m, cmd, rest) => {
+    const nums = rest.match(NUM);
+    if (!nums || nums.length < 2) return m;
+    const out = [];
+    for (let i = 0; i + 1 < nums.length; i += 2){
+      out.push(rnd(parseFloat(nums[i]) + dx), rnd(parseFloat(nums[i+1]) + dy));
+    }
+    return cmd + ' ' + out.join(' ') + ' ';
+  });
 }
 
 /* ================= layout & render ================= */
@@ -2097,7 +2105,7 @@ requestAnimationFrame(() => {
 // для тестов и отладки
 window.__mk = { get state(){ return state; }, TASKS, NN_SIGHTS, edgePathStr, segHits, boxOf,
   currentPack, libraryPack, importLibrary, importFile, exportFile, exportAll, safeName, fileStamp,
-  loadLib, saveLib, serialize };
+  loadLib, saveLib, serialize, shiftPath, rnd, rayExit };
 
 })();
 </script>

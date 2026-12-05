@@ -42,6 +42,8 @@
 - Раскладка: `assignAng` (углы, взвешены по числу листьев) → `fitRadii` (зазоры по дуге) → позиции → `separateNodes` (добивка) → `drawLinks` (`rayExit` / `segHits` / `routeAStar`).
 - Точки входа для тестов: `window.__mk` (state, TASKS, NN_SIGHTS, edgePathStr, segHits, boxOf).
 - Координаты путей SVG сдвинуты на `OFF = 4000` (см. `shiftPath`).
+  `shiftPath` понимает экспоненциальную запись (`1e-14`), а геометрия округляется (`rnd`):
+  раньше на числах такого вида путь не сдвигался и линии у горизонтальных веток исчезали.
 - Данные карточек встроены из проекта AttractionsNN: если `assets/data.js` обновится — перегенерировать `nn-embed.js` и вставить в `mindmap-kids.html` (блок `NN_SIGHTS`).
 
 ## Тесты
@@ -51,6 +53,8 @@
 ```bash
 python3 tests/smoke2.py
 python3 tests/smoke3.py
+python3 tests/smoke4.py
+python3 tests/smoke5.py
 python3 tests/route_test.py
 ```
 
