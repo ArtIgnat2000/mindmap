@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <title>Карта мыслей — ментальные карты для детей · Нижний Новгород</title>
-<meta name="description" content="Игра для детей 8–10 лет: собери ментальную карту Нижнего Новгорода. 9 заданий, 27 карточек с фактами о местах, 6 маршрутов. Работает офлайн, карты сохраняются сами.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%97%BA%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Приложение для детей 8–10 лет: собери ментальную карту Нижнего Новгорода. 27 мест, 6 маршрутов, 9 заданий. Без регистрации, карта сохраняется в браузере.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%234653e0'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M50 50 31 31M50 50l19-19M50 50l20 4M50 50 34 68'/%3E%3C/g%3E%3Cg fill='%23fff'%3E%3Ccircle cx='50' cy='50' r='7'/%3E%3Ccircle cx='31' cy='31' r='5'/%3E%3Ccircle cx='69' cy='31' r='5'/%3E%3Ccircle cx='70' cy='54' r='5'/%3E%3Ccircle cx='34' cy='68' r='5'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/home.css">
 </head>
@@ -15,7 +15,14 @@
 <header class="site-header">
   <div class="wrap bar">
     <a class="brand" href="index.html">
-      <span class="logo">🗺️</span>
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <path d="M12 12 9 9M12 12l3-3M12 12l3.2.7M12 12 8.8 15"/>
+          <circle cx="12" cy="12" r="1.9" fill="currentColor" stroke="none"/>
+          <circle cx="8.4" cy="8.4" r="1.5"/><circle cx="15.6" cy="8.4" r="1.5"/>
+          <circle cx="15.8" cy="13.4" r="1.5"/><circle cx="8.2" cy="15.6" r="1.5"/>
+        </svg>
+      </span>
       <span>Карта мыслей<small>ментальные карты для детей</small></span>
     </a>
     <nav class="nav">
@@ -24,141 +31,165 @@
       <a href="plan.html">План занятий</a>
       <a href="proekt.html">О проекте</a>
     </nav>
-    <a class="btn btn-primary btn-sm" href="mindmap-kids.html">Играть →</a>
+    <a class="header-cta" href="mindmap-kids.html">Открыть</a>
   </div>
 </header>
 
 <main>
 
-  <!-- ================= ГЕРОЙ: одна кнопка ================= -->
-  <section class="hero-home">
-    <div class="hero-stickers" aria-hidden="true">
-      <span>⭐</span><span>🎈</span><span>✨</span><span>🎉</span>
-    </div>
+  <!-- ================= ПЕРВЫЙ ЭКРАН ================= -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow"><i aria-hidden="true"></i> Для детей 8–10 лет</p>
 
-    <div class="wrap hero-inner">
-      <p class="hero-tag">🗺️ для детей 8–10 лет</p>
+        <h1 class="hero-title">Собери карту мыслей<br>про <em>Нижний Новгород</em></h1>
 
-      <h1 class="hero-title">Карта мыслей<br><span class="grad">про Нижний Новгород</span></h1>
+        <p class="hero-lead">
+          27 мест города, 9 заданий и карточки с фактами.
+          Читай, выбирай своё — и раскладывай по веткам.
+        </p>
 
-      <p class="hero-sub">
-        Девять заданий и 27 карточек с фактами. Читай про кремль, Стрелку и Покровскую —
-        и раскладывай места по веткам своей карты.
-      </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-xl" href="mindmap-kids.html">Начать</a>
+        </div>
 
-      <a class="btn btn-primary btn-hero" href="mindmap-kids.html">▶ Начать</a>
-      <p class="hero-hint">Нажми — откроется игра. Карта сохранится сама, даже если закрыть вкладку.</p>
+        <p class="hero-note">Без регистрации и без интернета. Карта сохраняется сама.</p>
 
-      <ul class="badges">
-        <li><b>27</b><span>мест</span></li>
-        <li><b>6</b><span>маршрутов</span></li>
-        <li><b>9</b><span>заданий</span></li>
-        <li><b>4</b><span>признака</span></li>
-      </ul>
+        <div class="hero-facts">
+          <div class="fact"><b>27</b><span>мест</span></div>
+          <div class="fact"><b>6</b><span>маршрутов</span></div>
+          <div class="fact"><b>9</b><span>заданий</span></div>
+          <div class="fact"><b>4</b><span>признака</span></div>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 320 300" role="presentation" focusable="false">
+          <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <path d="M160 150C132 128 108 104 84 82"/>
+            <path d="M160 150c26-24 52-50 80-72"/>
+            <path d="M160 150c36-2 64 0 92 2"/>
+            <path d="M160 150c30 28 56 54 78 80"/>
+            <path d="M160 150c-24 30-44 58-62 86"/>
+            <path class="a" d="M160 150c-32 8-64 14-92 18"/>
+          </g>
+          <circle class="center" cx="160" cy="150" r="9"/>
+          <g class="n">
+            <circle cx="84" cy="82" r="6"/>
+            <circle cx="240" cy="78" r="6"/>
+            <circle cx="252" cy="152" r="6"/>
+            <circle cx="238" cy="230" r="6"/>
+            <circle cx="98" cy="236" r="6"/>
+            <circle class="acc" cx="68" cy="168" r="6"/>
+          </g>
+        </svg>
+      </div>
     </div>
   </section>
 
-  <!-- ================= КАК ИГРАТЬ ================= -->
-  <section class="how">
+  <!-- ================= КАК ЭТО РАБОТАЕТ ================= -->
+  <section class="section section-line">
     <div class="wrap">
-      <h2 class="h2">Как играть</h2>
-      <p class="section-lead">Три шага — и карта готова. Начинать всегда с первой кнопки вверху.</p>
+      <h2>Как это работает</h2>
+      <p class="section-lead">Три шага, и карта готова.</p>
 
-      <ol class="steps-home">
+      <ol class="steps">
         <li>
           <h3>Выбери задание</h3>
-          <p>Начни с «🗺 Карта города»: в ней шесть маршрутов — как шесть веток.</p>
+          <p>Начни с «Карты города»: шесть маршрутов — шесть веток.</p>
         </li>
         <li>
-          <h3>Читай карточки</h3>
-          <p>Справа лежат карточки мест. Прочитал факт — нажми, и место встанет в свою ветку.</p>
+          <h3>Прочитай карточку</h3>
+          <p>У каждого места короткий факт. Нажал — место встало в свою ветку.</p>
         </li>
         <li>
-          <h3>Собери 27 из 27</h3>
-          <p>Когда все места на месте — конфетти. Карту можно распечатать и рассказать по ней.</p>
+          <h3>Собери все 27</h3>
+          <p>Когда все места на месте — конфетти. Карту можно распечатать.</p>
         </li>
       </ol>
     </div>
   </section>
 
   <!-- ================= ЧТО ВНУТРИ ================= -->
-  <section class="inside">
+  <section class="section section-line">
     <div class="wrap">
-      <div class="inside-head">
-        <h2 class="h2">Что внутри</h2>
-        <p class="section-lead">Ничего не нужно устанавливать: игра открывается в браузере.</p>
-      </div>
+      <h2>Что внутри</h2>
+      <p class="section-lead">Ничего устанавливать не нужно: игра открывается в браузере.</p>
 
-      <div class="cards-home">
-        <article class="card-home">
-          <div class="ico ico-blue">📋</div>
+      <div class="features">
+        <div class="feature">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+              <path d="M4 7h16M4 12h16M4 17h9"/>
+            </svg>
+          </div>
           <h3>9 заданий</h3>
-          <p>Карта города, признаки мест, рассказ, «за и против», ассоциации и своя карта.</p>
-        </article>
-        <article class="card-home">
-          <div class="ico ico-violet">📚</div>
+          <p>Карта города, признаки мест, рассказ, «за и против», своя карта.</p>
+        </div>
+
+        <div class="feature">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="5" width="13" height="14" rx="2.5"/>
+              <path d="M19 8v10a2 2 0 0 1-2 2H7"/>
+            </svg>
+          </div>
           <h3>27 карточек</h3>
-          <p>Каждое место — короткое описание и один «вау-факт». Главные места отмечены ⭐.</p>
-        </article>
-        <article class="card-home">
-          <div class="ico ico-green">💾</div>
-          <h3>Сохраняется само</h3>
-          <p>Карта не пропадёт при перезагрузке. А ещё её можно распечатать.</p>
-        </article>
-        <article class="card-home">
-          <div class="ico ico-amber">📦</div>
-          <h3>Перенос файлом</h3>
-          <p>Скачай карту — или все карты одним файлом — и открой на другом компьютере.
-             Файл можно просто перетащить в окно.</p>
-        </article>
+          <p>Что это за место и один «вау-факт». Главные места отмечены звёздочкой.</p>
+        </div>
+
+        <div class="feature">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 4v11m0 0 4-4m-4 4-4-4"/>
+              <path d="M4 18h16"/>
+            </svg>
+          </div>
+          <h3>Сохранение и перенос</h3>
+          <p>Карта хранится в браузере. Можно скачать файлом и открыть на другом компьютере.</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ================= ПРИМЕР КАРТЫ (маленький) ================= -->
-  <section class="result">
-    <div class="wrap result-inner">
-      <div class="result-text">
-        <h2 class="h2">Как выглядит готовая карта</h2>
-        <p>Слева идеи, справа ветки: вокруг кремля, Покровская, Стрелка, зелёные места…</p>
-        <p class="note">📷 Это картинка-пример. Работать нужно в игре — нажми кнопку «Начать».</p>
-        <a class="btn btn-ghost" href="mindmap-kids.html">Открыть игру →</a>
+  <!-- ================= ПРИМЕР ================= -->
+  <section class="section section-line">
+    <div class="wrap example">
+      <div>
+        <h2>Как выглядит готовая карта</h2>
+        <p class="section-lead">Шесть веток и все 27 мест на своих маршрутах.</p>
+        <p class="note"><span aria-hidden="true">📷</span> Это картинка-пример. Строить свою карту нужно в игре.</p>
       </div>
 
-      <figure class="result-shot">
+      <figure>
         <img src="assets/shot-dense.png" width="1440" height="900" loading="lazy"
-             alt="Пример готовой карты: центральная тема «Достопримечательности Нижнего Новгорода» и шесть цветных веток с местами">
+             alt="Пример готовой карты: тема «Достопримечательности Нижнего Новгорода» и шесть цветных веток с местами">
         <figcaption>карта 27 из 27</figcaption>
       </figure>
     </div>
   </section>
 
-  <!-- ================= ДЛЯ ВЗРОСЛЫХ ================= -->
-  <section class="adults">
-    <div class="wrap adults-box">
-      <div>
-        <p class="kicker">Для взрослых</p>
-        <h2>План занятий и материалы</h2>
-        <p>Четыре встречи по 20–30 минут, каталог всех мест и данные исходного проекта —
-           чтобы помочь ребёнку и проверить карту.</p>
-      </div>
-      <div class="adults-links">
-        <a href="plan.html">📘 План занятий</a>
-        <a href="mesta.html">📚 27 мест</a>
-        <a href="proekt.html">ℹ️ О проекте</a>
-        <a href="https://artignat2000.github.io/AttractionsNN/" target="_blank" rel="noopener">🎬 Презентация</a>
+  <!-- ================= РОДИТЕЛЯМ ================= -->
+  <section class="parents section-line">
+    <div class="wrap">
+      <h2>Родителям</h2>
+      <p>План на четыре занятия по 20–30 минут, каталог всех мест и данные исходного проекта.</p>
+      <div class="parents-links">
+        <a href="plan.html">План занятий</a>
+        <a href="mesta.html">Все 27 мест</a>
+        <a href="proekt.html">О проекте</a>
+        <a href="https://artignat2000.github.io/AttractionsNN/" target="_blank" rel="noopener">Презентация «Нижний Новгород»</a>
       </div>
     </div>
   </section>
 
-  <!-- ================= ФИНАЛЬНЫЙ ПРИЗЫВ ================= -->
-  <section class="final-cta">
+  <!-- ================= ФИНАЛ ================= -->
+  <section class="final section-line">
     <div class="wrap">
-      <div class="cta-card">
-        <h2>Готов?</h2>
-        <p>Открывай игру — первая ветка появится через минуту.</p>
-        <a class="btn btn-hero" href="mindmap-kids.html">▶ Начать</a>
-      </div>
+      <h2>Начнём?</h2>
+      <p>Открывается в браузере — ничего устанавливать не нужно.</p>
+      <a class="btn btn-primary btn-xl" href="mindmap-kids.html">Начать</a>
     </div>
   </section>
 
@@ -172,24 +203,28 @@
         <a href="mindmap-kids.html">Открыть карту мыслей</a>
         <a href="mesta.html">27 мест Нижнего Новгорода</a>
         <a href="plan.html">План занятий на 4 раза</a>
-        <a href="proekt.html">О проекте и файлах</a>
       </div>
       <div>
         <h4>Материалы</h4>
-        <a href="https://artignat2000.github.io/AttractionsNN/" target="_blank" rel="noopener">Презентация «Нижний Новгород»</a>
-        <a href="data/nn-data.js" download>Данные о 27 местах (js)</a>
-        <a href="plan-zanyatiy-mentalkarty.md" download>План занятий (markdown)</a>
+        <a href="https://artignat2000.github.io/AttractionsNN/" target="_blank" rel="noopener">Презентация проекта</a>
+        <a href="data/nn-data.js" download>Данные о 27 местах</a>
+        <a href="plan-zanyatiy-mentalkarty.md" download>План занятий (md)</a>
       </div>
       <div>
         <h4>Проект</h4>
-        <a href="https://github.com/ArtIgnat2000/AttractionsNN" target="_blank" rel="noopener">AttractionsNN на GitHub</a>
-        <a href="https://github.com/ArtIgnat2000/mindmap" target="_blank" rel="noopener">Репозиторий сайта</a>
-        <a href="HANDOFF.md" download>HANDOFF.md для разработчика</a>
+        <a href="proekt.html">О проекте</a>
+        <a href="https://github.com/ArtIgnat2000/AttractionsNN" target="_blank" rel="noopener">AttractionsNN</a>
+        <a href="HANDOFF.md" download>HANDOFF.md</a>
+      </div>
+      <div>
+        <h4>Дизайн</h4>
+        <a href="docs/design.md">Принципы и исследования</a>
+        <a href="https://github.com/ArtIgnat2000/mindmap" target="_blank" rel="noopener">Репозиторий</a>
       </div>
     </div>
     <div class="footer-note">
-      «Карта мыслей» — учебный проект для школьного задания по окружающему миру.
-      Данные о достопримечательностях — из проекта AttractionsNN. Карты хранятся в браузере (localStorage) и не покидают устройство.
+      Учебный проект для школьного задания по окружающему миру. Данные о достопримечательностях — из проекта
+      AttractionsNN. Карты хранятся в браузере (localStorage) и не покидают устройство.
     </div>
   </div>
 </footer>

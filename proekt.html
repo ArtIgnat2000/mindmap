@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light">
 <title>О проекте — Карта мыслей</title>
 <meta name="description" content="Как устроен сайт, откуда взялись данные о местах, как запустить его локально и что проверяют автотесты.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%97%BA%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%234653e0'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M50 50 31 31M50 50l19-19M50 50l20 4M50 50 34 68'/%3E%3C/g%3E%3Cg fill='%23fff'%3E%3Ccircle cx='50' cy='50' r='7'/%3E%3Ccircle cx='31' cy='31' r='5'/%3E%3Ccircle cx='69' cy='31' r='5'/%3E%3Ccircle cx='70' cy='54' r='5'/%3E%3Ccircle cx='34' cy='68' r='5'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
@@ -14,7 +14,14 @@
 <header class="site-header">
   <div class="wrap bar">
     <a class="brand" href="index.html">
-      <span class="logo">🗺️</span>
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <path d="M12 12 9 9M12 12l3-3M12 12l3.2.7M12 12 8.8 15"/>
+          <circle cx="12" cy="12" r="1.9" fill="currentColor" stroke="none"/>
+          <circle cx="8.4" cy="8.4" r="1.5"/><circle cx="15.6" cy="8.4" r="1.5"/>
+          <circle cx="15.8" cy="13.4" r="1.5"/><circle cx="8.2" cy="15.6" r="1.5"/>
+        </svg>
+      </span>
       <span>Карта мыслей<small>ментальные карты для детей</small></span>
     </a>
     <nav class="nav">
@@ -23,7 +30,7 @@
       <a href="plan.html">План занятий</a>
       <a href="proekt.html" class="is-active">О проекте</a>
     </nav>
-    <a class="btn btn-primary btn-sm" href="mindmap-kids.html">Играть →</a>
+    <a class="header-cta" href="mindmap-kids.html">Открыть</a>
   </div>
 </header>
 
@@ -37,7 +44,7 @@
     </div>
 
     <article class="article">
-      <nav class="toc" aria-label="На этой странице"><h4>На этой странице</h4><ul><li><a href="#stranitsy-sayta">Страницы сайта</a></li><li><a href="#struktura-faylov">Структура файлов</a></li><li><a href="#kak-zapustit-lokalno">Как запустить локально</a></li><li><a href="#publikatsiya">Публикация</a></li><li><a href="#kak-obnovit-tekstovye-stranitsy">Как обновить текстовые страницы</a></li><li><a href="#dannye-o-mestah">Данные о местах</a></li><li><a href="#perenos-kart-na-drugoy-kompyuter">Перенос карт на другой компьютер</a></li><li><a href="#testy">Тесты</a></li><li><a href="#kak-ustroeno-prilozhenie">Как устроено приложение</a></li><li><a href="#izvestnye-ogranicheniya">Известные ограничения</a></li><li><a href="#idei-na-buduschee">Идеи на будущее</a></li></ul></nav>
+      <nav class="toc" aria-label="На этой странице"><h4>На этой странице</h4><ul><li><a href="#stranitsy-sayta">Страницы сайта</a></li><li><a href="#struktura-faylov">Структура файлов</a></li><li><a href="#kak-zapustit-lokalno">Как запустить локально</a></li><li><a href="#dizayn">Дизайн</a></li><li><a href="#publikatsiya">Публикация</a></li><li><a href="#kak-obnovit-tekstovye-stranitsy">Как обновить текстовые страницы</a></li><li><a href="#dannye-o-mestah">Данные о местах</a></li><li><a href="#perenos-kart-na-drugoy-kompyuter">Перенос карт на другой компьютер</a></li><li><a href="#testy">Тесты</a></li><li><a href="#kak-ustroeno-prilozhenie">Как устроено приложение</a></li><li><a href="#izvestnye-ogranicheniya">Известные ограничения</a></li><li><a href="#idei-na-buduschee">Идеи на будущее</a></li></ul></nav>
       <p>Учебный сайт для детей 8–10 лет: ребёнок учится составлять <strong>ментальные карты</strong> на материале
 проекта <a href="https://github.com/ArtIgnat2000/AttractionsNN">AttractionsNN</a> — 27 достопримечательностей
 Нижнего Новгорода, собранных в 6 маршрутов.</p>
@@ -84,8 +91,9 @@ plan-zanyatiy-mentalkarty.md    исходник плана занятий
 README.md                       исходник этой страницы
 HANDOFF.md                      заметка для разработчика: архитектура и тесты
 
-assets/site.css                 базовые стили: шапка, кнопки, подвал, текстовые страницы
+assets/site.css                 базовая система: токены, шапка, кнопки, подвал, текстовые страницы
 assets/home.css                 стили главной страницы
+docs/design.md                  дизайн-бриф: исследования, принципы, решения
 assets/shot-dense.png           скриншот: карта 27/27
 assets/shot-lib.png             скриншот: библиотека карт (архив)
 
@@ -110,6 +118,13 @@ mentalkarty-perenos.zip         исходный архив, с которого
 # открыть http://localhost:8000
 </code></pre>
 <p>Файл <code>mindmap-kids.html</code> можно открыть и просто двойным кликом — он работает и с <code>file://</code>.</p>
+<h2 id="dizayn">Дизайн</h2>
+<p>Внешний вид собран на принципах из <code>docs/design.md</code>: исследования детской юзабилити
+(Nielsen Norman Group, IDC/TIDRC, Lullabot), типографика для начинающих читателей и
+практика продуктов-эталонов вроде Duolingo.</p>
+<p>Коротко: бумажный фон, <strong>один акцент</strong> и одна кнопка на экран, крупный текст (18–19 px),
+кнопки от 52 px с понятным нажатием, заголовки без капса, никакой бесконечной анимации,
+информация для родителей — отдельным тихим блоком.</p>
 <h2 id="publikatsiya">Публикация</h2>
 <p>Сайт статический — его можно раздать любым веб-сервером или открыть файлом.
 В репозитории есть workflow <code>.github/workflows/pages.yml</code>: после пуша в <code>main</code>
@@ -198,8 +213,8 @@ python3 tests/route_test.py
 
     <div class="end-nav">
       <a class="btn btn-primary" href="mindmap-kids.html">🗺️ Открыть приложение</a>
-      <a class="btn btn-ghost" href="plan.html">📘 План занятий</a>
-      <a class="btn btn-ghost" href="index.html">← На главную</a>
+      <a class="btn btn-quiet" href="plan.html">📘 План занятий</a>
+      <a class="btn btn-quiet" href="index.html">На главную</a>
     </div>
   </div>
 
@@ -218,24 +233,28 @@ python3 tests/route_test.py
         <a href="mindmap-kids.html">Открыть карту мыслей</a>
         <a href="mesta.html">27 мест Нижнего Новгорода</a>
         <a href="plan.html">План занятий на 4 раза</a>
-        <a href="proekt.html">О проекте и файлах</a>
       </div>
       <div>
         <h4>Материалы</h4>
-        <a href="https://artignat2000.github.io/AttractionsNN/" target="_blank" rel="noopener">Презентация «Нижний Новгород»</a>
-        <a href="data/nn-data.js" download>Данные о 27 местах (js)</a>
-        <a href="plan-zanyatiy-mentalkarty.md" download>План занятий (markdown)</a>
+        <a href="https://artignat2000.github.io/AttractionsNN/" target="_blank" rel="noopener">Презентация проекта</a>
+        <a href="data/nn-data.js" download>Данные о 27 местах</a>
+        <a href="plan-zanyatiy-mentalkarty.md" download>План занятий (md)</a>
       </div>
       <div>
         <h4>Проект</h4>
-        <a href="https://github.com/ArtIgnat2000/AttractionsNN" target="_blank" rel="noopener">AttractionsNN на GitHub</a>
-        <a href="https://github.com/ArtIgnat2000/mindmap" target="_blank" rel="noopener">Репозиторий сайта</a>
-        <a href="HANDOFF.md" download>HANDOFF.md для разработчика</a>
+        <a href="proekt.html">О проекте</a>
+        <a href="https://github.com/ArtIgnat2000/AttractionsNN" target="_blank" rel="noopener">AttractionsNN</a>
+        <a href="HANDOFF.md" download>HANDOFF.md</a>
+      </div>
+      <div>
+        <h4>Дизайн</h4>
+        <a href="docs/design.md">Принципы и исследования</a>
+        <a href="https://github.com/ArtIgnat2000/mindmap" target="_blank" rel="noopener">Репозиторий</a>
       </div>
     </div>
     <div class="footer-note">
-      «Карта мыслей» — учебный проект для школьного задания по окружающему миру.
-      Данные о достопримечательностях — из проекта AttractionsNN. Карты хранятся в браузере (localStorage) и не покидают устройство.
+      Учебный проект для школьного задания по окружающему миру. Данные о достопримечательностях — из проекта
+      AttractionsNN. Карты хранятся в браузере (localStorage) и не покидают устройство.
     </div>
   </div>
 </footer>

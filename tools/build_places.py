@@ -18,16 +18,6 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "nn-data.js"
 OUT = ROOT / "mesta.html"
 
-ZONE_ICONS = {
-    "Вокруг Кремля": "🏰",
-    "Большая Покровская": "🎭",
-    "Старые улочки": "🏮",
-    "Стрелка и Заречная часть": "🌊",
-    "Зелёные места": "🌳",
-    "Автозавод и Сормово": "🏭",
-}
-
-
 def load_data() -> dict:
     source = DATA.read_text(encoding="utf-8")
     payload = source[source.index("{"): source.rindex("}") + 1]
@@ -58,13 +48,13 @@ def place_card(sight: dict) -> str:
 
 def zone_section(zone: str, sights: list[dict], total: int) -> str:
     cards = "\n".join(place_card(s) for s in sights)
-    icon = ZONE_ICONS.get(zone, "📍")
     n = len(sights)
     word = "место" if n % 10 == 1 and n % 100 != 11 else ("места" if n % 10 in (2, 3, 4) and n % 100 not in (12, 13, 14) else "мест")
+    stage = sights[0]["_stage"]
     return f"""    <section class="zone" id="{anchor(zone)}">
       <div class="zone-head">
-        <h2><span class="zone-ico">{icon}</span>{html.escape(zone)}</h2>
-        <span class="zone-count">{n} {word} · <span class="zone-share">этап {sights[0]["_stage"]} из 6</span></span>
+        <h2><span class="zone-num">{stage:02d}</span>{html.escape(zone)}</h2>
+        <span class="zone-count">{n} {word}</span>
       </div>
       <div class="places-grid">
 {cards}
@@ -109,8 +99,7 @@ def build() -> None:
         for s in signs
     )
     nav_links = "".join(
-        f'<a href="#{anchor(zone)}">{ZONE_ICONS.get(zone, "📍")} {html.escape(zone)}</a>'
-        for zone in zones
+        f'<a href="#{anchor(zone)}">{html.escape(zone)}</a>' for zone in zones
     )
 
     body = f"""  <div class="wrap">
@@ -125,7 +114,7 @@ def build() -> None:
       <div class="chips">
         <span class="chip">{len(sightings)} мест</span>
         <span class="chip">{len(zones)} маршрутов</span>
-        <span class="chip amber">⭐ {key_count} главных</span>
+        <span class="chip amber">{key_count} главных</span>
         <span class="chip green">{len(signs)} признака</span>
       </div>
     </div>
@@ -141,15 +130,13 @@ def build() -> None:
 
 {sections}
 
-    <section class="zone" style="padding-bottom:10px">
-      <div class="places-cta">
-        <div>
-          <h2 style="border:0;padding:0;margin:0 0 6px">Разложить эти места по веткам</h2>
-          <p style="margin:0;color:var(--muted)">В приложении каждая карточка с фактом встаёт в свой маршрут одним нажатием.</p>
-        </div>
-        <a class="btn btn-primary" href="mindmap-kids.html">Открыть приложение →</a>
+    <div class="places-cta">
+      <div>
+        <h2>Разложить эти места по веткам</h2>
+        <p>В приложении каждая карточка с фактом встаёт в свой маршрут одним нажатием.</p>
       </div>
-    </section>
+      <a class="btn btn-primary" href="mindmap-kids.html">Открыть приложение</a>
+    </div>
   </div>"""
 
     out = site_page(
