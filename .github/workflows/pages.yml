@@ -21,11 +21,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0   # нужен номер релиза — считаем коммиты
 
       - name: Номер релиза
-        run: python3 tools/release.py
+        run: |
+          python3 tools/release.py --check
+          python3 tools/release.py
 
       - name: Собрать статический сайт
         run: |

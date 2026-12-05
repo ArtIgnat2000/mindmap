@@ -4,11 +4,13 @@
 """
 from __future__ import annotations
 
+import pathlib
+
 try:
     from release import current as release_current
 except Exception:  # запуск не из tools/
     def release_current() -> str:
-        return "v1.0"
+        return "v" + (pathlib.Path(__file__).resolve().parent.parent / "VERSION").read_text().strip()
 
 NAV = [
     ("mindmap-kids.html", "Приложение"),
