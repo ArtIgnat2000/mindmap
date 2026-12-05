@@ -29,7 +29,7 @@ def place_card(sight: dict) -> str:
     soft = sight.get("colorSoft", "#eff6ff")
     stamp = sight.get("stamp") or ""
     star = (
-        '<span class="place-star" title="Главное место проекта">⭐ главное</span>'
+        '<span class="place-star" title="Главное место проекта">★ главное</span>'
         if sight.get("key")
         else ""
     )
@@ -42,7 +42,7 @@ def place_card(sight: dict) -> str:
         <h3>{html.escape(sight["name"])}</h3>
         <p class="place-kind">{html.escape(sight.get("kind", ""))}</p>
         <p class="place-hook">{html.escape(sight.get("hook", ""))}</p>
-        <p class="place-wow"><b>💡</b> {html.escape(sight.get("wow", ""))}</p>
+        <p class="place-wow"><span class="wow-tag">вау-факт</span>{html.escape(sight.get("wow", ""))}</p>
       </article>"""
 
 

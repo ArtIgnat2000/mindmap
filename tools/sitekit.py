@@ -24,7 +24,7 @@ HEADER = """<header class="site-header">
       <span class="mark" aria-hidden="true">
         {mark}
       </span>
-      <span>Карта мыслей<small>ментальные карты для детей</small></span>
+      <span>Карта мыслей</span>
     </a>
     <nav class="nav">
 {links}
@@ -36,39 +36,43 @@ HEADER = """<header class="site-header">
 FOOTER = """<footer class="site-footer">
   <div class="wrap">
     <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <span class="mark" aria-hidden="true">
+            {mark}
+          </span>
+          <span>Карта мыслей</span>
+        </a>
+        <p>Ментальные карты для детей 8–10 лет. Учебный проект по окружающему миру.</p>
+      </div>
       <div>
         <h4>Игра</h4>
         <a href="mindmap-kids.html">Открыть карту мыслей</a>
-        <a href="mesta.html">27 мест Нижнего Новгорода</a>
-        <a href="plan.html">План занятий на 4 раза</a>
+        <a href="mesta.html">27 мест</a>
+        <a href="plan.html">План занятий</a>
       </div>
       <div>
         <h4>Материалы</h4>
         <a href="https://artignat2000.github.io/AttractionsNN/" target="_blank" rel="noopener">Презентация проекта</a>
-        <a href="data/nn-data.js" download>Данные о 27 местах</a>
+        <a href="data/nn-data.js" download>Данные о местах</a>
         <a href="plan-zanyatiy-mentalkarty.md" download>План занятий (md)</a>
       </div>
       <div>
         <h4>Проект</h4>
         <a href="proekt.html">О проекте</a>
-        <a href="https://github.com/ArtIgnat2000/AttractionsNN" target="_blank" rel="noopener">AttractionsNN</a>
-        <a href="HANDOFF.md" download>HANDOFF.md</a>
-      </div>
-      <div>
-        <h4>Дизайн</h4>
-        <a href="docs/design.md">Принципы и исследования</a>
+        <a href="docs/design.md">Дизайн и исследования</a>
         <a href="https://github.com/ArtIgnat2000/mindmap" target="_blank" rel="noopener">Репозиторий</a>
       </div>
     </div>
     <div class="footer-note">
-      Учебный проект для школьного задания по окружающему миру. Данные о достопримечательностях — из проекта
-      AttractionsNN. Карты хранятся в браузере (localStorage) и не покидают устройство.
+      <span>Данные — AttractionsNN</span>
+      <span>Карты хранятся в браузере и не покидают устройство</span>
     </div>
   </div>
 </footer>"""
 
 FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E"
-           "%3Crect width='100' height='100' rx='24' fill='%234653e0'/%3E"
+           "%3Crect width='100' height='100' rx='24' fill='%23141413'/%3E"
            "%3Cg fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round'%3E"
            "%3Cpath d='M50 50 31 31M50 50l19-19M50 50l20 4M50 50 34 68'/%3E%3C/g%3E"
            "%3Cg fill='%23fff'%3E%3Ccircle cx='50' cy='50' r='7'/%3E%3Ccircle cx='31' cy='31' r='5'/%3E"
@@ -104,7 +108,7 @@ def page(title: str, description: str, body: str, active_href: str | None = None
 {body}
 </main>
 
-{FOOTER}
+{FOOTER.format(mark=MARK)}
 
 </body>
 </html>
