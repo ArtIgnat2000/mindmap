@@ -4,6 +4,12 @@
 """
 from __future__ import annotations
 
+try:
+    from release import current as release_current
+except Exception:  # запуск не из tools/
+    def release_current() -> str:
+        return "v1.0"
+
 NAV = [
     ("mindmap-kids.html", "Приложение"),
     ("mesta.html", "Места"),
@@ -27,6 +33,7 @@ HEADER = """<header class="site-header">
     <nav class="nav">
 {links}
     </nav>
+    <span class="release" id="release">{release}</span>
     <a class="header-cta" href="mindmap-kids.html">Открыть</a>
   </div>
 </header>"""
@@ -81,7 +88,7 @@ def header(active_href: str | None = None) -> str:
     for href, title in NAV:
         cls = ' class="is-active"' if href == active_href else ""
         links.append(f'      <a href="{href}"{cls}>{title}</a>')
-    return HEADER.format(links="\n".join(links), mark=MARK)
+    return HEADER.format(links="\n".join(links), mark=MARK, release=release_current())
 
 
 def page(title: str, description: str, body: str, active_href: str | None = None) -> str:

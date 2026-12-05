@@ -135,6 +135,11 @@
     display:inline-flex;align-items:center;justify-content:center;gap:6px;
   }
   .btn svg{width:16px;height:16px;flex:none}
+  header .release{
+    font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.06em;
+    color:var(--gold-ink);background:var(--gold-soft);border:1px solid #e2cda4;
+    border-radius:var(--pill);padding:4px 9px;white-space:nowrap;
+  }
   .btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px -10px rgba(32,52,75,.4)}
   .btn:active{transform:translateY(0)}
   .btn.ghost{background:var(--surface);color:var(--ink);border:1px solid #aebbbd;box-shadow:none}
@@ -708,6 +713,9 @@
     header h1{font-size:14.5px}
     .btn{padding:9px 12px}
   }
+  @media (max-width:600px){
+    header .release{display:none}
+  }
   @media (max-width:480px){
     header .btn span{display:none}
     header .btn{padding:9px 10px}
@@ -738,6 +746,7 @@
   <a class="btn ghost home" id="btnHome" href="index.html">
     <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.6 10 3l6.8 5.6"/><path d="M4.8 9.4V16a1 1 0 0 0 1 1h8.4a1 1 0 0 0 1-1V9.4"/><path d="M8.4 17v-4h3.2v4"/></svg><span>На главную</span>
   </a>
+  <span class="release" id="release">v1.11</span>
   <div class="spacer"></div>
   <button class="btn ghost" id="btnTasks" aria-label="Задания"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M7 5.5h9M7 10h9M7 14.5h6"/><circle cx="4" cy="5.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="4" cy="10" r="1.1" fill="currentColor" stroke="none"/><circle cx="4" cy="14.5" r="1.1" fill="currentColor" stroke="none"/></svg><span>Задания</span></button>
   <button class="btn ghost" id="btnLib" aria-label="Мои карты"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="10" height="11" rx="2"/><path d="M6.5 3.5h8a2 2 0 0 1 2 2v9"/></svg><span>Карты</span></button>

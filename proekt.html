@@ -23,6 +23,7 @@
       <a href="plan.html">План занятий</a>
       <a href="proekt.html" class="is-active">О проекте</a>
     </nav>
+    <span class="release" id="release">v1.11</span>
     <a class="header-cta" href="mindmap-kids.html">Открыть</a>
   </div>
 </header>
@@ -37,7 +38,7 @@
     </div>
 
     <article class="article">
-      <nav class="toc" aria-label="На этой странице"><h4>На этой странице</h4><ul><li><a href="#stranitsy-sayta">Страницы сайта</a></li><li><a href="#struktura-faylov">Структура файлов</a></li><li><a href="#kak-zapustit-lokalno">Как запустить локально</a></li><li><a href="#dizayn">Дизайн</a></li><li><a href="#publikatsiya">Публикация</a></li><li><a href="#kak-obnovit-tekstovye-stranitsy">Как обновить текстовые страницы</a></li><li><a href="#dannye-o-mestah">Данные о местах</a></li><li><a href="#perenos-kart-na-drugoy-kompyuter">Перенос карт на другой компьютер</a></li><li><a href="#testy">Тесты</a></li><li><a href="#kak-ustroeno-prilozhenie">Как устроено приложение</a></li><li><a href="#izvestnye-ogranicheniya">Известные ограничения</a></li><li><a href="#idei-na-buduschee">Идеи на будущее</a></li></ul></nav>
+      <nav class="toc" aria-label="На этой странице"><h4>На этой странице</h4><ul><li><a href="#stranitsy-sayta">Страницы сайта</a></li><li><a href="#struktura-faylov">Структура файлов</a></li><li><a href="#kak-zapustit-lokalno">Как запустить локально</a></li><li><a href="#dizayn">Дизайн</a></li><li><a href="#publikatsiya">Публикация</a></li><li><a href="#nomer-reliza">Номер релиза</a></li><li><a href="#kak-obnovit-tekstovye-stranitsy">Как обновить текстовые страницы</a></li><li><a href="#dannye-o-mestah">Данные о местах</a></li><li><a href="#perenos-kart-na-drugoy-kompyuter">Перенос карт на другой компьютер</a></li><li><a href="#testy">Тесты</a></li><li><a href="#kak-ustroeno-prilozhenie">Как устроено приложение</a></li><li><a href="#izvestnye-ogranicheniya">Известные ограничения</a></li><li><a href="#idei-na-buduschee">Идеи на будущее</a></li></ul></nav>
       <p>Учебный сайт для детей 8–10 лет: ребёнок учится составлять <strong>ментальные карты</strong> на материале
 проекта <a href="https://github.com/ArtIgnat2000/AttractionsNN">AttractionsNN</a> — 27 достопримечательностей
 Нижнего Новгорода, собранных в 6 маршрутов.</p>
@@ -124,6 +125,11 @@ mentalkarty-perenos.zip         исходный архив, с которого
 В репозитории есть workflow <code>.github/workflows/pages.yml</code>: после пуша в <code>main</code>
 он выкладывает сайт на GitHub Pages (в настройках репозитория нужно выбрать
 Settings → Pages → Source: <strong>GitHub Actions</strong>).</p>
+<h2 id="nomer-reliza">Номер релиза</h2>
+<p>Номер считается по числу коммитов (<code>v1.12</code>) и показывается в шапке каждой страницы —
+сайта и приложения. Растёт сам: на деплое workflow прогоняет <code>python3 tools/release.py</code>
+и подставляет свежий номер во все пять страниц. Локально достаточно сделать то же
+перед коммитом. Вручную номер не правим.</p>
 <h2 id="kak-obnovit-tekstovye-stranitsy">Как обновить текстовые страницы</h2>
 <p><code>plan.html</code> и <code>proekt.html</code> генерируются — правьте markdown, а не HTML:</p>
 <pre><code class="language-bash">pip install markdown
