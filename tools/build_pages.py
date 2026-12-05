@@ -132,8 +132,8 @@ def build_page(cfg: dict) -> None:
 
     <div class="end-nav">
       <a class="btn btn-primary" href="mindmap-kids.html">🗺️ Открыть приложение</a>
-      <a class="btn btn-ghost" href="{other_href}">{other_label}</a>
-      <a class="btn btn-ghost" href="index.html">← На главную</a>
+      <a class="btn btn-quiet" href="{other_href}">{other_label}</a>
+      <a class="btn btn-quiet" href="index.html">На главную</a>
     </div>
   </div>
 

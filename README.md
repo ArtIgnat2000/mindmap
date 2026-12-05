@@ -29,8 +29,10 @@ plan-zanyatiy-mentalkarty.md    исходник плана занятий
 README.md                       исходник этой страницы
 HANDOFF.md                      заметка для разработчика: архитектура и тесты
 
-assets/site.css                 базовые стили: шапка, кнопки, подвал, текстовые страницы
+assets/site.css                 базовая система: токены, шапка, кнопки, подвал, текстовые страницы
 assets/home.css                 стили главной страницы
+assets/fonts/                   шрифты Onest и JetBrains Mono (локально, woff2)
+docs/design.md                  дизайн-бриф: исследования, принципы, решения
 assets/shot-dense.png           скриншот: карта 27/27
 assets/shot-lib.png             скриншот: библиотека карт (архив)
 
@@ -40,6 +42,7 @@ data/nn-embed.js                те же данные в виде строк д
 tests/smoke2.py                 регрессия: задания, карточки, признаки, автосохранение
 tests/smoke3.py                 плотная карта 27 мест, библиотека, экспорт/импорт JSON
 tests/smoke4.py                 перенос карт: архивы, имена файлов, импорт без дубликатов
+tests/smoke5.py                 линии не пропадают при 1..10 ветках (регрессия shiftPath)
 tests/route_test.py             юнит-тест обхода линий вокруг карточек
 
 tools/build_pages.py            собирает plan.html и proekt.html из markdown
@@ -59,6 +62,16 @@ python3 -m http.server 8000
 ```
 
 Файл `mindmap-kids.html` можно открыть и просто двойным кликом — он работает и с `file://`.
+
+## Дизайн
+
+Внешний вид собран на принципах из `docs/design.md`: исследования детской юзабилити
+(Nielsen Norman Group, IDC/TIDRC, Lullabot), типографика для начинающих читателей и
+практика продуктов-эталонов вроде Duolingo.
+
+Коротко: бумажный фон, **один акцент** и одна кнопка на экран, крупный текст (18–19 px),
+кнопки от 52 px с понятным нажатием, заголовки без капса, никакой бесконечной анимации,
+информация для родителей — отдельным тихим блоком.
 
 ## Публикация
 
@@ -108,6 +121,7 @@ playwright install chromium
 python3 tests/smoke2.py
 python3 tests/smoke3.py
 python3 tests/smoke4.py
+python3 tests/smoke5.py
 python3 tests/route_test.py
 ```
 
@@ -122,6 +136,8 @@ python3 tests/route_test.py
 - Раскладка: `assignAng` (углы, взвешены по числу листьев) → `fitRadii` (зазоры по дуге) →
   позиции → `separateNodes` (добивка зазоров) → `drawLinks` (`rayExit` / `segHits` / `routeAStar`).
 - Линии обрываются у края своей карточки (зазор 3 px) и обходят чужие карточки по их углам.
+- Геометрия округляется до сотых (`rnd`), а `shiftPath` понимает числа вида `1e-14` —
+  иначе путь не сдвигался на `OFF` и линия уезжала в угол экрана.
 - Точки входа для тестов: `window.__mk` (state, TASKS, NN_SIGHTS, edgePathStr, segHits, boxOf).
 
 ## Известные ограничения

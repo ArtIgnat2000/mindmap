@@ -1,4 +1,7 @@
-"""Общие куски разметки для генерируемых страниц (шапка, подвал, ссылки)."""
+"""Общие куски разметки для генерируемых страниц (шапка, подвал, обёртка).
+
+Разметка соответствует новому дизайну — см. docs/design.md.
+"""
 from __future__ import annotations
 
 NAV = [
@@ -8,51 +11,73 @@ NAV = [
     ("proekt.html", "О проекте"),
 ]
 
+MARK = """<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <path d="M12 12 9 9M12 12l3-3M12 12l3.2.7M12 12 8.8 15"/>
+          <circle cx="12" cy="12" r="1.9" fill="currentColor" stroke="none"/>
+          <circle cx="8.4" cy="8.4" r="1.5"/><circle cx="15.6" cy="8.4" r="1.5"/>
+          <circle cx="15.8" cy="13.4" r="1.5"/><circle cx="8.2" cy="15.6" r="1.5"/>
+        </svg>"""
+
 HEADER = """<header class="site-header">
   <div class="wrap bar">
     <a class="brand" href="index.html">
-      <span class="logo">🗺️</span>
-      <span>Карта мыслей<small>ментальные карты для детей</small></span>
+      <span class="mark" aria-hidden="true">
+        {mark}
+      </span>
+      <span>Карта мыслей</span>
     </a>
     <nav class="nav">
 {links}
     </nav>
-    <a class="btn btn-primary btn-sm" href="mindmap-kids.html">Играть →</a>
+    <a class="header-cta" href="mindmap-kids.html">Открыть</a>
   </div>
 </header>"""
 
 FOOTER = """<footer class="site-footer">
   <div class="wrap">
     <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <span class="mark" aria-hidden="true">
+            {mark}
+          </span>
+          <span>Карта мыслей</span>
+        </a>
+        <p>Ментальные карты для детей 8–10 лет. Учебный проект по окружающему миру.</p>
+      </div>
       <div>
         <h4>Игра</h4>
         <a href="mindmap-kids.html">Открыть карту мыслей</a>
-        <a href="mesta.html">27 мест Нижнего Новгорода</a>
-        <a href="plan.html">План занятий на 4 раза</a>
-        <a href="proekt.html">О проекте и файлах</a>
+        <a href="mesta.html">27 мест</a>
+        <a href="plan.html">План занятий</a>
       </div>
       <div>
         <h4>Материалы</h4>
-        <a href="https://artignat2000.github.io/AttractionsNN/" target="_blank" rel="noopener">Презентация «Нижний Новгород»</a>
-        <a href="data/nn-data.js" download>Данные о 27 местах (js)</a>
-        <a href="plan-zanyatiy-mentalkarty.md" download>План занятий (markdown)</a>
+        <a href="https://artignat2000.github.io/AttractionsNN/" target="_blank" rel="noopener">Презентация проекта</a>
+        <a href="data/nn-data.js" download>Данные о местах</a>
+        <a href="plan-zanyatiy-mentalkarty.md" download>План занятий (md)</a>
       </div>
       <div>
         <h4>Проект</h4>
-        <a href="https://github.com/ArtIgnat2000/AttractionsNN" target="_blank" rel="noopener">AttractionsNN на GitHub</a>
-        <a href="https://github.com/ArtIgnat2000/mindmap" target="_blank" rel="noopener">Репозиторий сайта</a>
-        <a href="HANDOFF.md" download>HANDOFF.md для разработчика</a>
+        <a href="proekt.html">О проекте</a>
+        <a href="docs/design.md">Дизайн и исследования</a>
+        <a href="https://github.com/ArtIgnat2000/mindmap" target="_blank" rel="noopener">Репозиторий</a>
       </div>
     </div>
     <div class="footer-note">
-      «Карта мыслей» — учебный проект для школьного задания по окружающему миру.
-      Данные о достопримечательностях — из проекта AttractionsNN. Карты хранятся в браузере (localStorage) и не покидают устройство.
+      <span>Данные — AttractionsNN</span>
+      <span>Карты хранятся в браузере и не покидают устройство</span>
     </div>
   </div>
 </footer>"""
 
 FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E"
-           "%3Ctext y='.9em' font-size='90'%3E%F0%9F%97%BA%EF%B8%8F%3C/text%3E%3C/svg%3E")
+           "%3Crect width='100' height='100' rx='24' fill='%23141413'/%3E"
+           "%3Cg fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round'%3E"
+           "%3Cpath d='M50 50 31 31M50 50l19-19M50 50l20 4M50 50 34 68'/%3E%3C/g%3E"
+           "%3Cg fill='%23fff'%3E%3Ccircle cx='50' cy='50' r='7'/%3E%3Ccircle cx='31' cy='31' r='5'/%3E"
+           "%3Ccircle cx='69' cy='31' r='5'/%3E%3Ccircle cx='70' cy='54' r='5'/%3E%3Ccircle cx='34' cy='68' r='5'/%3E%3C/g%3E"
+           "%3C/svg%3E")
 
 
 def header(active_href: str | None = None) -> str:
@@ -60,7 +85,7 @@ def header(active_href: str | None = None) -> str:
     for href, title in NAV:
         cls = ' class="is-active"' if href == active_href else ""
         links.append(f'      <a href="{href}"{cls}>{title}</a>')
-    return HEADER.format(links="\n".join(links))
+    return HEADER.format(links="\n".join(links), mark=MARK)
 
 
 def page(title: str, description: str, body: str, active_href: str | None = None) -> str:
@@ -83,7 +108,7 @@ def page(title: str, description: str, body: str, active_href: str | None = None
 {body}
 </main>
 
-{FOOTER}
+{FOOTER.format(mark=MARK)}
 
 </body>
 </html>
