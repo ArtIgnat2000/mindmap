@@ -21,10 +21,9 @@
       <a href="mindmap-kids.html">Приложение</a>
       <a href="mesta.html">Места</a>
       <a href="plan.html">План занятий</a>
-      <a href="index.html#features">Возможности</a>
       <a href="proekt.html" class="is-active">О проекте</a>
     </nav>
-    <a class="btn btn-primary btn-sm" href="mindmap-kids.html">Открыть приложение →</a>
+    <a class="btn btn-primary btn-sm" href="mindmap-kids.html">Играть →</a>
   </div>
 </header>
 
@@ -38,12 +37,12 @@
     </div>
 
     <article class="article">
-      <nav class="toc" aria-label="На этой странице"><h4>На этой странице</h4><ul><li><a href="#stranitsy-sayta">Страницы сайта</a></li><li><a href="#struktura-faylov">Структура файлов</a></li><li><a href="#kak-zapustit-lokalno">Как запустить локально</a></li><li><a href="#publikatsiya">Публикация</a></li><li><a href="#kak-obnovit-tekstovye-stranitsy">Как обновить текстовые страницы</a></li><li><a href="#dannye-o-mestah">Данные о местах</a></li><li><a href="#testy">Тесты</a></li><li><a href="#kak-ustroeno-prilozhenie">Как устроено приложение</a></li><li><a href="#izvestnye-ogranicheniya">Известные ограничения</a></li><li><a href="#idei-na-buduschee">Идеи на будущее</a></li></ul></nav>
+      <nav class="toc" aria-label="На этой странице"><h4>На этой странице</h4><ul><li><a href="#stranitsy-sayta">Страницы сайта</a></li><li><a href="#struktura-faylov">Структура файлов</a></li><li><a href="#kak-zapustit-lokalno">Как запустить локально</a></li><li><a href="#publikatsiya">Публикация</a></li><li><a href="#kak-obnovit-tekstovye-stranitsy">Как обновить текстовые страницы</a></li><li><a href="#dannye-o-mestah">Данные о местах</a></li><li><a href="#perenos-kart-na-drugoy-kompyuter">Перенос карт на другой компьютер</a></li><li><a href="#testy">Тесты</a></li><li><a href="#kak-ustroeno-prilozhenie">Как устроено приложение</a></li><li><a href="#izvestnye-ogranicheniya">Известные ограничения</a></li><li><a href="#idei-na-buduschee">Идеи на будущее</a></li></ul></nav>
       <p>Учебный сайт для детей 8–10 лет: ребёнок учится составлять <strong>ментальные карты</strong> на материале
 проекта <a href="https://github.com/ArtIgnat2000/AttractionsNN">AttractionsNN</a> — 27 достопримечательностей
 Нижнего Новгорода, собранных в 6 маршрутов.</p>
 <p>Главный экран — интерактивное приложение: 9 заданий, карточки с фактами о местах,
-автоматическая раскладка веток и линий, сохранение карт в браузере и экспорт файлом.</p>
+автоматическая раскладка веток и линий, сохранение карт в браузере и перенос файлом на другой компьютер.</p>
 <h2 id="stranitsy-sayta">Страницы сайта</h2>
 <table>
 <thead>
@@ -55,7 +54,7 @@
 <tbody>
 <tr>
 <td><code>index.html</code></td>
-<td>Главная: зачем нужен сайт, что внутри, с чего начать</td>
+<td>Главная: большая кнопка «Начать», «как играть», маленький пример карты, блок для взрослых</td>
 </tr>
 <tr>
 <td><code>mindmap-kids.html</code></td>
@@ -85,15 +84,17 @@ plan-zanyatiy-mentalkarty.md    исходник плана занятий
 README.md                       исходник этой страницы
 HANDOFF.md                      заметка для разработчика: архитектура и тесты
 
-assets/site.css                 стили лендинга и текстовых страниц
+assets/site.css                 базовые стили: шапка, кнопки, подвал, текстовые страницы
+assets/home.css                 стили главной страницы
 assets/shot-dense.png           скриншот: карта 27/27
-assets/shot-lib.png             скриншот: библиотека карт
+assets/shot-lib.png             скриншот: библиотека карт (архив)
 
 data/nn-data.js                 данные AttractionsNN (объект siteData)
 data/nn-embed.js                те же данные в виде строк для встраивания в приложение
 
 tests/smoke2.py                 регрессия: задания, карточки, признаки, автосохранение
 tests/smoke3.py                 плотная карта 27 мест, библиотека, экспорт/импорт JSON
+tests/smoke4.py                 перенос карт: архивы, имена файлов, импорт без дубликатов
 tests/route_test.py             юнит-тест обхода линий вокруг карточек
 
 tools/build_pages.py            собирает plan.html и proekt.html из markdown
@@ -124,6 +125,35 @@ python3 tools/build_places.py   # mesta.html из данных о местах
 6 зон-маршрутов и 4 признака («С историей», «Красивое», «Интересное», «Любимое»).
 Если в AttractionsNN добавились места, обновите <code>data/nn-data.js</code>, перегенерируйте
 <code>data/nn-embed.js</code> и вставьте данные в блок <code>NN_SIGHTS</code> внутри <code>mindmap-kids.html</code>.</p>
+<h2 id="perenos-kart-na-drugoy-kompyuter">Перенос карт на другой компьютер</h2>
+<p>В приложении «📚 Карты»:</p>
+<table>
+<thead>
+<tr>
+<th>Кнопка</th>
+<th>Что делает</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>💾 Сохранить карту</td>
+<td>кладёт открытую карту в список (localStorage)</td>
+</tr>
+<tr>
+<td>⬇️ Эта карта</td>
+<td>скачивает открытую карту файлом <code>Имя-ГГГГ-ММ-ДД.json</code></td>
+</tr>
+<tr>
+<td>📦 Все карты файлом</td>
+<td>скачивает весь список одним архивом <code>karty-mysley-ГГГГ-ММ-ДД.json</code></td>
+</tr>
+<tr>
+<td>⬆️ Из файла</td>
+<td>загружает карту или архив; архив добавляется в список, текущая карта не меняется</td>
+</tr>
+</tbody>
+</table>
+<p>Файл <code>.json</code> можно просто перетащить в окно приложения — импорт произойдёт автоматически.</p>
 <h2 id="testy">Тесты</h2>
 <p>Нужны Python и Playwright с Chromium:</p>
 <pre><code class="language-bash">pip install playwright
@@ -131,6 +161,7 @@ playwright install chromium
 
 python3 tests/smoke2.py
 python3 tests/smoke3.py
+python3 tests/smoke4.py
 python3 tests/route_test.py
 </code></pre>
 <p>Тесты открывают приложение через <code>file://</code>, проходят задания, проверяют, что линии
@@ -148,7 +179,7 @@ python3 tests/route_test.py
 <h2 id="izvestnye-ogranicheniya">Известные ограничения</h2>
 <ul>
 <li>Сохранённые карты лежат в localStorage браузера и не переезжают на другое устройство —
-  для переноса есть экспорт файлом («⬇️ Файлом»).</li>
+  для переноса есть «⬇️ Эта карта» и «📦 Все карты файлом».</li>
 <li>Нет ручного перетаскивания узлов: раскладка всегда рассчитывается автоматически.</li>
 <li>Обход линий строится по углам карточек; на экстремально плотных картах возможны длинные объезды.</li>
 </ul>
@@ -179,7 +210,7 @@ python3 tests/route_test.py
   <div class="wrap">
     <div class="footer-grid">
       <div>
-        <h4>Приложение</h4>
+        <h4>Игра</h4>
         <a href="mindmap-kids.html">Открыть карту мыслей</a>
         <a href="mesta.html">27 мест Нижнего Новгорода</a>
         <a href="plan.html">План занятий на 4 раза</a>
