@@ -23,7 +23,7 @@
       <a href="plan.html">План занятий</a>
       <a href="proekt.html" class="is-active">О проекте</a>
     </nav>
-    <span class="release" id="release">v1.12</span>
+    <span class="release" id="release">v1.18</span>
     <a class="header-cta" href="mindmap-kids.html">Открыть</a>
   </div>
 </header>
@@ -126,10 +126,14 @@ mentalkarty-perenos.zip         исходный архив, с которого
 он выкладывает сайт на GitHub Pages (в настройках репозитория нужно выбрать
 Settings → Pages → Source: <strong>GitHub Actions</strong>).</p>
 <h2 id="nomer-reliza">Номер релиза</h2>
-<p>Номер считается по числу коммитов (<code>v1.12</code>) и показывается в шапке каждой страницы —
-сайта и приложения. Растёт сам: на деплое workflow прогоняет <code>python3 tools/release.py</code>
-и подставляет свежий номер во все пять страниц. Локально достаточно сделать то же
-перед коммитом. Вручную номер не правим.</p>
+<p>Источник правды — файл <code>VERSION</code> (<code>1.18</code>). Номер выводится в шапке каждой страницы
+меткой <code>v1.18</code>. Правило: <strong>перед каждым деплоем (перед мержем в main) номер
+поднимается на единицу</strong>:</p>
+<pre><code class="language-bash">python3 tools/release.py --bump   # 1.18 → 1.19 и подставить во все страницы
+python3 tools/release.py --check  # убедиться, что страницы не отстают
+</code></pre>
+<p>CI прогоняет <code>--check</code> перед публикацией: если страницы отстают от <code>VERSION</code>,
+деплой падает, а не выкладывает старый номер.</p>
 <h2 id="kak-obnovit-tekstovye-stranitsy">Как обновить текстовые страницы</h2>
 <p><code>plan.html</code> и <code>proekt.html</code> генерируются — правьте markdown, а не HTML:</p>
 <pre><code class="language-bash">pip install markdown

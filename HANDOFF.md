@@ -21,10 +21,11 @@
 
 ## Релизы
 
-Номер релиза (`v1.12`) считается по числу коммитов и стоит в шапке всех страниц
-(метка `#release`). Обновляется командой `python3 tools/release.py`; в CI это делает
-шаг «Номер релиза» перед сборкой. Шаблон метки в `tools/sitekit.py` и в `index.html`,
-`mindmap-kids.html` — `<span class="release" id="release">…</span>`.
+Номер релиза хранится в файле `VERSION` и стоит в шапке всех страниц (метка
+`#release`). **Перед мержем в main его обязательно поднимают:**
+`python3 tools/release.py --bump`. CI проверяет `python3 tools/release.py --check`
+и падает, если на страницах старый номер. Разметка метки — в `tools/sitekit.py`,
+`index.html` и `mindmap-kids.html`: `<span class="release" id="release">v1.18</span>`.
 
 ## Возможности приложения
 
