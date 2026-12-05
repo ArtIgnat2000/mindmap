@@ -31,7 +31,7 @@ HANDOFF.md                      заметка для разработчика: 
 
 assets/site.css                 базовая система: токены, шапка, кнопки, подвал, текстовые страницы
 assets/home.css                 стили главной страницы
-assets/fonts/                   шрифты Onest и JetBrains Mono (локально, woff2)
+assets/fonts/                   шрифты Unbounded, Manrope и JetBrains Mono (локально, woff2)
 docs/design.md                  дизайн-бриф: исследования, принципы, решения
 assets/shot-dense.png           скриншот: карта 27/27
 assets/shot-lib.png             скриншот: библиотека карт (архив)

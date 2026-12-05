@@ -4,10 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f8f5ed">
 <title>Карта мыслей — ментальные карты для детей · Нижний Новгород</title>
 <meta name="description" content="Приложение для детей 8–10 лет: собери ментальную карту Нижнего Новгорода. 27 мест, 6 маршрутов, 9 заданий. Без регистрации, карта сохраняется в браузере.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23141413'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M50 50 31 31M50 50l19-19M50 50l20 4M50 50 34 68'/%3E%3C/g%3E%3Cg fill='%23fff'%3E%3Ccircle cx='50' cy='50' r='7'/%3E%3Ccircle cx='31' cy='31' r='5'/%3E%3Ccircle cx='69' cy='31' r='5'/%3E%3Ccircle cx='70' cy='54' r='5'/%3E%3Ccircle cx='34' cy='68' r='5'/%3E%3C/g%3E%3C/svg%3E">
-<link rel="preload" href="assets/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23f8f5ed'/%3E%3Cg fill='none' stroke='%2320344b' stroke-width='3.5' stroke-linecap='round'%3E%3Cpath d='M50 50 32 32M50 50l18-18M50 50l19 4M50 50 34 67'/%3E%3C/g%3E%3Cg fill='%23aa7a31'%3E%3Ccircle cx='50' cy='50' r='7'/%3E%3Ccircle cx='32' cy='32' r='5'/%3E%3Ccircle cx='68' cy='32' r='5'/%3E%3Ccircle cx='69' cy='54' r='5'/%3E%3Ccircle cx='34' cy='67' r='5'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/home.css">
 </head>
@@ -16,14 +18,7 @@
 <header class="site-header">
   <div class="wrap bar">
     <a class="brand" href="index.html">
-      <span class="mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
-          <path d="M12 12 9.4 9.4M12 12l2.6-2.6M12 12l2.8.6M12 12l-2.8 2.7"/>
-          <circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/>
-          <circle cx="9" cy="9" r="1.3"/><circle cx="15" cy="9" r="1.3"/>
-          <circle cx="15.1" cy="12.9" r="1.3"/><circle cx="8.9" cy="15" r="1.3"/>
-        </svg>
-      </span>
+      <i class="mark" aria-hidden="true"></i>
       <span>Карта мыслей</span>
     </a>
     <nav class="nav">
@@ -40,80 +35,83 @@
 
   <!-- ================= ПЕРВЫЙ ЭКРАН ================= -->
   <section class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <p class="eyebrow"><i aria-hidden="true"></i> Нижний Новгород · 8–10 лет</p>
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow"><i aria-hidden="true"></i>Ментальные карты · 8–10 лет</p>
 
-        <h1 class="hero-title">Собери карту мыслей про <em>Нижний Новгород</em></h1>
+          <h1 class="hero-title">Собери карту мыслей<br>про <span>Нижний Новгород</span></h1>
 
-        <p class="hero-lead">
-          27 мест, шесть маршрутов и карточки с фактами.
-          Читай, выбирай своё — и раскладывай по веткам.
-        </p>
+          <p class="hero-lead">
+            27 мест, шесть маршрутов и карточки с фактами.
+            Читай, выбирай своё — и раскладывай по веткам.
+          </p>
 
-        <div class="hero-actions">
-          <a class="btn btn-primary btn-xl" href="mindmap-kids.html">Начать</a>
-          <a class="link-arrow" href="mesta.html">
-            Что за места
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
-          </a>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-xl" href="mindmap-kids.html">Начать</a>
+            <a class="link-arrow" href="mesta.html">
+              Что за места
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+            </a>
+          </div>
+
+          <p class="hero-note">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.8l5 2v4.1c0 3-2.1 5.3-5 6.3-2.9-1-5-3.3-5-6.3V3.8z"/><path d="M5.8 7.9 7.3 9.4l3-3.1"/></svg>
+            Без регистрации — карта сохраняется сама
+          </p>
         </div>
 
-        <p class="hero-note">
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.8l5 2v4.1c0 3-2.1 5.3-5 6.3-2.9-1-5-3.3-5-6.3V3.8z"/><path d="M5.8 7.9 7.3 9.4l3-3.1"/></svg>
-          Без регистрации — карта сохраняется сама
-        </p>
+        <div class="hero-art" aria-hidden="true">
+          <div class="stage">
+            <svg viewBox="0 0 440 340" role="presentation" focusable="false">
+              <g class="line">
+                <path d="M220 170C170 140 110 100 60 60"/>
+                <path d="M220 170C280 130 340 96 390 74"/>
+                <path d="M220 170C300 176 350 178 400 180"/>
+                <path d="M220 170C280 220 300 260 330 290"/>
+                <path d="M220 170C180 220 150 260 110 292"/>
+                <path d="M220 170C150 190 100 194 46 196"/>
+              </g>
+              <g class="node">
+                <circle class="acc" cx="60" cy="60" r="6.5"/>
+                <circle cx="390" cy="74" r="6.5"/>
+                <circle cx="400" cy="180" r="6.5"/>
+                <circle cx="330" cy="290" r="6.5"/>
+                <circle cx="110" cy="292" r="6.5"/>
+                <circle cx="46" cy="196" r="6.5"/>
+              </g>
+              <text x="76" y="64">Кремль</text>
+              <text x="374" y="68" text-anchor="end">Покровка</text>
+              <text x="384" y="200" text-anchor="end">Стрелка</text>
+              <text x="312" y="308" text-anchor="end">Автозавод</text>
+              <text x="126" y="296">Щёлоковский</text>
+              <text x="62" y="218">Набережная</text>
+
+              <rect class="core" x="166" y="151" width="108" height="38" rx="19"/>
+              <text class="w" x="220" y="175" text-anchor="middle">Карта города</text>
+            </svg>
+          </div>
+        </div>
       </div>
 
-      <div class="hero-art" aria-hidden="true">
-        <div class="stage">
-          <svg viewBox="0 0 440 340" role="presentation" focusable="false">
-            <g class="line">
-              <path d="M220 170C170 140 110 100 60 60"/>
-              <path d="M220 170C280 130 340 96 390 74"/>
-              <path d="M220 170C300 176 350 178 400 180"/>
-              <path d="M220 170C280 220 300 260 330 290"/>
-              <path d="M220 170C180 220 150 260 110 292"/>
-              <path d="M220 170C150 190 100 194 46 196"/>
-            </g>
-            <g class="node">
-              <circle class="acc" cx="60" cy="60" r="6.5"/>
-              <circle cx="390" cy="74" r="6.5"/>
-              <circle cx="400" cy="180" r="6.5"/>
-              <circle cx="330" cy="290" r="6.5"/>
-              <circle cx="110" cy="292" r="6.5"/>
-              <circle cx="46" cy="196" r="6.5"/>
-            </g>
-            <text x="76" y="64">Кремль</text>
-            <text x="374" y="68" text-anchor="end">Покровка</text>
-            <text x="384" y="200" text-anchor="end">Стрелка</text>
-            <text x="312" y="308" text-anchor="end">Автозавод</text>
-            <text x="126" y="296">Щёлоковский</text>
-            <text x="62" y="218">Набережная</text>
-
-            <rect class="core" x="166" y="151" width="108" height="38" rx="19"/>
-            <text class="w" x="220" y="175" text-anchor="middle">Карта города</text>
-          </svg>
-        </div>
+      <div class="hero-meta">
+        <span class="m"><b>27</b><span>мест</span></span>
+        <span class="m"><b>6</b><span>маршрутов</span></span>
+        <span class="m"><b>9</b><span>заданий</span></span>
+        <span class="m"><b>4</b><span>признака</span></span>
+        <span class="m-note">по материалам проекта AttractionsNN</span>
       </div>
     </div>
   </section>
 
-  <!-- ================= ЦИФРЫ ================= -->
-  <section class="stats">
-    <div class="wrap row">
-      <div class="stat"><b>27</b><span>мест города</span></div>
-      <div class="stat"><b>6</b><span>маршрутов</span></div>
-      <div class="stat"><b>9</b><span>заданий</span></div>
-      <div class="stat"><b>4</b><span>признака мест</span></div>
-    </div>
-  </section>
-
-  <!-- ================= КАК ЭТО РАБОТАЕТ ================= -->
+  <!-- ================= КАК ИГРАТЬ ================= -->
   <section class="section">
     <div class="wrap">
       <div class="section-head">
-        <h2>Три шага — и карта собрана</h2>
+        <div>
+          <p class="eyebrow">Как играть</p>
+          <h2>Три шага — и карта собрана</h2>
+        </div>
         <p class="section-lead">Ребёнок открывает ссылку и сразу видит, что делать дальше.</p>
       </div>
 
@@ -138,7 +136,10 @@
   <section class="section section-line">
     <div class="wrap">
       <div class="section-head">
-        <h2>Что внутри</h2>
+        <div>
+          <p class="eyebrow">Что внутри</p>
+          <h2>Четыре вещи, которые нужны ребёнку</h2>
+        </div>
         <p class="section-lead">Всё работает в браузере — ничего не нужно устанавливать.</p>
       </div>
 
@@ -196,24 +197,25 @@
   <section class="section section-line">
     <div class="wrap parents">
       <div>
-        <h2>Родителям</h2>
+        <p class="eyebrow">Для взрослых</p>
+        <h2>Родителям и учителю</h2>
         <p>План на четыре занятия, каталог мест и данные, из которых собрана игра. Без рекламы и сбора данных.</p>
       </div>
       <div class="parents-list">
         <a href="plan.html">
           План занятий на 4 раза
           <span class="tag">20–30 мин</span>
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
         </a>
         <a href="mesta.html">
           27 мест с фактами
           <span class="tag">каталог</span>
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
         </a>
         <a href="proekt.html">
           О проекте и данных
           <span class="tag">AttractionsNN</span>
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
         </a>
       </div>
     </div>
@@ -237,17 +239,10 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <a class="brand" href="index.html">
-          <span class="mark" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
-              <path d="M12 12 9.4 9.4M12 12l2.6-2.6M12 12l2.8.6M12 12l-2.8 2.7"/>
-              <circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/>
-              <circle cx="9" cy="9" r="1.3"/><circle cx="15" cy="9" r="1.3"/>
-              <circle cx="15.1" cy="12.9" r="1.3"/><circle cx="8.9" cy="15" r="1.3"/>
-            </svg>
-          </span>
+          <i class="mark" aria-hidden="true"></i>
           <span>Карта мыслей</span>
         </a>
-        <p>Ментальные карты для детей 8–10 лет. Учебный проект по окружающему миру.</p>
+        <p>Ментальные карты для детей 8–10 лет. Учебный проект по окружающему миру, продолжение презентации «Нижний Новгород».</p>
       </div>
       <div>
         <h4>Игра</h4>
@@ -269,7 +264,7 @@
       </div>
     </div>
     <div class="footer-note">
-      <span>Данные — AttractionsNN</span>
+      <span>Данные — AttractionsNN · НААШ 186</span>
       <span>Карты хранятся в браузере и не покидают устройство</span>
     </div>
   </div>

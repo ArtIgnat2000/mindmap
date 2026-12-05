@@ -21,9 +21,7 @@ MARK = """<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-widt
 HEADER = """<header class="site-header">
   <div class="wrap bar">
     <a class="brand" href="index.html">
-      <span class="mark" aria-hidden="true">
-        {mark}
-      </span>
+      <i class="mark" aria-hidden="true"></i>
       <span>Карта мыслей</span>
     </a>
     <nav class="nav">
@@ -38,9 +36,7 @@ FOOTER = """<footer class="site-footer">
     <div class="footer-grid">
       <div class="footer-brand">
         <a class="brand" href="index.html">
-          <span class="mark" aria-hidden="true">
-            {mark}
-          </span>
+          <i class="mark" aria-hidden="true"></i>
           <span>Карта мыслей</span>
         </a>
         <p>Ментальные карты для детей 8–10 лет. Учебный проект по окружающему миру.</p>
@@ -108,7 +104,7 @@ def page(title: str, description: str, body: str, active_href: str | None = None
 {body}
 </main>
 
-{FOOTER.format(mark=MARK)}
+FOOTER
 
 </body>
 </html>
