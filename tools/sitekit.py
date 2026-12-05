@@ -5,7 +5,6 @@ NAV = [
     ("mindmap-kids.html", "Приложение"),
     ("mesta.html", "Места"),
     ("plan.html", "План занятий"),
-    ("index.html#features", "Возможности"),
     ("proekt.html", "О проекте"),
 ]
 
@@ -18,7 +17,7 @@ HEADER = """<header class="site-header">
     <nav class="nav">
 {links}
     </nav>
-    <a class="btn btn-primary btn-sm" href="mindmap-kids.html">Открыть приложение →</a>
+    <a class="btn btn-primary btn-sm" href="mindmap-kids.html">Играть →</a>
   </div>
 </header>"""
 
@@ -26,7 +25,7 @@ FOOTER = """<footer class="site-footer">
   <div class="wrap">
     <div class="footer-grid">
       <div>
-        <h4>Приложение</h4>
+        <h4>Игра</h4>
         <a href="mindmap-kids.html">Открыть карту мыслей</a>
         <a href="mesta.html">27 мест Нижнего Новгорода</a>
         <a href="plan.html">План занятий на 4 раза</a>

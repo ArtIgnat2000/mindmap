@@ -1,0 +1,249 @@
+/* ============================================================
+   Главная страница «Карта мыслей»
+   Детский сценарий: одна большая кнопка «Начать», всё остальное —
+   короткие подсказки. Скриншот показываем маленьким и подписываем,
+   что это картинка-пример.
+   ============================================================ */
+
+/* ---------- герой ---------- */
+.hero-home{
+  position:relative;
+  padding:64px 0 34px;
+  text-align:center;
+  overflow:hidden;
+}
+.hero-home::before,
+.hero-home::after{
+  content:"";position:absolute;border-radius:50%;z-index:-1;filter:blur(6px);
+}
+.hero-home::before{width:560px;height:560px;left:-240px;top:-220px;background:radial-gradient(circle,#dbeafe,transparent 68%)}
+.hero-home::after{width:620px;height:620px;right:-260px;top:-180px;background:radial-gradient(circle,#fce7f3,transparent 68%)}
+
+.hero-stickers{position:absolute;inset:0;pointer-events:none;z-index:0}
+.hero-stickers span{
+  position:absolute;font-size:30px;opacity:.75;
+  animation:float 7s ease-in-out infinite;
+}
+.hero-stickers span:nth-child(1){left:7%;top:15%;font-size:38px;animation-delay:0s}
+.hero-stickers span:nth-child(2){left:15%;top:66%;font-size:26px;animation-delay:1.2s}
+.hero-stickers span:nth-child(3){right:8%;top:18%;font-size:34px;animation-delay:.6s}
+.hero-stickers span:nth-child(4){right:15%;top:64%;font-size:26px;animation-delay:1.8s}
+@keyframes float{
+  0%,100%{transform:translateY(0) rotate(-4deg)}
+  50%{transform:translateY(-12px) rotate(4deg)}
+}
+
+.hero-inner{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center}
+
+.hero-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  background:#fff;border:2px solid #e0e7ff;color:#4338ca;
+  font-size:13px;font-weight:900;letter-spacing:.4px;text-transform:uppercase;
+  padding:8px 16px;border-radius:999px;box-shadow:var(--shadow-sm);
+  margin-bottom:20px;width:auto;
+}
+
+.hero-title{
+  font-family:var(--font-fun);
+  font-size:clamp(42px,7.4vw,80px);
+  line-height:1.02;
+  letter-spacing:-1px;
+  margin-bottom:18px;
+}
+.hero-title .grad{
+  background:linear-gradient(100deg,var(--blue),var(--violet) 45%,var(--pink));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+
+.hero-sub{
+  font-size:clamp(16px,2vw,19px);
+  color:var(--ink-soft);
+  max-width:34em;
+  margin-bottom:30px;
+}
+
+/* главная кнопка — самая заметная штука на странице */
+.btn-hero{
+  font-size:clamp(19px,2.4vw,24px);
+  padding:20px 44px;
+  border-radius:999px;
+  min-width:min(360px,100%);
+  box-shadow:0 8px 0 rgba(76,29,149,.26),0 18px 36px rgba(99,102,241,.28);
+  animation:pulse 2.8s ease-in-out infinite;
+}
+.btn-hero:hover{animation:none;box-shadow:0 11px 0 rgba(76,29,149,.26),0 22px 44px rgba(99,102,241,.32)}
+@keyframes pulse{
+  0%,100%{transform:translateY(0) scale(1)}
+  50%{transform:translateY(-3px) scale(1.015)}
+}
+
+.hero-hint{font-size:14.5px;font-weight:700;color:var(--muted);margin-top:14px}
+
+.badges{
+  list-style:none;
+  display:flex;flex-wrap:wrap;justify-content:center;gap:10px;
+  margin-top:34px;
+}
+.badges li{
+  display:flex;align-items:baseline;gap:7px;
+  background:#fff;border:2px solid var(--line);border-radius:18px;
+  padding:11px 18px;box-shadow:var(--shadow-sm);
+}
+.badges b{
+  font-family:var(--font-fun);font-size:24px;line-height:1;
+  background:linear-gradient(120deg,var(--blue),var(--pink));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.badges span{font-size:13.5px;font-weight:800;color:var(--muted)}
+
+/* ---------- общие заголовки секций ---------- */
+.h2{
+  font-family:var(--font-fun);
+  font-size:clamp(26px,3.4vw,36px);
+  line-height:1.15;
+  letter-spacing:-.3px;
+  margin-bottom:10px;
+}
+.section-lead{color:var(--muted);font-size:16.5px;max-width:44em;margin-bottom:28px}
+
+/* ---------- как играть ---------- */
+.how{padding:56px 0 20px;text-align:center}
+.how .section-lead{margin-inline:auto}
+.steps-home{
+  list-style:none;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
+  text-align:left;counter-reset:step;
+}
+.steps-home li{
+  position:relative;
+  background:#fff;border:2px solid var(--line);border-radius:26px;
+  padding:26px 24px 24px;box-shadow:var(--shadow-sm);
+}
+.steps-home li::before{
+  counter-increment:step;content:counter(step);
+  position:absolute;top:-18px;left:24px;
+  width:44px;height:44px;border-radius:50%;
+  display:grid;place-items:center;
+  font-family:var(--font-fun);font-size:21px;color:#fff;
+  background:linear-gradient(135deg,var(--blue),var(--violet));
+  box-shadow:0 5px 0 rgba(76,29,149,.22);
+}
+.steps-home h3{font-size:17.5px;margin:10px 0 6px}
+.steps-home p{font-size:14.5px;color:var(--muted)}
+
+/* ---------- что внутри ---------- */
+.inside{padding:46px 0 20px}
+.inside-head{text-align:center;margin-bottom:28px}
+.inside-head .section-lead{margin-inline:auto}
+.cards-home{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card-home{
+  background:#fff;border:2px solid var(--line);border-radius:26px;
+  padding:26px 24px;box-shadow:var(--shadow-sm);
+  transition:transform .16s ease,box-shadow .16s ease;
+}
+.card-home:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.card-home .ico{
+  width:52px;height:52px;border-radius:16px;display:grid;place-items:center;
+  font-size:26px;margin-bottom:14px;box-shadow:var(--shadow-sm);
+}
+.card-home h3{font-size:18px;margin-bottom:6px}
+.card-home p{font-size:14.5px;color:var(--muted)}
+.ico-blue{background:#dbeafe}
+.ico-violet{background:#ede9fe}
+.ico-pink{background:#fce7f3}
+.ico-green{background:#d1fae5}
+.ico-amber{background:#fef3c7}
+
+/* ---------- пример карты (маленький, не кликабельный) ---------- */
+.result{padding:46px 0 24px}
+.result-inner{
+  display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;
+  background:#fff;border:2px solid var(--line);border-radius:30px;
+  padding:clamp(22px,3.5vw,40px);box-shadow:var(--shadow-sm);
+}
+.result-inner > *{min-width:0}
+.result-text .h2{margin-bottom:10px}
+.result-text p{color:var(--muted);font-size:15.5px;margin-bottom:18px}
+.result-text .note{
+  display:flex;gap:9px;align-items:flex-start;
+  font-size:13.5px;font-weight:700;color:#8a6a1f;
+  background:#fffbeb;border:1px solid #fde68a;border-radius:14px;
+  padding:10px 12px;margin-bottom:20px;
+}
+.result-shot{
+  max-width:430px;width:100%;margin-inline:auto;
+  border:2px solid var(--line);border-radius:18px;padding:8px;background:#f8fbff;
+  box-shadow:var(--shadow-sm);
+  transform:rotate(-1.2deg);
+}
+.result-shot img{border-radius:11px;width:100%;height:auto}
+.result-shot figcaption{
+  text-align:center;font-size:12px;font-weight:800;color:#9aa9bd;padding:8px 0 2px;
+}
+
+/* ---------- для взрослых ---------- */
+.adults{padding:34px 0 10px}
+.adults-box{
+  display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center;
+  background:linear-gradient(120deg,#eff6ff,#fdf2f8);
+  border:2px solid #e5efff;border-radius:30px;padding:clamp(22px,3.5vw,36px);
+}
+.adults-box > *{min-width:0}
+.adults-box .kicker{
+  font-size:12px;font-weight:900;letter-spacing:1.6px;text-transform:uppercase;
+  color:var(--violet);margin-bottom:8px;
+}
+.adults-box h2{font-family:var(--font-fun);font-size:clamp(22px,3vw,30px);line-height:1.15;margin-bottom:8px}
+.adults-box p{color:var(--ink-soft);font-size:15px}
+.adults-links{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.adults-links a{
+  display:flex;align-items:center;gap:8px;
+  background:#fff;border:2px solid var(--line);border-radius:16px;
+  padding:13px 15px;font-size:14.5px;font-weight:800;color:var(--ink);
+  box-shadow:var(--shadow-sm);transition:transform .12s ease,border-color .15s ease,color .15s ease;
+}
+.adults-links a:hover{transform:translateY(-2px);border-color:#bfdbfe;color:var(--blue);text-decoration:none}
+
+/* ---------- финальный призыв ---------- */
+.final-cta{padding:40px 0 64px}
+.cta-card{
+  position:relative;overflow:hidden;
+  text-align:center;
+  background:linear-gradient(120deg,var(--blue),var(--violet) 52%,var(--pink));
+  border-radius:34px;padding:clamp(30px,5vw,52px) 24px;color:#fff;
+  box-shadow:0 18px 44px rgba(79,70,229,.28);
+}
+.cta-card::after{
+  content:"🗺️";position:absolute;right:-14px;bottom:-34px;font-size:180px;opacity:.12;transform:rotate(-12deg);
+}
+.cta-card h2{font-family:var(--font-fun);font-size:clamp(26px,3.6vw,38px);margin-bottom:8px;position:relative}
+.cta-card p{opacity:.94;margin-bottom:24px;position:relative}
+.cta-card .btn{
+  position:relative;background:#fff;color:#4338ca;
+  box-shadow:0 8px 0 rgba(15,23,42,.2),0 16px 32px rgba(15,23,42,.18);
+}
+.cta-card .btn:hover{color:#3730a3}
+
+/* ---------- адаптив ---------- */
+@media (max-width:960px){
+  .hero-home{padding-top:46px}
+  .steps-home{grid-template-columns:1fr}
+  .cards-home{grid-template-columns:1fr}
+  .result-inner{grid-template-columns:1fr;gap:26px}
+  .result-shot{max-width:380px}
+  .adults-box{grid-template-columns:1fr}
+  .hero-stickers span:nth-child(1),
+  .hero-stickers span:nth-child(4){display:none}
+}
+@media (max-width:620px){
+  .hero-stickers{display:none}
+  .btn-hero{width:100%;padding:19px 24px}
+  .badges{gap:8px}
+  .badges li{padding:9px 13px}
+  .badges b{font-size:20px}
+  .adults-links{grid-template-columns:1fr}
+  .result-shot{transform:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .btn-hero,.hero-stickers span{animation:none}
+}
