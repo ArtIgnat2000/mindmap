@@ -135,7 +135,7 @@
 .inside{padding:46px 0 20px}
 .inside-head{text-align:center;margin-bottom:28px}
 .inside-head .section-lead{margin-inline:auto}
-.cards-home{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.cards-home{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
 .card-home{
   background:#fff;border:2px solid var(--line);border-radius:26px;
   padding:26px 24px;box-shadow:var(--shadow-sm);
@@ -228,7 +228,7 @@
 @media (max-width:960px){
   .hero-home{padding-top:46px}
   .steps-home{grid-template-columns:1fr}
-  .cards-home{grid-template-columns:1fr}
+  .cards-home{grid-template-columns:repeat(2,1fr)}
   .result-inner{grid-template-columns:1fr;gap:26px}
   .result-shot{max-width:380px}
   .adults-box{grid-template-columns:1fr}
@@ -236,6 +236,7 @@
   .hero-stickers span:nth-child(4){display:none}
 }
 @media (max-width:620px){
+  .cards-home{grid-template-columns:1fr}
   .hero-stickers{display:none}
   .btn-hero{width:100%;padding:19px 24px}
   .badges{gap:8px}

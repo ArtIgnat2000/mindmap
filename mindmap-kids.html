@@ -323,6 +323,20 @@
   .lib-row{display:flex;gap:8px}
   .lib-row .btn{flex:1}
   .btn.lib-primary{background:#3b82f6;color:#fff}
+  .btn.lib-backup{background:#eef2ff;color:#3730a3;border:2px solid #e0e7ff;font-size:13.5px;padding:10px 12px}
+  .btn.lib-backup:hover{background:#e0e7ff}
+  .lib-hint{font-size:11.5px;line-height:1.45;color:#64748b;text-align:center;margin:2px 4px 8px}
+  .lib-hint b{color:#334155}
+  #dropZone{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:rgba(59,130,246,.14);backdrop-filter:blur(3px);pointer-events:none}
+  #dropZone[hidden]{display:none}
+  #dropZone .dz-box{
+    display:grid;justify-items:center;gap:4px;text-align:center;
+    background:#fff;border:3px dashed #3b82f6;border-radius:24px;
+    padding:28px 42px;box-shadow:0 18px 40px rgba(30,41,59,.18);
+    font-size:16px;font-weight:800;color:#1e293b;
+  }
+  #dropZone .dz-box em{font-size:40px;font-style:normal;line-height:1}
+  #dropZone .dz-box span{font-size:13px;font-weight:600;color:#64748b}
   #libList{overflow:auto;padding:12px 14px 16px;display:flex;flex-direction:column;gap:9px}
   .lib-empty{
     font-size:13.5px;
@@ -666,9 +680,11 @@
     <div class="lib-actions">
       <button class="btn lib-primary" id="libSave">💾 Сохранить карту</button>
       <div class="lib-row">
-        <button class="btn" id="libExport">⬇️ Файлом</button>
-        <button class="btn" id="libImport">⬆️ Из файла</button>
+        <button class="btn" id="libExport" title="Скачать открытую карту файлом .json">⬇️ Эта карта</button>
+        <button class="btn" id="libImport" title="Загрузить карту или архив всех карт">⬆️ Из файла</button>
       </div>
+      <button class="btn lib-backup" id="libExportAll" title="Скачать все сохранённые карты одним файлом">📦 Все карты файлом</button>
+      <p class="lib-hint">Файл <b>.json</b> открывается на другом компьютере кнопкой «⬆️ Из файла». Можно просто перетащить файл в окно.</p>
     </div>
     <div id="libList"></div>
     <input type="file" id="fileInput" accept=".json,application/json" hidden>
@@ -687,6 +703,14 @@
 </div>
 
 <div id="toast"></div>
+
+<div id="dropZone" hidden>
+  <div class="dz-box">
+    <em>📥</em>
+    <b>Отпусти файл</b>
+    <span>Загружу карту или все карты</span>
+  </div>
+</div>
 
 <script>
 (function(){
@@ -1632,29 +1656,110 @@ function openFromLib(id){
   } else go();
 }
 
-function exportFile(){
-  const name = state.name || 'Моя карта';
-  const pack = { app:'mindmap-kids', version:1, name:name, savedAt:new Date().toISOString(), state:serialize() };
+/* ---------- файлы: сохранение на диск и перенос на другой компьютер ---------- */
+function fileStamp(){
+  const d = new Date(), p = n => String(n).padStart(2, '0');
+  return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+}
+function safeName(s){
+  return (String(s || 'Моя карта')
+    .replace(/[\\/:*?"<>|\s]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 60)) || 'Моя карта';
+}
+function downloadJson(filename, pack){
   const blob = new Blob([JSON.stringify(pack, null, 2)], { type:'application/json' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = name.replace(/[\\/:*?"<>|\s]+/g, '-').replace(/^-+|-+$/g, '') + '.json';
+  a.download = filename;
   document.body.appendChild(a);
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 5000);
-  toast('⬇️ Файл сохранён: ' + a.download);
+  return filename;
+}
+function currentPack(){
+  return {
+    app:'mindmap-kids', version:1, name: state.name || 'Моя карта',
+    savedAt: new Date().toISOString(), state: serialize()
+  };
+}
+function libraryPack(){
+  return {
+    app:'mindmap-kids', version:1, kind:'library',
+    savedAt: new Date().toISOString(), maps: loadLib().maps
+  };
+}
+function exportFile(){
+  const pack = currentPack();
+  const file = downloadJson(safeName(pack.name) + '-' + fileStamp() + '.json', pack);
+  toast('⬇️ Файл сохранён: ' + file);
+}
+function exportAll(){
+  const lib = loadLib();
+  if (!lib.maps.length){
+    toast('Сначала сохрани карту 💾 — потом её можно будет скачать');
+    return;
+  }
+  const file = downloadJson('karty-mysley-' + fileStamp() + '.json', libraryPack());
+  toast('📦 Карт в файле: ' + lib.maps.length + '. Файл: ' + file);
+}
+function validMapData(d){
+  return !!(d && d.nodes && d.root && d.nodes[d.root]);
+}
+
+function importLibrary(pack){
+  const lib = loadLib();
+  let added = 0, updated = 0;
+  (pack.maps || []).forEach((m, i) => {
+    if (!m || !validMapData(m.data)) return;
+    const name = String(m.name || 'Без названия').slice(0, 60);
+    const data = JSON.parse(JSON.stringify(m.data));
+    const same = lib.maps.find(x => x.id === m.id) || lib.maps.find(x => x.name === name);
+    if (same){
+      same.name = name;
+      same.data = data;
+      same.updated = Date.now();
+      updated++;
+    } else {
+      lib.maps.push({
+        id: 'm' + Date.now() + i + Math.floor(Math.random() * 1000),
+        name, updated: Number(m.updated) || Date.now(), data
+      });
+      added++;
+    }
+  });
+  if (!added && !updated){
+    toast('❌ В файле не нашлось ни одной карты');
+    return false;
+  }
+  saveLib(lib);
+  if ($('#libPanel').classList.contains('on')) buildLibList();
+  toast('📦 Загружено карт: ' + (added + updated) + (updated ? ' (обновлено ' + updated + ')' : ''));
+  return true;
 }
 
 function importFile(file){
   if (!file) return;
   const rd = new FileReader();
+  rd.onerror = () => toast('❌ Не получилось прочитать файл');
   rd.onload = () => {
     let pack = null;
     try{ pack = JSON.parse(rd.result); }catch(e){}
-    const st = pack && pack.state ? pack.state : pack;
-    if (!st || !st.nodes || !st.root || !st.nodes[st.root]){
+    if (!pack || typeof pack !== 'object'){
+      toast('❌ Это не файл карты. Нужен .json из «⬇️ Эта карта»');
+      return;
+    }
+    // архив всех карт: добавляем в список, текущую карту не трогаем
+    if (Array.isArray(pack.maps)){
+      const ok = importLibrary(pack);
+      if (ok && !$('#libPanel').classList.contains('on')) openLib();
+      return;
+    }
+    // одна карта
+    const st = (pack.state && pack.state.nodes) ? pack.state : pack;
+    if (!validMapData(st)){
       toast('❌ Не получилось прочитать файл карты');
       return;
     }
@@ -1668,13 +1773,54 @@ function importFile(file){
       const t = TASKS.find(t => t.id === state.task);
       if (t && t.cards) openCards(t.cards); else closeCards();
       closeLib();
-      toast('⬆️ Загружена карта: «' + state.name + '»');
+      toast('⬆️ Загружена карта «' + state.name + '». Нажми 💾, чтобы сохранить её в список.');
     };
     if (totalIdeas() > 3){
       confirmModal('Заменить текущую карту файлом «' + st.name + '»?', 'Загрузить', false, go);
     } else go();
   };
   rd.readAsText(file);
+}
+
+/* ---------- перетаскивание файла в окно ---------- */
+function hasFiles(e){
+  const dt = e.dataTransfer;
+  if (!dt || !dt.types) return false;
+  return Array.prototype.indexOf.call(dt.types, 'Files') >= 0;
+}
+let dragDepth = 0;
+function bindDrop(){
+  const zone = $('#dropZone');
+  if (!zone) return;
+  window.addEventListener('dragenter', e => {
+    if (!hasFiles(e)) return;
+    e.preventDefault();
+    dragDepth++;
+    zone.hidden = false;
+  });
+  window.addEventListener('dragover', e => {
+    if (!hasFiles(e)) return;
+    e.preventDefault();
+    e.dataTransfer.dropEffect = 'copy';
+  });
+  window.addEventListener('dragleave', e => {
+    if (!hasFiles(e) && !dragDepth) return;
+    dragDepth = Math.max(0, dragDepth - 1);
+    if (!dragDepth) zone.hidden = true;
+  });
+  window.addEventListener('drop', e => {
+    if (!hasFiles(e)) return;
+    e.preventDefault();
+    dragDepth = 0;
+    zone.hidden = true;
+    const f = e.dataTransfer.files && e.dataTransfer.files[0];
+    if (!f) return;
+    if (!/\.json$/i.test(f.name) && f.type !== 'application/json'){
+      toast('❌ Нужен файл .json');
+      return;
+    }
+    importFile(f);
+  });
 }
 
 /* ================= modal ================= */
@@ -1810,7 +1956,9 @@ function showHelp(){
       <h3>Сохранение карт</h3>
       <ul>
         <li>«📚 Карты» — сохрани карту с именем или открой уже сохранённую</li>
-        <li>«⬇️ Файлом» — забери карту файлом, «⬆️ Из файла» — загрузи обратно</li>
+        <li>«⬇️ Эта карта» — скачать её файлом, «⬆️ Из файла» — загрузить обратно</li>
+        <li>«📦 Все карты файлом» — один файл со всеми картами: перенеси на другой компьютер</li>
+        <li>Файл можно просто перетащить в окно — он загрузится</li>
         <li>Карта сохраняется сама, даже если закрыть вкладку</li>
       </ul>`,
     onOk(){ showHelpSeen(); return true; }
@@ -1887,7 +2035,9 @@ function bind(){
   $('#libClose').onclick = closeLib;
   $('#libSave').onclick = saveToLib;
   $('#libExport').onclick = exportFile;
+  $('#libExportAll').onclick = exportAll;
   $('#libImport').onclick = () => $('#fileInput').click();
+  bindDrop();
   $('#fileInput').onchange = e => { importFile(e.target.files[0]); e.target.value = ''; };
   $('#backdrop').onclick = () => { closeSide(); closeLib(); };
   $('#btnHelp').onclick = showHelp;
@@ -1945,7 +2095,9 @@ requestAnimationFrame(() => {
 });
 
 // для тестов и отладки
-window.__mk = { get state(){ return state; }, TASKS, NN_SIGHTS, edgePathStr, segHits, boxOf };
+window.__mk = { get state(){ return state; }, TASKS, NN_SIGHTS, edgePathStr, segHits, boxOf,
+  currentPack, libraryPack, importLibrary, importFile, exportFile, exportAll, safeName, fileStamp,
+  loadLib, saveLib, serialize };
 
 })();
 </script>
