@@ -4,6 +4,12 @@
 """
 from __future__ import annotations
 
+try:
+    from release import current as release_current
+except Exception:  # запуск не из tools/
+    def release_current() -> str:
+        return "v1.0"
+
 NAV = [
     ("mindmap-kids.html", "Приложение"),
     ("mesta.html", "Места"),
@@ -21,14 +27,13 @@ MARK = """<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-widt
 HEADER = """<header class="site-header">
   <div class="wrap bar">
     <a class="brand" href="index.html">
-      <span class="mark" aria-hidden="true">
-        {mark}
-      </span>
+      <i class="mark" aria-hidden="true"></i>
       <span>Карта мыслей</span>
     </a>
     <nav class="nav">
 {links}
     </nav>
+    <span class="release" id="release">{release}</span>
     <a class="header-cta" href="mindmap-kids.html">Открыть</a>
   </div>
 </header>"""
@@ -38,9 +43,7 @@ FOOTER = """<footer class="site-footer">
     <div class="footer-grid">
       <div class="footer-brand">
         <a class="brand" href="index.html">
-          <span class="mark" aria-hidden="true">
-            {mark}
-          </span>
+          <i class="mark" aria-hidden="true"></i>
           <span>Карта мыслей</span>
         </a>
         <p>Ментальные карты для детей 8–10 лет. Учебный проект по окружающему миру.</p>
@@ -85,7 +88,7 @@ def header(active_href: str | None = None) -> str:
     for href, title in NAV:
         cls = ' class="is-active"' if href == active_href else ""
         links.append(f'      <a href="{href}"{cls}>{title}</a>')
-    return HEADER.format(links="\n".join(links), mark=MARK)
+    return HEADER.format(links="\n".join(links), mark=MARK, release=release_current())
 
 
 def page(title: str, description: str, body: str, active_href: str | None = None) -> str:
@@ -108,7 +111,7 @@ def page(title: str, description: str, body: str, active_href: str | None = None
 {body}
 </main>
 
-{FOOTER.format(mark=MARK)}
+FOOTER
 
 </body>
 </html>
