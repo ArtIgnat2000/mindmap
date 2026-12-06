@@ -224,6 +224,8 @@
     padding:10px 15px 10px 14px;
     border-left-width:5px;
   }
+  .n-pic{display:inline-block;width:1.25em;height:1.25em;margin-right:6px;vertical-align:-.28em}
+  .n-pic svg{width:100%;height:100%;display:block}
   .node.root{
     background:var(--ink);
     color:var(--surface);
@@ -1043,6 +1045,7 @@ const NN_SIGHTS=[{"n":"Нижегородский кремль","z":"Вокру�
 
 /* ---------- картинки мастера: 24×24, одна линия, один акцент ---------- */
 const PIC = {
+  'coat':'<svg viewBox="0 0 40 48" xmlns="http://www.w3.org/2000/svg"><path d="M10 7.2h20v2.6H10z" fill="#C9A227" stroke="#20344b" stroke-width="1.1" stroke-linejoin="round"/><path d="M10.6 7.2 12 3.2 13.4 7.2ZM14.6 7.2 16 2.7 17.4 7.2ZM18.6 7.2 20 2.4 21.4 7.2ZM22.6 7.2 24 2.7 25.4 7.2ZM26.6 7.2 28 3.2 29.4 7.2Z" fill="#C9A227" stroke="#20344b" stroke-width="1.1" stroke-linejoin="round"/><path d="M6 12h28v17.5c0 7.4-5.4 11.2-14 14.3C11.4 40.7 6 36.9 6 29.5Z" fill="#fffefa" stroke="#20344b" stroke-width="1.5" stroke-linejoin="round"/><g fill="#B42318" stroke="#B42318" stroke-linecap="round" stroke-linejoin="round"><path d="M12.6 20.2 16.4 26" fill="none" stroke-width="3.9"/><path d="M15 26c2.9-1.8 7-2.1 10.6-1.5 3 .5 4.6 1.7 4.6 3.4 0 2.1-1.9 3.2-4.4 3.2-4.3 0-8-.8-10.1-2-1.6-1-2.1-2-.7-3.1z" stroke-width="1"/><path d="M17.4 29.6 17 35.8M20.4 30.2 20.4 36.2M25.4 30.4 25.1 36M28 29.8 28.7 35.4" fill="none" stroke-width="2.4"/><path d="M29.8 26.8 30.8 24.4" fill="none" stroke-width="1.8"/><path d="M10.6 19 8.6 20.5 10.6 21.4Z"/></g><circle cx="11.9" cy="19.6" r="2.1" fill="#B42318" stroke="none"/><circle cx="11.3" cy="19.1" r=".55" fill="#20344b" stroke="none"/><g fill="none" stroke="#20344b" stroke-linecap="round" stroke-width="1.4"><path d="M11.4 17.6C10.5 16 9.9 14.4 9.5 12.6"/><path d="M10.8 15.6 9.2 15.1M10.2 14.1 8.8 12.9"/><path d="M12.2 17.6C13.1 16 13.7 14.4 14.1 12.6"/><path d="M12.8 15.6 14.4 15.1M13.4 14.1 14.8 12.9"/></g><g fill="none" stroke="#20344b" stroke-linecap="round" stroke-width="1.9"><path d="M16.2 36.2h1.6M19.6 36.6h1.6M24.3 36.4h1.6M27.9 35.8h1.6"/></g></svg>',
   'kremlin':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10 5V3" /> <path d="M14 5V3" /> <path d="M15 21v-3a3 3 0 0 0-6 0v3" /> <path d="M18 3v8" /> <path d="M18 5H6" /> <path d="M22 11H2" /> <path d="M22 9v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9" /> <path d="M6 3v8" /> </svg>',
   'monument':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"> <circle cx="9.1" cy="5.8" r="2.1" fill="currentColor" stroke="none"/> <path d="M9.1 8.2v5.8"/> <circle cx="15.1" cy="6.6" r="2.1" fill="currentColor" stroke="none"/> <path d="M15.1 9v5"/> <path d="M6.4 14h11.2"/> <path d="M8.3 14v5.6h7.4V14"/> <path d="M4.6 19.6h14.8"/> </svg>',
   'landmark':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10 18v-7" /> <path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z" /> <path d="M14 18v-7" /> <path d="M18 18v-7" /> <path d="M3 22h18" /> <path d="M6 18v-7" /> </svg>',
@@ -1105,6 +1108,8 @@ const GUIDE = {
             info:'Князь Георгий Всеволодович основал город-крепость на Дятловых горах. В 2021 году Нижнему Новгороду исполнилось 800 лет.' },
           { n:'Князь Георгий Всеволодович', kind:'кто основал', pic:'hist-prince',
             info:'Правнук Юрия Долгорукого, великий князь Владимирский. Поставил крепость, чтобы защищать границы княжества.' },
+          { n:'Герб Нижнего Новгорода', kind:'символ города', pic:'coat', onMap:true,
+            info:'На серебряном щите идёт красный олень с чёрными рогами и копытами. Над щитом — золотая корона. Герб с оленем у города с 1781 года.' },
           { n:'На слиянии Оки и Волги', kind:'место', pic:'hist-rivers',
             info:'Город стоит на Стрелке — мысе, где Ока впадает в Волгу. Две реки были удобными дорогами для торговли.' }
         ]},
@@ -1221,9 +1226,10 @@ let dragging = false, dragMoved = false, dragStart = null;
 const STORE = 'mindmap-kid-v1';
 
 function uid(){ return 'n' + (state.seq++); }
-function mkNode(text, parent, color){
+function mkNode(text, parent, color, pic){
   const id = uid();
   state.nodes[id] = { id, parent, text, color, collapsed:false };
+  if (pic) state.nodes[id].pic = pic;
   return id;
 }
 function kids(id){ return Object.values(state.nodes).filter(n => n.parent === id); }
@@ -1256,6 +1262,7 @@ function serialize(){
   for (const id of Object.keys(state.nodes)){
     const n = state.nodes[id];
     clean.nodes[id] = { id:n.id, parent:n.parent, text:n.text, color:n.color, collapsed:!!n.collapsed };
+    if (n.pic) clean.nodes[id].pic = n.pic;
   }
   return clean;
 }
@@ -1571,6 +1578,12 @@ function render(){
     el.style.setProperty('--c', n.color);
     el.style.setProperty('--bg', n.color + '26');
     el.textContent = n.text;
+    if (n.pic && PIC[n.pic]){
+      const ip = document.createElement('span');
+      ip.className = 'n-pic';
+      ip.innerHTML = PIC[n.pic];
+      el.insertBefore(ip, el.firstChild);
+    }
     if (n.collapsed && kids(n.id).length){
       const b = document.createElement('span');
       b.className = 'badge';
@@ -1946,7 +1959,8 @@ function renderGuide(){
     chips.appendChild(el);
   });
 
-  let pic = PIC.kremlin, kicker = 'центр карты', title = g.root, info = '', tip = '', already = false;
+  let pic = (st.type === 'root' && guideMap === 'city') ? PIC.coat : PIC.kremlin;
+  let kicker = 'центр карты', title = g.root, info = '', tip = '', already = false;
   let actText = 'Добавить в карту';
   if (st.type === 'root'){
     info = 'Это центр будущей карты. Все ветки растут от него.';
@@ -2011,7 +2025,7 @@ function renderGuide(){
 
 function startGuideMap(g){
   state = { root:null, nodes:{}, task:null, seq:1, name:g.title, libId:null };
-  state.root = mkNode(g.root, null, '#334155');
+  state.root = mkNode(g.root, null, '#334155', g === GUIDE.city ? 'coat' : null);
   celebrated = false; chipHidden = false; selected = null;
   save(); render(); fit();
 }
@@ -2039,6 +2053,7 @@ function guideAct(){
     return;
   }
   if (st.type === 'root'){
+    if (guideMap === 'city' && state.nodes[state.root]) state.nodes[state.root].pic = 'coat';
     if (state.nodes[state.root] && state.nodes[state.root].text === g.root){
       toast('Карта уже создана'); return;
     }
@@ -2064,7 +2079,7 @@ function guideAct(){
     }
     if (kids(b.id).some(n => n.text === st.it.n)){ toast('Уже на карте'); return; }
     if (b.collapsed) b.collapsed = false;
-    const nid = mkNode(st.it.n, b.id, st.b.color);
+    const nid = mkNode(st.it.n, b.id, st.b.color, st.it.onMap ? st.it.pic : null);
     afterChange(); select(nid);
   }
   guideStep = Math.min(guideStep + 1, guideSteps().length - 1);
@@ -2178,7 +2193,9 @@ function newMap(){
 function openTask(t){
   const go = () => {
     state = { root:null, nodes:{}, task:t.id, seq:1, name:t.title, libId:null };
-    state.root = mkNode(t.root, null, '#334155');
+    // карта про город — с гербом в центре
+    const cityRoot = /Нижн/.test(t.root);
+    state.root = mkNode(t.root, null, '#334155', cityRoot ? 'coat' : null);
     (t.starters || []).forEach((s,i) => mkNode(s, state.root, PALETTE[i % PALETTE.length]));
     celebrated = false; chipHidden = false; selected = null;
     save(); render(); fit();
@@ -2642,6 +2659,7 @@ function showHelp(){
         <li>На каждом шаге — картинка, короткое объяснение и кнопка «Добавить»</li>
         <li>Шаг можно пропустить: «Дальше». Всё, что добавил, остаётся на карте</li>
         <li>Обязательных карточек в ветке — не больше пяти. Остальное — подсказка «по желанию»</li>
+        <li>У центра карты и у карточки герба есть картинка: герб города остаётся на карте и печатается вместе с ней</li>
       </ul>
       <h3>Как двигать карту</h3>
       <ul>
