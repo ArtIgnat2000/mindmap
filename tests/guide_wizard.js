@@ -93,10 +93,16 @@ setTimeout(() => {
   ok(/по желанию \+1/.test(doc.getElementById('gDone').textContent), 'счётчик показывает добавленное сверх плана', doc.getElementById('gDone').textContent);
   ok(/Обязательных: 2 из 19/.test(doc.getElementById('gDone').textContent), 'обязательная цель не выросла', doc.getElementById('gDone').textContent);
 
+  // 7в. у каждого места — своя узнаваемая картинка
+  const sights = window.__mk.NN_SIGHTS;
+  ok(sights.every(s => !!s.pic), 'у каждого места есть картинка', sights.filter(s => !s.pic).map(s => s.n).join());
+  ok(new Set(sights.map(s => s.pic)).size === 27, 'все 27 картинок разные', new Set(sights.map(s => s.pic)).size);
+
   // 8. вторая карта — достопримечательности
   click([...doc.querySelectorAll('.g-tab')][1]);
   ok(doc.getElementById('gTitle').textContent.includes('Достопримечательности'), 'вкладка «Достопримечательности»');
   ok(step() === 'Шаг 1 из 17', 'у второй карты свой набор шагов', step());
+  ok(doc.querySelector('.g-pic svg').getAttribute('viewBox') === '0 0 40 40', 'на карточке места — рисунок места, а не значок');
   click(act());                          // автозамена карты (старая — в библиотеку)
   ok(nodesText().includes('Достопримечательности Нижнего Новгорода'), 'создана карта мест', nodesText().join(' | ').slice(0, 120));
   const lib = JSON.parse(window.localStorage.getItem('mindmap-lib-v1') || '{"maps":[]}');
