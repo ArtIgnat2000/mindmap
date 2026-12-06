@@ -738,6 +738,72 @@
     header .btn{padding:9px 10px}
     header h1{font-size:12.5px}
   }
+  /* ---------- мастер-ассистент ---------- */
+  #guidePanel{
+    position:absolute;top:0;right:0;bottom:0;width:min(438px,100%);
+    background:var(--paper);border-left:1px solid var(--line);
+    box-shadow:var(--shadow-2);z-index:42;
+    transform:translateX(106%);transition:transform .26s var(--ease);
+    display:flex;flex-direction:column;
+  }
+  #guidePanel.on{transform:none}
+  .g-head{position:relative;padding:16px 20px 14px;background:var(--surface);border-bottom:1px solid var(--line)}
+  .g-head h2{font-size:19px;font-weight:600;letter-spacing:-.025em;color:var(--ink);padding-right:40px}
+  .g-eyebrow{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--gold-ink);margin-bottom:6px}
+  .g-head .close{
+    position:absolute;top:14px;right:16px;width:32px;height:32px;border-radius:50%;
+    border:1px solid var(--line);background:var(--surface);color:var(--muted);
+    cursor:pointer;font-size:14px;line-height:1;
+  }
+  .g-head .close:hover{color:var(--ink);background:var(--panel)}
+  .g-bar{height:6px;border-radius:999px;background:var(--panel);overflow:hidden;margin-top:12px}
+  .g-bar i{display:block;height:100%;width:6%;background:var(--gold);border-radius:999px;transition:width .25s var(--ease)}
+  .g-note{font-size:13px;line-height:1.45;color:var(--muted);margin-top:9px}
+  .g-done{font-family:var(--mono);font-size:11px;letter-spacing:.03em;color:var(--ink-2);margin-top:6px}
+  .g-tabs{display:flex;gap:8px;padding:12px 16px 0}
+  .g-tab{
+    flex:1;min-height:40px;border-radius:var(--pill);border:1px solid var(--line);
+    background:var(--surface);color:var(--muted);font-family:inherit;
+    font-size:13.5px;font-weight:600;cursor:pointer;padding:6px 8px;line-height:1.15;
+  }
+  .g-tab.is-on{background:var(--gold-soft);border-color:var(--gold);color:var(--gold-ink)}
+  .g-chips{display:flex;flex-wrap:wrap;gap:6px;padding:12px 16px 0}
+  .g-chip{
+    display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);
+    background:var(--surface);border-radius:var(--pill);padding:7px 11px;
+    font-family:inherit;font-size:12.5px;font-weight:600;color:var(--ink-2);cursor:pointer;
+  }
+  .g-chip::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
+  .g-chip b{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--muted)}
+  .g-chip.is-on{background:var(--gold-soft);border-color:var(--gold);color:var(--gold-ink)}
+  .g-chip.is-done{background:#eaf6ee;border-color:#b8dcc6;color:var(--ok)}
+  .g-chip.is-done b{color:var(--ok)}
+  #gBody{flex:1;overflow:auto;padding:14px 16px 6px;display:flex;flex-direction:column;gap:12px;
+    -webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+  .g-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:16px 18px 18px;box-shadow:var(--shadow)}
+  .g-pic{
+    display:grid;place-items:center;height:146px;border-radius:var(--r);
+    background:var(--panel);color:var(--c);border:1px solid var(--line);margin-bottom:14px;
+  }
+  .g-pic svg{width:96px;height:96px;display:block}
+  .g-pic .ac{fill:currentColor;stroke:none}
+  .g-kicker{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--gold-ink);margin-bottom:6px}
+  .g-card h3{font-family:var(--display);font-size:18px;font-weight:700;letter-spacing:-.02em;line-height:1.22;color:var(--ink);margin-bottom:8px}
+  .g-info{font-size:15px;line-height:1.55;color:var(--ink-2);font-weight:500}
+  .g-tip{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;font-weight:600;color:var(--muted)}
+  .g-act{width:100%;min-height:54px;font-size:16px;font-weight:600}
+  .g-foot{display:flex;gap:8px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--surface)}
+  .g-foot .btn{flex:1}
+  @media (pointer:coarse){
+    .g-tab,.g-chip{min-height:44px}
+    .g-act{min-height:58px}
+    .g-pic{height:160px}
+    .g-head .close{width:40px;height:40px;top:10px;right:12px;font-size:15px}
+  }
+  @media (min-width:900px){
+    #wrap.guide-open #zoomBox,#wrap.guide-open #countChip{right:452px}
+  }
+
   /* ==========================================================
      iPad и планшеты: управление пальцем
      ========================================================== */
@@ -794,11 +860,12 @@
     header .brand:hover .mark{transform:none}
   }
 
-  /* шапка на iPad в портрете: подписи у второстепенных кнопок убираем,
+  /* шапка на планшете: подписи у второстепенных кнопок убираем,
      чтобы всё влезало в 768 px и не сжималось */
-  @media (max-width:900px){
-    #btnHelp span,#btnPrint span{display:none}
-    #btnHelp,#btnPrint{padding-left:12px;padding-right:12px}
+  @media (max-width:1000px){
+    header{gap:6px}
+    #btnHelp span,#btnPrint span,#btnGuide span{display:none}
+    #btnHelp,#btnPrint,#btnGuide{padding-left:12px;padding-right:12px}
     header .brand>div{min-width:0}
     header h1{overflow:hidden;text-overflow:ellipsis;max-width:34vw}
   }
@@ -813,7 +880,7 @@
     *,*::before,*::after{transition-duration:.01ms !important;animation-duration:.01ms !important}
   }
   @media print{
-    header,#side,#libPanel,#backdrop,#toolbar,#zoomBox,#countChip,.modal-actions,.cards-tab,#cardsPanel{display:none!important}
+    header,#side,#libPanel,#guidePanel,#backdrop,#toolbar,#zoomBox,#countChip,.modal-actions,.cards-tab,#cardsPanel{display:none!important}
     main{inset:0}
     #wrap{background:#fff}
     #wrap{background-image:none}
@@ -834,10 +901,11 @@
   <a class="btn ghost home" id="btnHome" href="index.html">
     <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.6 10 3l6.8 5.6"/><path d="M4.8 9.4V16a1 1 0 0 0 1 1h8.4a1 1 0 0 0 1-1V9.4"/><path d="M8.4 17v-4h3.2v4"/></svg><span>На главную</span>
   </a>
-  <span class="release" id="release">v1.20</span>
+  <span class="release" id="release">v1.21</span>
   <div class="spacer"></div>
   <button class="btn ghost" id="btnTasks" aria-label="Задания"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M7 5.5h9M7 10h9M7 14.5h6"/><circle cx="4" cy="5.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="4" cy="10" r="1.1" fill="currentColor" stroke="none"/><circle cx="4" cy="14.5" r="1.1" fill="currentColor" stroke="none"/></svg><span>Задания</span></button>
   <button class="btn ghost" id="btnLib" aria-label="Мои карты"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="10" height="11" rx="2"/><path d="M6.5 3.5h8a2 2 0 0 1 2 2v9"/></svg><span>Карты</span></button>
+  <button class="btn ghost" id="btnGuide" aria-label="Мастер: собрать карту по шагам"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.2"/><path d="M13.4 6.6 11.5 11.5 6.6 13.4l1.9-4.9z"/></svg><span>Мастер</span></button>
   <button class="btn ghost" id="btnHelp" aria-label="Как строить карту"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.2"/><path d="M8 8.2a2 2 0 1 1 2.9 1.8c-.6.3-.9.8-.9 1.5"/><circle cx="10" cy="14.2" r=".9" fill="currentColor" stroke="none"/></svg><span>Как строить</span></button>
   <button class="btn ghost" id="btnPrint" title="Печать" aria-label="Печать"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7V3.5h8V7"/><rect x="3" y="7" width="14" height="6.5" rx="1.6"/><path d="M6 11h8v5.5H6z"/></svg><span>Печать</span></button>
   <button class="btn ink" id="btnNew" aria-label="Новая карта"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M10 4.5v11M4.5 10h11"/></svg><span>Новая</span></button>
@@ -881,6 +949,27 @@
     <div class="cards-sub" id="cardsSub"></div>
     <div id="cardsBody"></div>
   </div>
+
+  <aside id="guidePanel" aria-label="Мастер карты">
+    <div class="g-head">
+      <button class="close" id="gClose" title="Закрыть" aria-label="Закрыть мастера">✕</button>
+      <p class="g-eyebrow" id="gStep">Шаг 1 из 1</p>
+      <h2 id="gTitle">Мастер карты</h2>
+      <div class="g-bar" aria-hidden="true"><i id="gBar"></i></div>
+      <p class="g-note" id="gNote"></p>
+      <p class="g-done" id="gDone"></p>
+    </div>
+    <div class="g-tabs">
+      <button class="g-tab is-on" data-guide="city">Город</button>
+      <button class="g-tab" data-guide="sights">Достопримечательности</button>
+    </div>
+    <div class="g-chips" id="gChips"></div>
+    <div id="gBody"></div>
+    <div class="g-foot">
+      <button class="btn" id="gPrev">Назад</button>
+      <button class="btn primary" id="gNext">Дальше</button>
+    </div>
+  </aside>
 
   <div id="backdrop"></div>
   <aside id="side">
@@ -951,6 +1040,123 @@ const OFF     = 4000; // svg coordinate offset
 const NN_ZONES=["Вокруг Кремля","Большая Покровская","Старые улочки","Стрелка и Заречная часть","Зелёные места","Автозавод и Сормово"];
 const NN_SIGNS=[{"t":"С историей","x":"У каждого места есть своя история: кто его построил и зачем."},{"t":"Красивое","x":"Сюда приходят смотреть, гулять и фотографировать."},{"t":"Интересное","x":"Здесь есть что рассказать: удивительные факты и тайны."},{"t":"Любимое","x":"Жители города гордятся этими местами и берегут их."}];
 const NN_SIGHTS=[{"n":"Нижегородский кремль","z":"Вокруг Кремля","k":"сердце города","h":"Древняя крепость над Волгой и Окой: стены и 13 башен из красного кирпича.","w":"В 2021 году Нижнему Новгороду исполнилось 800 лет!","key":true},{"n":"Художественный музей","z":"Вокруг Кремля","k":"гигантская картина","h":"Картина размером 6 на 7 метров!","w":"Размер «Воззвания Минина» — почти 7 на 6 метров","key":false},{"n":"Площадь Минина и Пожарского","z":"Вокруг Кремля","k":"главная площадь","h":"Главная площадь города у самых стен кремля.","w":"Напротив кремля здесь стоит памятник Кузьме Минину!","key":false},{"n":"Памятник Минину и Пожарскому","z":"Вокруг Кремля","k":"герои 1612 года","h":"Минин и Пожарский собрали народное ополчение, чтобы освободить Москву.","w":"В Москве на Красной площади стоит похожий памятник, только больше!","key":true},{"n":"Усадьба Рукавишниковых","z":"Вокруг Кремля","k":"голубой дворец","h":"Голубой дворец с каменными людьми на фасаде.","w":"Атланты будто держат балкон","key":true},{"n":"Чкаловская лестница","z":"Вокруг Кремля","k":"лестница на высоком береге Волги","h":"Огромная лестница спускается от памятника Чкалову к Нижневолжской набережной.","w":"Сверху её пролёты складываются в восьмёрку!","key":true},{"n":"Домик Петра Первого","z":"Вокруг Кремля","k":"дом с историей","h":"По преданию, здесь останавливался Пётр Первый.","w":"Рядом лавочка с видом на кремль","key":false},{"n":"Рождественская улица","z":"Вокруг Кремля","k":"историческая улица","h":"Купеческие дома и нарядный собор с пятью куполами.","w":"Дом с башенкой называется Блиновский пассаж","key":true},{"n":"Большая Покровская улица","z":"Большая Покровская","k":"нижегородский Арбат","h":"Главная пешеходная улица: театры, скульптуры и огоньки фонарей.","w":"В конце улицы видны красные башни кремля!","key":true},{"n":"Театр драмы им. Горького","z":"Большая Покровская","k":"театр-дворец","h":"Нарядное здание в духе старинных дворцов на Большой Покровской.","w":"Здесь сыграли все пьесы Максима Горького!","key":false},{"n":"Здание Госбанка","z":"Большая Покровская","k":"сказочный замок","h":"Кирпичный замок с башнями у конца Большой Покровской.","w":"Построен к 300-летию дома Романовых, а банк здесь работает до сих пор!","key":false},{"n":"Нижегородский театр кукол","z":"Большая Покровская","k":"академический театр кукол","h":"Один из двух академических кукольных театров всей России.","w":"Куклы из здешней мастерской ездили на выставки в Брюссель и Нью-Йорк!","key":false},{"n":"Палаты Афанасия Олисова","z":"Старые улочки","k":"купеческий особняк XVII века","h":"Каменный особняк в стиле русского узорочья на Ильинской горе.","w":"Напротив стоит Успенская церковь — её тоже построил Олисов!","key":false},{"n":"Домик Каширина","z":"Старые улочки","k":"музей детства","h":"Красный домик, где жил маленький Горький.","w":"По этим воспоминаниям Горький написал повесть «Детство»","key":false},{"n":"Серобусыгинский квартал","z":"Старые улочки","k":"дом-гигант","h":"Целый квартал соединённых домов!","w":"В доме 59 подъездов и гигантская арка","key":false},{"n":"Печерский монастырь","z":"Старые улочки","k":"белокаменный монастырь","h":"Белый монастырь с зелёными куполами.","w":"Колокольня слегка наклонена","key":false},{"n":"Пакгаузы","z":"Стрелка и Заречная часть","k":"зеркальные арки на Стрелке","h":"Металлические арки с зеркальными стенами.","w":"Издалека кажется, что внутри пусто — из-за зеркал","key":true},{"n":"Собор Александра Невского","z":"Стрелка и Заречная часть","k":"собор на Стрелке","h":"Жёлтый собор с тёмными шатрами и золотыми куполами там, где сливаются Ока и Волга.","w":"Построен в 1868 году в память о визите императора Александра II!","key":true},{"n":"Стадион «Нижний Новгород»","z":"Стрелка и Заречная часть","k":"арена чемпионата мира 2018","h":"Большой стадион на Стрелке, построенный к ЧМ-2018.","w":"Трибуны стадиона вмещают 45 000 зрителей!","key":true},{"n":"Нижегородская ярмарка","z":"Стрелка и Заречная часть","k":"главная ярмарка России","h":"Самая большая ярмарка России: сюда съезжались купцы со всей страны.","w":"В 1896 году здесь прошла Всероссийская промышленная выставка!","key":true},{"n":"Гребной канал","z":"Стрелка и Заречная часть","k":"прогулка у воды","h":"По набережной приятно гулять пешком и кататься на велосипеде.","w":"Найди на рисунке канатную дорогу, трамплин и колесо обозрения!","key":true},{"n":"Нижегородский цирк","z":"Стрелка и Заречная часть","k":"арена с 1883 года","h":"Цирк с двумя манежами, собственной конюшней и ветеринарной клиникой.","w":"После реконструкции зал вмещает 2000 зрителей!","key":false},{"n":"Музей паровозов","z":"Стрелка и Заречная часть","k":"музей под открытым небом","h":"Старинные паровозы на настоящей железнодорожной станции.","w":"Станция открылась в 1862 году и стала пятой в России!","key":false},{"n":"Парк «Швейцария»","z":"Зелёные места","k":"парк на склоне Оки","h":"Парк на склоне Оки, похожий на Альпы.","w":"Гимназисты назвали парк Швейцарией из-за холмов, как в Альпах","key":true},{"n":"Щёлковский хутор","z":"Зелёные места","k":"музей под открытым небом","h":"Старинные деревянные дома в зелёном парке.","w":"Здесь церковь, которой больше 350 лет","key":false},{"n":"Музей истории ГАЗ","z":"Автозавод и Сормово","k":"музей автозавода","h":"Музей о том, как построили Горьковский автомобильный завод.","w":"Здесь стоят автомобили тридцатых годов — в рабочем состоянии!","key":false},{"n":"Спасо-Преображенский собор","z":"Автозавод и Сормово","k":"«Копеечный» собор в Сормове","h":"Огромный собор в Сормове, который построили на пожертвования рабочих.","w":"Его называют «Копеечным»: строили по копейке с каждого рубля!","key":false}];
+
+/* ---------- картинки мастера: 24×24, одна линия, один акцент ---------- */
+const PIC = {
+  'kremlin':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10 5V3" /> <path d="M14 5V3" /> <path d="M15 21v-3a3 3 0 0 0-6 0v3" /> <path d="M18 3v8" /> <path d="M18 5H6" /> <path d="M22 11H2" /> <path d="M22 9v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9" /> <path d="M6 3v8" /> </svg>',
+  'monument':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"> <circle cx="9.1" cy="5.8" r="2.1" fill="currentColor" stroke="none"/> <path d="M9.1 8.2v5.8"/> <circle cx="15.1" cy="6.6" r="2.1" fill="currentColor" stroke="none"/> <path d="M15.1 9v5"/> <path d="M6.4 14h11.2"/> <path d="M8.3 14v5.6h7.4V14"/> <path d="M4.6 19.6h14.8"/> </svg>',
+  'landmark':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10 18v-7" /> <path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z" /> <path d="M14 18v-7" /> <path d="M18 18v-7" /> <path d="M3 22h18" /> <path d="M6 18v-7" /> </svg>',
+  'stairs':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"> <path d="M3 20.6h4.6v-4.2h4.6v-4.2h4.6V8h4.2"/> <path d="M3 20.6V8"/> </svg>',
+  'street':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"> <path d="M2.8 20.4V13h6.2v7.4"/> <path d="M9 20.4V10.6h6v9.8"/> <path d="M15 20.4V13h6.2v7.4"/> <path d="M2.8 13h18.4"/> <path d="M1.6 20.4h20.8"/> </svg>',
+  'footprints':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0" /> <path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0" /> <path d="M16 17h4" /> <path d="M4 13h4" /> </svg>',
+  'arches':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"> <path d="M2.6 20.6v-6.4a3.4 3.4 0 0 1 6.8 0v6.4"/> <path d="M8.6 20.6v-6.4a3.4 3.4 0 0 1 6.8 0v6.4"/> <path d="M14.6 20.6v-6.4a3.4 3.4 0 0 1 6.8 0v6.4"/> <path d="M1.8 20.6h20.4"/> </svg>',
+  'church':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10 9h4" /> <path d="M12 7v5" /> <path d="M14 21v-3a2 2 0 0 0-4 0v3" /> <path d="m18 9 3.52 2.147a1 1 0 0 1 .48.854V19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6.999a1 1 0 0 1 .48-.854L6 9" /> <path d="M6 21V7a1 1 0 0 1 .376-.782l5-3.999a1 1 0 0 1 1.249.001l5 4A1 1 0 0 1 18 7v14" /> </svg>',
+  'stadium':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"> <ellipse cx="12" cy="12" rx="9.6" ry="6.8"/> <ellipse cx="12" cy="12" rx="4.8" ry="3"/> </svg>',
+  'fair':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"> <path d="M8.4 20.4V12.4L12 7.8l3.6 4.6v8"/> <path d="M12 7.8V4.4"/> <path d="M2.8 20.4V10.6h4.4v9.8"/> <path d="M16.8 20.4V10.6h4.4v9.8"/> <path d="M1.8 20.4h20.4"/> </svg>',
+  'waves':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M2 12q2.5 2 5 0t5 0 5 0 5 0" /> <path d="M2 19q2.5 2 5 0t5 0 5 0 5 0" /> <path d="M2 5q2.5 2 5 0t5 0 5 0 5 0" /> </svg>',
+  'trees':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0" /> <path d="M7 16v6" /> <path d="M13 19v3" /> <path d="M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5" /> </svg>',
+  'hist-1221':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="5" width="13" height="14" rx="2"/><path d="M8.6 8.2h6.8M8.6 11.6h6.8"/><circle class="ac" cx="12" cy="15.2" r="1.9"/></svg>',
+  'hist-prince':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.8 16.6V11a5.2 5.2 0 0 1 10.4 0v5.6"/><path d="M4.8 16.6h14.4"/><path d="M12 11v5.6"/><path d="M12 3.6v2.2"/></svg>',
+  'hist-rivers':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 4.4c0 5 3.4 6.4 7.8 8.2"/><path d="M19.8 4.4c0 5-3.4 6.4-7.8 8.2"/><path d="M12 12.6v6.8"/><circle class="ac" cx="12" cy="12.6" r="1.7"/></svg>',
+  'craft-khohloma':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="8.4" rx="4.1" ry="4.9"/><path d="M12 13.3v6.4"/><circle class="ac" cx="12" cy="8.4" r="1.6"/></svg>',
+  'craft-gorodets':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle class="ac" cx="12" cy="12" r="2.2"/><circle cx="12" cy="12" r="6.2"/><path d="M12 6.6v2.2M12 15.2v2.2M6.6 12h2.2M15.2 12h2.2M8.2 8.2l1.6 1.6M14.2 8.2l-1.6 1.6M8.2 15.8l1.6-1.6M14.2 15.8l-1.6-1.6"/></svg>',
+  'craft-matryoshka':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.6c1.9 0 3.1 1.9 3.1 3.8 2.6 1.5 3.8 4.2 3.8 6.8 0 2.3-1.5 3.8-3.4 3.8H8.5c-1.9 0-3.4-1.5-3.4-3.8 0-2.6 1.2-5.3 3.8-6.8 0-1.9 1.2-3.8 3.1-3.8z"/><circle class="ac" cx="12" cy="11.6" r="1.9"/></svg>',
+  'craft-lace':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.4h18"/><path d="M3 15.4c0-3 3-3 3 0c0-3 3-3 3 0c0-3 3-3 3 0c0-3 3-3 3 0c0-3 3-3 3 0"/></svg>',
+  'craft-filigree':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12a1.9 1.9 0 0 1 1.9 1.9 4.2 4.2 0 0 1-4.2 4.2 6.6 6.6 0 0 1-6.6-6.6A8.9 8.9 0 0 1 12 2.6a10.6 10.6 0 0 1 10.6 10.6"/></svg>',
+  'craft-carving':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.6" y="9.6" width="14.8" height="10.2" rx="1.6"/><path d="M4.6 9.6 12 4.4l7.4 5.2"/><path d="M12 9.6V7.8"/><circle class="ac" cx="12" cy="13.8" r="1.7"/></svg>',
+  'person-lobachevsky':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.8 18.4 12 5.4l6.2 13z"/><path d="M9.1 15.2h3v3.2"/></svg>',
+  'person-alekseev':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7 3.4 13.4h17.2z"/><path d="M12 13.4v3.2"/><path d="M2.8 19.6c1.5-1.2 3-1.2 4.5 0M9.8 19.6c1.5-1.2 3-1.2 4.5 0M16.8 19.6c1.5-1.2 3-1.2 4.5 0"/></svg>',
+  'person-chkalov':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8c1 0 1.5 2 1.5 4.7l4.5 2.8v1.9l-4.5-1.1v3.2l2 1.3v1.1L12 16.2l-3.5.8v-1.1l2-1.3v-3.2L6 12.2v-1.9l4.5-2.8c0-2.7.5-4.7 1.5-4.7z"/></svg>',
+  'person-evstigneev':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.2 5.4h11.6v6.4c0 3.9-2.5 6.8-5.8 6.8s-5.8-2.9-5.8-6.8z"/><circle class="ac" cx="9.4" cy="10" r="1.1"/><circle class="ac" cx="14.6" cy="10" r="1.1"/><path d="M9.8 14.4c1.4 1.1 3 1.1 4.4 0"/></svg>',
+  'person-gorky':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7.4C10.2 6 7.4 5.5 5.2 5.9v10.4c2.2-.4 5 .1 6.8 1.5 1.8-1.4 4.6-1.9 6.8-1.5V5.9C16.6 5.5 13.8 6 12 7.4z"/><path d="M12 7.4v10.4"/></svg>',
+  'person-kulibin':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12.8" r="6.4"/><path d="M12 8.8v4.2l2.8 1.8"/><path d="M12 2.8v1.8"/><path d="M9.8 3.4h4.4"/></svg>'
+};
+
+/* ================= мастер-ассистент: данные ================= */
+const SIGHT_PIC = {
+  'Нижегородский кремль':'kremlin','Памятник Минину и Пожарскому':'monument',
+  'Усадьба Рукавишниковых':'landmark','Чкаловская лестница':'stairs',
+  'Рождественская улица':'street','Большая Покровская улица':'footprints',
+  'Пакгаузы':'arches','Собор Александра Невского':'church',
+  'Стадион «Нижний Новгород»':'stadium','Нижегородская ярмарка':'fair',
+  'Гребной канал':'waves','Парк «Швейцария»':'trees'
+};
+const ZONE_PIC = {'Вокруг Кремля':'kremlin','Большая Покровская':'street',
+  'Стрелка и Заречная часть':'arches','Зелёные места':'trees',
+  'Старые улочки':'landmark','Автозавод и Сормово':'stadium'};
+
+function sightStep(s){
+  return { n:s.n, kind:s.k, pic:SIGHT_PIC[s.n] || 'kremlin', info:s.h + ' ' + s.w };
+}
+const CITY_SIGHTS = ['Нижегородский кремль','Чкаловская лестница','Рождественская улица',
+  'Собор Александра Невского','Стадион «Нижний Новгород»','Парк «Швейцария»']
+  .map(n => sightStep(NN_SIGHTS.find(s => s.n === n)));
+
+const GUIDE = {
+  city: {
+    title:'Карта «Нижний Новгород»',
+    root:'Нижний Новгород',
+    note:'Четыре ветки: история, ремёсла, известные люди, достопримечательности.',
+    branches:[
+      { name:'История', color:'#B42318', pic:'hist-prince',
+        hint:'Самое главное о городе: когда появился, кто основал, где стоит.',
+        items:[
+          { n:'Основан в 1221 году', kind:'год основания', pic:'hist-1221',
+            info:'Князь Георгий Всеволодович основал город-крепость на Дятловых горах. В 2021 году Нижнему Новгороду исполнилось 800 лет.' },
+          { n:'Князь Георгий Всеволодович', kind:'кто основал', pic:'hist-prince',
+            info:'Внук Юрия Долгорукого, великий князь Владимирский. Поставил крепость, чтобы защищать границы княжества.' },
+          { n:'На слиянии Оки и Волги', kind:'место', pic:'hist-rivers',
+            info:'Город стоит на Стрелке — мысе, где Ока впадает в Волгу. Две реки были удобными дорогами для торговли.' }
+        ]},
+      { name:'Ремёсла', color:'#aa7a31', pic:'craft-khohloma',
+        hint:'Промыслы, которыми славится Нижегородская земля.',
+        items:[
+          { n:'Хохломская роспись', kind:'промысел', pic:'craft-khohloma',
+            info:'Деревянную посуду расписывают золотыми завитками и красными ягодами. Промысел родился в Заволжье.' },
+          { n:'Городецкая роспись', kind:'промысел', pic:'craft-gorodets',
+            info:'Яркие цветы, кони и птицы на дверцах и шкатулках. Так украшали дома в городе Городец на Волге.' },
+          { n:'Семёновская матрёшка', kind:'промысел', pic:'craft-matryoshka',
+            info:'Кукла с секретом: внутри ещё несколько матрёшек. Расписывают в городе Семёнов.' },
+          { n:'Балахнинское кружево', kind:'промысел', pic:'craft-lace',
+            info:'Тонкие узоры плетут на коклюшках — деревянных палочках. Промысел из города Балахна.' },
+          { n:'Казаковская филигрань', kind:'промысел', pic:'craft-filigree',
+            info:'Ажурные узоры из тонкой серебряной проволоки. Делают в селе Казаково.' },
+          { n:'Варнавинская резьба', kind:'промысел', pic:'craft-carving',
+            info:'Резные наличники, шкатулки и доски с растительным узором. Мастера работают в Варнавине.' }
+        ]},
+      { name:'Известные люди', color:'#117a4b', pic:'person-lobachevsky',
+        hint:'Люди, которых знает вся страна, — и они связаны с Нижним.',
+        items:[
+          { n:'Николай Лобачевский', kind:'математик', pic:'person-lobachevsky',
+            info:'Создатель неевклидовой геометрии. Родился в Нижнем Новгороде в 1792 году.' },
+          { n:'Ростислав Алексеев', kind:'конструктор', pic:'person-alekseev',
+            info:'Придумал суда на подводных крыльях «Ракета» и экранопланы. Работал в Горьком.' },
+          { n:'Валерий Чкалов', kind:'лётчик', pic:'person-chkalov',
+            info:'В 1937 году первым пролетел без посадки через Северный полюс в Америку. Родился в Василёве под Нижним.' },
+          { n:'Евгений Евстигнеев', kind:'актёр', pic:'person-evstigneev',
+            info:'Актер театра и кино, народный артист СССР. Родился в Нижнем Новгороде.' },
+          { n:'Максим Горький', kind:'писатель', pic:'person-gorky',
+            info:'Вырос в Нижнем Новгороде. С 1932 по 1990 год город носил его имя.' },
+          { n:'Иван Кулибин', kind:'изобретатель', pic:'person-kulibin',
+            info:'Изобретатель-самоучка: часы-яйцо, самоходная лодка, проект моста через Неву одной аркой.' }
+        ]},
+      { name:'Достопримечательности', color:'#0B63A6', pic:'church',
+        hint:'Шесть главных мест города. Полный список — в мастере «Достопримечательности».',
+        items: CITY_SIGHTS }
+    ]
+  },
+  sights: {
+    title:'Карта «Достопримечательности»',
+    root:'Достопримечательности Нижнего Новгорода',
+    note:'Четыре ветки-маршрута и 12 главных мест: по шагу на каждое.',
+    branches: ['Вокруг Кремля','Большая Покровская','Стрелка и Заречная часть','Зелёные места']
+      .map((z, i) => ({
+        name:z, color:['#B42318','#aa7a31','#0B63A6','#22B573'][i], pic:ZONE_PIC[z],
+        hint:'Места этого маршрута — по одному шагу на каждое.',
+        items: NN_SIGHTS.filter(s => s.key && s.z === z).map(sightStep)
+      }))
+  }
+};
 
 const TASKS = [
   { id:'nn-skeleton', title:'Карта города',
@@ -1456,6 +1662,9 @@ function fit(){
   zoom = Math.max(zoom, 0.25);
   panX = -((minX + maxX) / 2) * zoom;
   panY = -((minY + maxY) / 2) * zoom;
+  // если открыт мастер, центрируем карту в видимой части, а не под панелью
+  const guideW = $('#guidePanel').classList.contains('on') ? $('#guidePanel').offsetWidth : 0;
+  if (guideW && guideW < wrap.clientWidth) panX -= guideW / 2;
   applyTransform();
 }
 
@@ -1526,7 +1735,10 @@ function checkGoal(){
   confetti();
 }
 
-function afterChange(){ save(); render(); checkGoal(); }
+function afterChange(){
+  save(); render(); checkGoal();
+  if ($('#guidePanel').classList.contains('on')) renderGuide();
+}
 
 /* ================= cards (project data) ================= */
 let cardsMode = null; // 'zone' | 'sign' | null
@@ -1627,6 +1839,187 @@ function addSight(s){
   else select(nid);
 }
 
+/* ================= мастер-ассистент ================= */
+let guideMap = 'city';
+let guideStep = 0;
+
+function guideSteps(){
+  const g = GUIDE[guideMap];
+  const out = [{ type:'root', g }];
+  g.branches.forEach(b => {
+    out.push({ type:'branch', b });
+    b.items.forEach(it => out.push({ type:'item', b, it }));
+  });
+  return out;
+}
+function branchNode(name){
+  return kids(state.root).find(n => n.text === name) || null;
+}
+function itemNode(branchName, text){
+  const b = branchNode(branchName);
+  return b ? (kids(b.id).find(n => n.text === text) || null) : null;
+}
+function guideCounts(){
+  const g = GUIDE[guideMap];
+  let done = 0, total = 0;
+  g.branches.forEach(b => b.items.forEach(it => {
+    total++;
+    if (itemNode(b.name, it.n)) done++;
+  }));
+  return { done, total };
+}
+
+function openGuide(map){
+  if (map) guideMap = map;
+  closeCards(); closeLib(); closeSide();
+  $('#guidePanel').classList.add('on');
+  $('#backdrop').classList.add('on');
+  $('#wrap').classList.add('guide-open');
+  guideStep = 0;
+  renderGuide();
+}
+function closeGuide(){
+  $('#guidePanel').classList.remove('on');
+  $('#wrap').classList.remove('guide-open');
+  if (!$('#side').classList.contains('on') && !$('#libPanel').classList.contains('on'))
+    $('#backdrop').classList.remove('on');
+}
+function guideGoto(i){
+  const steps = guideSteps();
+  guideStep = Math.max(0, Math.min(i, steps.length - 1));
+  renderGuide();
+}
+
+function renderGuide(){
+  const g = GUIDE[guideMap];
+  const steps = guideSteps();
+  const st = steps[guideStep] || steps[0];
+  const { done, total } = guideCounts();
+  const rootEl = state.nodes[state.root];
+  const rootOk = !!rootEl && rootEl.text === g.root;
+
+  $('#gTitle').textContent = g.title;
+  $('#gNote').textContent = g.note;
+  $('#gStep').textContent = 'Шаг ' + (guideStep + 1) + ' из ' + steps.length;
+  $('#gBar').style.width = Math.round((guideStep + 1) / steps.length * 100) + '%';
+  $('#gDone').textContent = 'Добавлено ' + done + ' из ' + total;
+
+  document.querySelectorAll('.g-tab').forEach(t =>
+    t.classList.toggle('is-on', t.dataset.guide === guideMap));
+
+  const chips = $('#gChips');
+  chips.innerHTML = '';
+  g.branches.forEach(b => {
+    const have = b.items.filter(it => itemNode(b.name, it.n)).length;
+    const el = document.createElement('button');
+    el.className = 'g-chip' + (st.b === b ? ' is-on' : '') + (have === b.items.length ? ' is-done' : '');
+    el.style.setProperty('--c', b.color);
+    el.innerHTML = '<span>' + esc(b.name) + '</span><b>' + have + '/' + b.items.length + '</b>';
+    el.onclick = () => guideGoto(steps.findIndex(x => x.b === b));
+    chips.appendChild(el);
+  });
+
+  let pic = PIC.kremlin, kicker = 'центр карты', title = g.root, info = '', tip = '', already = false;
+  if (st.type === 'root'){
+    info = 'Это центр будущей карты. Все ветки растут от него.';
+    already = rootOk;
+    tip = already ? 'Центр уже на карте ✓' : 'Нажми «Создать карту» — и начнём.';
+  } else if (st.type === 'branch'){
+    pic = PIC[st.b.pic] || PIC.kremlin;
+    kicker = 'новая ветка';
+    title = st.b.name;
+    info = st.b.hint;
+    already = !!branchNode(st.b.name);
+    tip = already ? 'Ветка уже есть ✓' : 'В этой ветке будет ' + st.b.items.length + ' карточек.';
+  } else {
+    pic = PIC[st.it.pic] || PIC.kremlin;
+    kicker = st.it.kind || 'карточка';
+    title = st.it.n;
+    info = st.it.info;
+    already = !!itemNode(st.b.name, st.it.n);
+    tip = already ? 'Уже на карте ✓' : 'Куда: ветка «' + st.b.name + '»';
+  }
+
+  const body = $('#gBody');
+  body.innerHTML =
+    '<div class="g-card" style="--c:' + (st.b ? st.b.color : '#aa7a31') + '">' +
+      '<div class="g-pic">' + pic + '</div>' +
+      '<p class="g-kicker">' + esc(kicker) + '</p>' +
+      '<h3>' + esc(title) + '</h3>' +
+      '<p class="g-info">' + esc(info) + '</p>' +
+      '<p class="g-tip">' + esc(tip) + '</p>' +
+    '</div>';
+
+  const act = document.createElement('button');
+  act.className = 'btn primary g-act';
+  act.textContent = already
+    ? (st.type === 'root' ? 'Карта уже создана' : 'Уже на карте')
+    : (st.type === 'root' ? 'Создать карту' : st.type === 'branch' ? 'Добавить ветку' : 'Добавить в карту');
+  if (already) act.disabled = true;
+  act.onclick = guideAct;
+  body.appendChild(act);
+
+  $('#gPrev').disabled = guideStep === 0;
+  $('#gNext').textContent = guideStep >= steps.length - 1 ? 'Готово' : 'Дальше';
+  body.scrollTop = 0;
+}
+
+function startGuideMap(g){
+  state = { root:null, nodes:{}, task:null, seq:1, name:g.title, libId:null };
+  state.root = mkNode(g.root, null, '#334155');
+  celebrated = false; chipHidden = false; selected = null;
+  save(); render(); fit();
+}
+function autoSaveToLib(){
+  try{
+    if (!state || !state.nodes || Object.keys(state.nodes).length < 2) return;
+    const lib = loadLib();
+    lib.maps.push({
+      id:'m' + Date.now() + Math.floor(Math.random() * 1000),
+      name:(state.name || 'Карта') + ' · до мастера',
+      updated:Date.now(), data:serialize()
+    });
+    saveLib(lib);
+  }catch(e){}
+}
+
+function guideAct(){
+  const st = guideSteps()[guideStep];
+  if (!st) return;
+  const g = GUIDE[guideMap];
+  if (st.type === 'root'){
+    if (state.nodes[state.root] && state.nodes[state.root].text === g.root){
+      toast('Карта уже создана'); return;
+    }
+    if (totalIdeas() <= 0){
+      state.nodes[state.root].text = g.root;
+      state.name = g.title;
+      afterChange(); fit();
+      toast('Карта «' + g.root + '» готова');
+    } else {
+      autoSaveToLib();
+      startGuideMap(g);
+      toast('Новая карта: ' + g.root);
+    }
+  } else if (st.type === 'branch'){
+    if (branchNode(st.b.name)){ toast('Такая ветка уже есть'); return; }
+    const id = mkNode(st.b.name, state.root, st.b.color);
+    afterChange(); select(id);
+  } else {
+    let b = branchNode(st.b.name);
+    if (!b){
+      const bid = mkNode(st.b.name, state.root, st.b.color);
+      b = state.nodes[bid];
+    }
+    if (kids(b.id).some(n => n.text === st.it.n)){ toast('Уже на карте'); return; }
+    if (b.collapsed) b.collapsed = false;
+    const nid = mkNode(st.it.n, b.id, st.b.color);
+    afterChange(); select(nid);
+  }
+  guideStep = Math.min(guideStep + 1, guideSteps().length - 1);
+  renderGuide();
+}
+
 /* ================= selection & edits ================= */
 function select(id){
   selected = id;
@@ -1642,9 +2035,11 @@ function ensureVisible(n){
   const wrap = $('#wrap');
   const s = worldToScreen(n._x, n._y);
   const m = 120;
+  const guideW = $('#guidePanel').classList.contains('on') ? $('#guidePanel').offsetWidth : 0;
+  const right = wrap.clientWidth - (guideW < wrap.clientWidth - 200 ? guideW : 0);
   let dx = 0, dy = 0;
   if (s.x < m) dx = m - s.x;
-  else if (s.x > wrap.clientWidth - m) dx = (wrap.clientWidth - m) - s.x;
+  else if (s.x > right - m) dx = (right - m) - s.x;
   if (s.y < m) dy = m - s.y;
   else if (s.y > wrap.clientHeight - m) dy = (wrap.clientHeight - m) - s.y;
   if (dx || dy){ panX += dx; panY += dy; applyTransform(); }
@@ -2153,6 +2548,15 @@ function buildTaskList(){
     b.onclick = () => openTask(t);
     list.appendChild(b);
   };
+  head('Мастер-ассистент');
+  const gcard = document.createElement('button');
+  gcard.className = 'task-card';
+  gcard.innerHTML = '<div class="t">Собери карту по шагам</div>' +
+    '<div class="d">Ассистент подскажет, что добавить: история, ремёсла, известные люди, достопримечательности.</div>' +
+    '<div class="goal">Две карты · подсказки с картинками</div>';
+  gcard.onclick = () => { closeSide(); openGuide('city'); };
+  list.appendChild(gcard);
+
   head('Нижний Новгород — из твоего проекта');
   TASKS.filter(t => t.id.startsWith('nn-')).forEach(card);
   head('Другие задания');
@@ -2179,6 +2583,13 @@ function showHelp(){
         <li>Разные мысли — разные цвета</li>
         <li>Сначала побольше идей, потом порядок</li>
         <li>Ошибаться можно: любую мысль можно исправить или удалить</li>
+      </ul>
+      <h3>Мастер — что добавить дальше</h3>
+      <ul>
+        <li>Кнопка «Мастер» ведёт по шагам и говорит, что добавить в карту</li>
+        <li>Две карты на выбор: «Нижний Новгород» и «Достопримечательности»</li>
+        <li>На каждом шаге — картинка, короткое объяснение и кнопка «Добавить»</li>
+        <li>Шаг можно пропустить: «Дальше». Всё, что добавил, остаётся на карте</li>
       </ul>
       <h3>Как двигать карту</h3>
       <ul>
@@ -2338,6 +2749,16 @@ function bind(){
   $('#btnTasks').onclick = openSide;
   $('#sideClose').onclick = closeSide;
   $('#btnLib').onclick = openLib;
+  $('#btnGuide').onclick = () => openGuide('city');
+  $('#gClose').onclick = closeGuide;
+  $('#gPrev').onclick = () => guideGoto(guideStep - 1);
+  $('#gNext').onclick = () => {
+    if (guideStep >= guideSteps().length - 1){ closeGuide(); toast('Мастер закончил — карта собрана!'); }
+    else guideGoto(guideStep + 1);
+  };
+  document.querySelectorAll('.g-tab').forEach(t => {
+    t.onclick = () => { guideMap = t.dataset.guide; guideStep = 0; renderGuide(); };
+  });
   $('#libClose').onclick = closeLib;
   $('#libSave').onclick = saveToLib;
   $('#libExport').onclick = exportFile;
@@ -2345,7 +2766,7 @@ function bind(){
   $('#libImport').onclick = () => $('#fileInput').click();
   bindDrop();
   $('#fileInput').onchange = e => { importFile(e.target.files[0]); e.target.value = ''; };
-  $('#backdrop').onclick = () => { closeSide(); closeLib(); };
+  $('#backdrop').onclick = () => { closeSide(); closeLib(); closeGuide(); };
   $('#btnHelp').onclick = showHelp;
   $('#btnPrint').onclick = () => window.print();
   $('#btnNew').onclick = newMap;

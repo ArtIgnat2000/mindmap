@@ -27,7 +27,7 @@
       <a href="plan.html">План занятий</a>
       <a href="proekt.html" class="is-active">О проекте</a>
     </nav>
-    <span class="release" id="release">v1.20</span>
+    <span class="release" id="release">v1.21</span>
     <a class="header-cta" href="mindmap-kids.html">Открыть</a>
   </div>
 </header>
@@ -42,7 +42,7 @@
     </div>
 
     <article class="article">
-      <nav class="toc" aria-label="На этой странице"><h4>На этой странице</h4><ul><li><a href="#stranitsy-sayta">Страницы сайта</a></li><li><a href="#struktura-faylov">Структура файлов</a></li><li><a href="#kak-zapustit-lokalno">Как запустить локально</a></li><li><a href="#planshet-ipad-i-telefon">Планшет (iPad) и телефон</a></li><li><a href="#dizayn">Дизайн</a></li><li><a href="#publikatsiya">Публикация</a></li><li><a href="#nomer-reliza">Номер релиза</a></li><li><a href="#kak-obnovit-tekstovye-stranitsy">Как обновить текстовые страницы</a></li><li><a href="#dannye-o-mestah">Данные о местах</a></li><li><a href="#perenos-kart-na-drugoy-kompyuter">Перенос карт на другой компьютер</a></li><li><a href="#testy">Тесты</a></li><li><a href="#kak-ustroeno-prilozhenie">Как устроено приложение</a></li><li><a href="#izvestnye-ogranicheniya">Известные ограничения</a></li><li><a href="#idei-na-buduschee">Идеи на будущее</a></li></ul></nav>
+      <nav class="toc" aria-label="На этой странице"><h4>На этой странице</h4><ul><li><a href="#stranitsy-sayta">Страницы сайта</a></li><li><a href="#struktura-faylov">Структура файлов</a></li><li><a href="#kak-zapustit-lokalno">Как запустить локально</a></li><li><a href="#master-assistent">Мастер-ассистент</a></li><li><a href="#planshet-ipad-i-telefon">Планшет (iPad) и телефон</a></li><li><a href="#dizayn">Дизайн</a></li><li><a href="#publikatsiya">Публикация</a></li><li><a href="#nomer-reliza">Номер релиза</a></li><li><a href="#kak-obnovit-tekstovye-stranitsy">Как обновить текстовые страницы</a></li><li><a href="#dannye-o-mestah">Данные о местах</a></li><li><a href="#perenos-kart-na-drugoy-kompyuter">Перенос карт на другой компьютер</a></li><li><a href="#testy">Тесты</a></li><li><a href="#kak-ustroeno-prilozhenie">Как устроено приложение</a></li><li><a href="#izvestnye-ogranicheniya">Известные ограничения</a></li><li><a href="#idei-na-buduschee">Идеи на будущее</a></li></ul></nav>
       <p>Учебный сайт для детей 8–10 лет: ребёнок учится составлять <strong>ментальные карты</strong> на материале
 проекта <a href="https://github.com/ArtIgnat2000/AttractionsNN">AttractionsNN</a> — 27 достопримечательностей
 Нижнего Новгорода, собранных в 6 маршрутов.</p>
@@ -113,6 +113,7 @@ tests/smoke4.py                 перенос карт: архивы, имен�
 tests/smoke5.py                 линии не пропадают при 1..10 ветках (регрессия shiftPath)
 tests/route_test.py             юнит-тест обхода линий вокруг карточек
 tests/touch_gestures.js         жесты на планшете без браузера: щипок, перетаскивание, двойной тап
+tests/guide_wizard.js           мастер-ассистент: шаги, ветки, карточки, счётчики (jsdom)
 tools/make_icons.py             иконки приложения для iPad: apple-touch-icon и PNG 192/512
 tools/build_print.py            собирает две печатные формы A4 из данных и значков
 
@@ -128,6 +129,42 @@ mentalkarty-perenos.zip         исходный архив, с которого
 # открыть http://localhost:8000
 </code></pre>
 <p>Файл <code>mindmap-kids.html</code> можно открыть и просто двойным кликом — он работает и с <code>file://</code>.</p>
+<h2 id="master-assistent">Мастер-ассистент</h2>
+<p>Помощник ведёт ребёнка по шагам и говорит, <strong>что добавить в карту</strong>: сначала ветку,
+потом карточку за карточкой — с картинкой и коротким объяснением. Кнопка «Мастер» в шапке
+приложения (и первая карточка в панели «Задания»).</p>
+<table>
+<thead>
+<tr>
+<th>Карта</th>
+<th>Ветки</th>
+<th>Шагов</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>«Нижний Новгород»</td>
+<td>История · Ремёсла · Известные люди · Достопримечательности</td>
+<td>26</td>
+</tr>
+<tr>
+<td>«Достопримечательности»</td>
+<td>Вокруг Кремля · Большая Покровская · Стрелка · Зелёные места</td>
+<td>17</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>История:</strong> год основания (1221), князь Георгий Всеволодович, слияние Оки и Волги.</li>
+<li><strong>Ремёсла:</strong> хохломская и городецкая роспись, семёновская матрёшка, балахнинское кружево, казаковская филигрань, варнавинская резьба.</li>
+<li><strong>Известные люди:</strong> Лобачевский, Алексеев, Чкалов, Евстигнеев, Горький, Кулибин.</li>
+<li><strong>Достопримечательности:</strong> 12 главных мест — те же значки, что на печатном листе A4.</li>
+</ul>
+<p>На каждом шаге: картинка, что именно добавить, зачем это в карте, кнопка «Добавить в карту»
+(или «Добавить ветку»). Шаг можно пропустить — «Дальше». Уже добавленное помечается «✓» и не
+дублируется. Прогресс виден в полосе, в счётчике «Добавлено 7 из 21» и в чипах веток:
+нажатие на чип прыгает к этой ветке. Если на карте уже что-то было, перед созданием новой
+она автоматически сохраняется в «Мои карты».</p>
 <h2 id="planshet-ipad-i-telefon">Планшет (iPad) и телефон</h2>
 <p>Приложение и сайт рассчитаны на работу пальцем, без мыши:</p>
 <table>
