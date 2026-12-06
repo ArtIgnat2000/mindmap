@@ -20,14 +20,20 @@ setTimeout(() => {
 
   click(doc.getElementById('btnGuide'));
   ok(panel.classList.contains('on'), 'кнопка «Мастер» открывает панель');
-  ok(step() === 'Шаг 1 из 26', 'первый шаг — центр карты', step());
+  ok(step() === 'Шаг 1 из 27', 'первый шаг — центр карты', step());
   ok(doc.getElementById('gTitle').textContent.includes('Нижний Новгород'), 'заголовок карты «Нижний Новгород»');
-  ok(doc.querySelector('.g-pic svg'), 'на карточке шага есть картинка');
+  ok(doc.querySelector('.g-pic img, .g-pic svg'), 'на карточке шага есть картинка');
+  const coatImg = doc.querySelector('.g-pic img');
+  ok(!!coatImg && /^data:image\/png;base64,/.test(coatImg.getAttribute('src')), 'на шаге центра — присланный герб', coatImg && coatImg.getAttribute('alt'));
 
   // 1. создаём карту
   click(act());
   ok(nodesText().includes('Нижний Новгород'), 'центр карты создан', nodesText().join(' | '));
-  ok(step() === 'Шаг 2 из 26', 'после создания шаг сменился', step());
+  ok(step() === 'Шаг 2 из 27', 'после создания шаг сменился', step());
+
+  // 1б. герб виден на самой карте
+  const rootNode = [...doc.querySelectorAll('#nodes .node')].find(n => n.textContent.includes('Нижний Новгород'));
+  ok(!!rootNode.querySelector('.n-pic img'), 'герб виден на самой карте, в центре');
 
   // 2. ветка «История»
   ok(doc.querySelector('.g-card h3').textContent === 'История', 'шаг 2 — ветка «История»');
@@ -40,6 +46,13 @@ setTimeout(() => {
   ok(doc.querySelector('.g-info').textContent.length > 40, 'у карточки есть пояснение');
   click(act());
   ok(nodesText().includes('Основан в 1221 году'), 'мысль добавлена в карту');
+
+  // 3б. карточка герба в «Истории» — с картинкой на узле
+  click(doc.getElementById('gNext'));                       // шаг «Герб Нижнего Новгорода»
+  ok(doc.querySelector('.g-card h3').textContent === 'Герб Нижнего Новгорода', 'есть отдельная карточка герба', doc.querySelector('.g-card h3').textContent);
+  click(act());
+  const coatNode = [...doc.querySelectorAll('#nodes .node')].find(n => n.textContent.includes('Герб Нижнего Новгорода'));
+  ok(!!coatNode && !!coatNode.querySelector('.n-pic img'), 'картинка герба появилась на узле карты');
 
   // 4. повторное добавление не дублирует
   const before = doc.querySelectorAll('#nodes .node').length;
@@ -55,19 +68,41 @@ setTimeout(() => {
   ok(doc.querySelector('.g-card h3').textContent !== s5, '«Дальше» пролистывает шаг');
 
   // 6. прогресс и счётчик
-  ok(/Добавлено 1 из 21/.test(doc.getElementById('gDone').textContent), 'счётчик добавленного', doc.getElementById('gDone').textContent);
+  ok(/Обязательных: 2 из 19/.test(doc.getElementById('gDone').textContent), 'счётчик обязательных', doc.getElementById('gDone').textContent);
   ok(doc.querySelectorAll('.g-chip').length === 4, 'четыре ветки в списке', doc.querySelectorAll('.g-chip').length);
-  ok(doc.querySelector('.g-chip b').textContent === '1/3', 'у «Истории» 1 из 3', doc.querySelector('.g-chip b').textContent);
+  ok(doc.querySelector('.g-chip b').textContent === '2/4', 'у «Истории» 2 из 4', doc.querySelector('.g-chip b').textContent);
 
   // 7. прыжок по чипу ветки
   const chips = doc.querySelectorAll('.g-chip');
   click(chips[2]);
   ok(doc.querySelector('.g-card h3').textContent === 'Известные люди', 'чип ветки переключает шаг', doc.querySelector('.g-card h3').textContent);
 
+  // 7б. «не больше пяти»: в ветке 5 обязательных и подсказка про остальное
+  click(chips[1]);                                  // «Ремёсла»
+  for (let i = 0; i < 6; i++) click(doc.getElementById('gNext'));   // ветка + 5 карточек
+  const hintTitle = doc.querySelector('.g-card h3').textContent;
+  ok(/^Ещё/.test(hintTitle), 'после пяти карточек — подсказка «по желанию»', hintTitle);
+  ok(/не нужно/.test(doc.querySelector('.g-info').textContent), 'в подсказке сказано, что это не обязательно');
+  ok(doc.querySelector('.g-kicker').textContent.includes('по желанию'), 'подсказка помечена «по желанию»');
+  click(act());                                     // раскрываем
+  const extraName = doc.querySelector('.g-card h3').textContent;
+  ok(doc.querySelector('.g-kicker').textContent.startsWith('по желанию'), 'лишняя карточка помечена', doc.querySelector('.g-kicker').textContent);
+  ok(act().textContent === 'Добавить по желанию', 'кнопка не требует добавлять', act().textContent);
+  click(act());
+  ok(nodesText().includes(extraName), 'необязательную карточку тоже можно добавить', extraName);
+  ok(/по желанию \+1/.test(doc.getElementById('gDone').textContent), 'счётчик показывает добавленное сверх плана', doc.getElementById('gDone').textContent);
+  ok(/Обязательных: 2 из 19/.test(doc.getElementById('gDone').textContent), 'обязательная цель не выросла', doc.getElementById('gDone').textContent);
+
+  // 7в. у каждого места — своя узнаваемая картинка
+  const sights = window.__mk.NN_SIGHTS;
+  ok(sights.every(s => !!s.pic), 'у каждого места есть картинка', sights.filter(s => !s.pic).map(s => s.n).join());
+  ok(new Set(sights.map(s => s.pic)).size === 27, 'все 27 картинок разные', new Set(sights.map(s => s.pic)).size);
+
   // 8. вторая карта — достопримечательности
   click([...doc.querySelectorAll('.g-tab')][1]);
   ok(doc.getElementById('gTitle').textContent.includes('Достопримечательности'), 'вкладка «Достопримечательности»');
   ok(step() === 'Шаг 1 из 17', 'у второй карты свой набор шагов', step());
+  ok(doc.querySelector('.g-pic svg').getAttribute('viewBox') === '0 0 40 40', 'на карточке места — рисунок места, а не значок');
   click(act());                          // автозамена карты (старая — в библиотеку)
   ok(nodesText().includes('Достопримечательности Нижнего Новгорода'), 'создана карта мест', nodesText().join(' | ').slice(0, 120));
   const lib = JSON.parse(window.localStorage.getItem('mindmap-lib-v1') || '{"maps":[]}');
