@@ -1108,7 +1108,7 @@ const GUIDE = {
           { n:'На слиянии Оки и Волги', kind:'место', pic:'hist-rivers',
             info:'Город стоит на Стрелке — мысе, где Ока впадает в Волгу. Две реки были удобными дорогами для торговли.' }
         ]},
-      { name:'Ремёсла', color:'#aa7a31', pic:'craft-khohloma',
+      { name:'Ремёсла', color:'#aa7a31', pic:'craft-khohloma', need:5,
         hint:'Промыслы, которыми славится Нижегородская земля.',
         items:[
           { n:'Хохломская роспись', kind:'промысел', pic:'craft-khohloma',
@@ -1124,7 +1124,7 @@ const GUIDE = {
           { n:'Варнавинская резьба', kind:'промысел', pic:'craft-carving',
             info:'Резные наличники, шкатулки и доски с растительным узором. Мастера работают в Варнавине.' }
         ]},
-      { name:'Известные люди', color:'#117a4b', pic:'person-lobachevsky',
+      { name:'Известные люди', color:'#117a4b', pic:'person-lobachevsky', need:5,
         hint:'Люди, которых знает вся страна, — и они связаны с Нижним.',
         items:[
           { n:'Николай Лобачевский', kind:'математик', pic:'person-lobachevsky',
@@ -1138,10 +1138,12 @@ const GUIDE = {
           { n:'Максим Горький', kind:'писатель', pic:'person-gorky',
             info:'Вырос в Нижнем Новгороде. С 1932 по 1990 год город носил его имя.' },
           { n:'Иван Кулибин', kind:'изобретатель', pic:'person-kulibin',
-            info:'Изобретатель-самоучка: часы-яйцо, самоходная лодка, проект моста через Неву одной аркой.' }
+            info:'Изобретатель-самоучка: часы-яйцо, самоходная лодка, проект моста через Неву одной аркой.' },
+          { n:'Кузьма Минин', kind:'герой ополчения', pic:'monument',
+            info:'Нижегородский староста, собрал народное ополчение 1612 года. Памятник ему стоит у кремля.' }
         ]},
-      { name:'Достопримечательности', color:'#0B63A6', pic:'church',
-        hint:'Шесть главных мест города. Полный список — в мастере «Достопримечательности».',
+      { name:'Достопримечательности', color:'#0B63A6', pic:'church', need:5,
+        hint:'Пять главных мест города. Полный список из 12 — в мастере «Достопримечательности».',
         items: CITY_SIGHTS }
     ]
   },
@@ -1842,13 +1844,30 @@ function addSight(s){
 /* ================= мастер-ассистент ================= */
 let guideMap = 'city';
 let guideStep = 0;
+let guideMore = {};                       // какие ветки раскрыли «по желанию»
+
+/* Обязательных карточек в ветке — не больше пяти (край — семь). */
+function branchNeed(b){ return Math.min(b.need || 5, b.items.length); }
+function branchExtra(b){ return Math.max(0, b.items.length - branchNeed(b)); }
+function plural(n, forms){
+  const a = Math.abs(n) % 100, b = a % 10;
+  if (a > 10 && a < 20) return forms[2];
+  if (b > 1 && b < 5) return forms[1];
+  if (b === 1) return forms[0];
+  return forms[2];
+}
 
 function guideSteps(){
   const g = GUIDE[guideMap];
   const out = [{ type:'root', g }];
   g.branches.forEach(b => {
     out.push({ type:'branch', b });
-    b.items.forEach(it => out.push({ type:'item', b, it }));
+    const need = branchNeed(b);
+    b.items.slice(0, need).forEach(it => out.push({ type:'item', b, it }));
+    if (branchExtra(b)){
+      out.push({ type:'hint', b });
+      if (guideMore[b.name]) b.items.slice(need).forEach(it => out.push({ type:'item', b, it, extra:true }));
+    }
   });
   return out;
 }
@@ -1861,15 +1880,21 @@ function itemNode(branchName, text){
 }
 function guideCounts(){
   const g = GUIDE[guideMap];
-  let done = 0, total = 0;
-  g.branches.forEach(b => b.items.forEach(it => {
-    total++;
-    if (itemNode(b.name, it.n)) done++;
-  }));
-  return { done, total };
+  let done = 0, total = 0, extra = 0;
+  g.branches.forEach(b => {
+    const need = branchNeed(b);
+    b.items.forEach((it, i) => {
+      if (i < need){
+        total++;
+        if (itemNode(b.name, it.n)) done++;
+      } else if (itemNode(b.name, it.n)) extra++;
+    });
+  });
+  return { done, total, extra };
 }
 
 function openGuide(map){
+  if (map && map !== guideMap) guideMore = {};
   if (map) guideMap = map;
   closeCards(); closeLib(); closeSide();
   $('#guidePanel').classList.add('on');
@@ -1894,7 +1919,7 @@ function renderGuide(){
   const g = GUIDE[guideMap];
   const steps = guideSteps();
   const st = steps[guideStep] || steps[0];
-  const { done, total } = guideCounts();
+  const { done, total, extra } = guideCounts();
   const rootEl = state.nodes[state.root];
   const rootOk = !!rootEl && rootEl.text === g.root;
 
@@ -1902,7 +1927,8 @@ function renderGuide(){
   $('#gNote').textContent = g.note;
   $('#gStep').textContent = 'Шаг ' + (guideStep + 1) + ' из ' + steps.length;
   $('#gBar').style.width = Math.round((guideStep + 1) / steps.length * 100) + '%';
-  $('#gDone').textContent = 'Добавлено ' + done + ' из ' + total;
+  $('#gDone').textContent = 'Обязательных: ' + done + ' из ' + total +
+    (extra ? ' · по желанию +' + extra : '');
 
   document.querySelectorAll('.g-tab').forEach(t =>
     t.classList.toggle('is-on', t.dataset.guide === guideMap));
@@ -1910,19 +1936,22 @@ function renderGuide(){
   const chips = $('#gChips');
   chips.innerHTML = '';
   g.branches.forEach(b => {
-    const have = b.items.filter(it => itemNode(b.name, it.n)).length;
+    const need = branchNeed(b);
+    const have = b.items.slice(0, need).filter(it => itemNode(b.name, it.n)).length;
     const el = document.createElement('button');
-    el.className = 'g-chip' + (st.b === b ? ' is-on' : '') + (have === b.items.length ? ' is-done' : '');
+    el.className = 'g-chip' + (st.b === b ? ' is-on' : '') + (have === need ? ' is-done' : '');
     el.style.setProperty('--c', b.color);
-    el.innerHTML = '<span>' + esc(b.name) + '</span><b>' + have + '/' + b.items.length + '</b>';
+    el.innerHTML = '<span>' + esc(b.name) + '</span><b>' + have + '/' + need + '</b>';
     el.onclick = () => guideGoto(steps.findIndex(x => x.b === b));
     chips.appendChild(el);
   });
 
   let pic = PIC.kremlin, kicker = 'центр карты', title = g.root, info = '', tip = '', already = false;
+  let actText = 'Добавить в карту';
   if (st.type === 'root'){
     info = 'Это центр будущей карты. Все ветки растут от него.';
     already = rootOk;
+    actText = 'Создать карту';
     tip = already ? 'Центр уже на карте ✓' : 'Нажми «Создать карту» — и начнём.';
   } else if (st.type === 'branch'){
     pic = PIC[st.b.pic] || PIC.kremlin;
@@ -1930,13 +1959,26 @@ function renderGuide(){
     title = st.b.name;
     info = st.b.hint;
     already = !!branchNode(st.b.name);
-    tip = already ? 'Ветка уже есть ✓' : 'В этой ветке будет ' + st.b.items.length + ' карточек.';
+    actText = 'Добавить ветку';
+    tip = already ? 'Ветка уже есть ✓'
+      : 'Обязательных карточек здесь — ' + branchNeed(st.b) +
+        (branchExtra(st.b) ? ', ещё ' + branchExtra(st.b) + ' можно взять по желанию' : '') + '.';
+  } else if (st.type === 'hint'){
+    pic = PIC[st.b.pic] || PIC.kremlin;
+    kicker = 'подсказка · по желанию';
+    title = 'Ещё ' + branchExtra(st.b) + ' ' + plural(branchExtra(st.b), ['карточка','карточки','карточек']);
+    info = 'В ветке «' + st.b.name + '» обязательных карточек — ' + branchNeed(st.b) +
+           '. Это добавлять не нужно: просто подсказка, если хочется больше.';
+    already = !!guideMore[st.b.name];
+    actText = 'Показать ещё';
+    tip = already ? 'Подсказка раскрыта — дальше шаги по желанию.' : 'Больше пяти не требуем.';
   } else {
     pic = PIC[st.it.pic] || PIC.kremlin;
-    kicker = st.it.kind || 'карточка';
+    kicker = (st.extra ? 'по желанию · ' : '') + (st.it.kind || 'карточка');
     title = st.it.n;
     info = st.it.info;
     already = !!itemNode(st.b.name, st.it.n);
+    actText = st.extra ? 'Добавить по желанию' : 'Добавить в карту';
     tip = already ? 'Уже на карте ✓' : 'Куда: ветка «' + st.b.name + '»';
   }
 
@@ -1953,8 +1995,8 @@ function renderGuide(){
   const act = document.createElement('button');
   act.className = 'btn primary g-act';
   act.textContent = already
-    ? (st.type === 'root' ? 'Карта уже создана' : 'Уже на карте')
-    : (st.type === 'root' ? 'Создать карту' : st.type === 'branch' ? 'Добавить ветку' : 'Добавить в карту');
+    ? (st.type === 'root' ? 'Карта уже создана' : st.type === 'hint' ? 'Подсказка раскрыта' : 'Уже на карте')
+    : actText;
   if (already) act.disabled = true;
   act.onclick = guideAct;
   body.appendChild(act);
@@ -1987,6 +2029,12 @@ function guideAct(){
   const st = guideSteps()[guideStep];
   if (!st) return;
   const g = GUIDE[guideMap];
+  if (st.type === 'hint'){
+    guideMore[st.b.name] = true;
+    guideStep = Math.min(guideStep + 1, guideSteps().length - 1);
+    renderGuide();
+    return;
+  }
   if (st.type === 'root'){
     if (state.nodes[state.root] && state.nodes[state.root].text === g.root){
       toast('Карта уже создана'); return;
@@ -2590,6 +2638,7 @@ function showHelp(){
         <li>Две карты на выбор: «Нижний Новгород» и «Достопримечательности»</li>
         <li>На каждом шаге — картинка, короткое объяснение и кнопка «Добавить»</li>
         <li>Шаг можно пропустить: «Дальше». Всё, что добавил, остаётся на карте</li>
+        <li>Обязательных карточек в ветке — не больше пяти. Остальное — подсказка «по желанию»</li>
       </ul>
       <h3>Как двигать карту</h3>
       <ul>
@@ -2757,7 +2806,10 @@ function bind(){
     else guideGoto(guideStep + 1);
   };
   document.querySelectorAll('.g-tab').forEach(t => {
-    t.onclick = () => { guideMap = t.dataset.guide; guideStep = 0; renderGuide(); };
+    t.onclick = () => {
+      if (t.dataset.guide !== guideMap) guideMore = {};
+      guideMap = t.dataset.guide; guideStep = 0; renderGuide();
+    };
   });
   $('#libClose').onclick = closeLib;
   $('#libSave').onclick = saveToLib;

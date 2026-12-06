@@ -55,7 +55,7 @@ setTimeout(() => {
   ok(doc.querySelector('.g-card h3').textContent !== s5, '«Дальше» пролистывает шаг');
 
   // 6. прогресс и счётчик
-  ok(/Добавлено 1 из 21/.test(doc.getElementById('gDone').textContent), 'счётчик добавленного', doc.getElementById('gDone').textContent);
+  ok(/Обязательных: 1 из 18/.test(doc.getElementById('gDone').textContent), 'счётчик обязательных', doc.getElementById('gDone').textContent);
   ok(doc.querySelectorAll('.g-chip').length === 4, 'четыре ветки в списке', doc.querySelectorAll('.g-chip').length);
   ok(doc.querySelector('.g-chip b').textContent === '1/3', 'у «Истории» 1 из 3', doc.querySelector('.g-chip b').textContent);
 
@@ -63,6 +63,22 @@ setTimeout(() => {
   const chips = doc.querySelectorAll('.g-chip');
   click(chips[2]);
   ok(doc.querySelector('.g-card h3').textContent === 'Известные люди', 'чип ветки переключает шаг', doc.querySelector('.g-card h3').textContent);
+
+  // 7б. «не больше пяти»: в ветке 5 обязательных и подсказка про остальное
+  click(chips[1]);                                  // «Ремёсла»
+  for (let i = 0; i < 6; i++) click(doc.getElementById('gNext'));   // ветка + 5 карточек
+  const hintTitle = doc.querySelector('.g-card h3').textContent;
+  ok(/^Ещё/.test(hintTitle), 'после пяти карточек — подсказка «по желанию»', hintTitle);
+  ok(/не нужно/.test(doc.querySelector('.g-info').textContent), 'в подсказке сказано, что это не обязательно');
+  ok(doc.querySelector('.g-kicker').textContent.includes('по желанию'), 'подсказка помечена «по желанию»');
+  click(act());                                     // раскрываем
+  const extraName = doc.querySelector('.g-card h3').textContent;
+  ok(doc.querySelector('.g-kicker').textContent.startsWith('по желанию'), 'лишняя карточка помечена', doc.querySelector('.g-kicker').textContent);
+  ok(act().textContent === 'Добавить по желанию', 'кнопка не требует добавлять', act().textContent);
+  click(act());
+  ok(nodesText().includes(extraName), 'необязательную карточку тоже можно добавить', extraName);
+  ok(/по желанию \+1/.test(doc.getElementById('gDone').textContent), 'счётчик показывает добавленное сверх плана', doc.getElementById('gDone').textContent);
+  ok(/Обязательных: 1 из 18/.test(doc.getElementById('gDone').textContent), 'обязательная цель не выросла', doc.getElementById('gDone').textContent);
 
   // 8. вторая карта — достопримечательности
   click([...doc.querySelectorAll('.g-tab')][1]);
