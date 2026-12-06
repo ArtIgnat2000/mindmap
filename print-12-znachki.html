@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Печать: 12 главных мест — значки</title>
+<style>
+  @font-face{
+    font-family:"Unbounded";font-style:normal;font-weight:200 900;font-display:swap;
+    src:url("assets/fonts/unbounded-cyrillic.woff2") format("woff2");
+    unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+  }
+  @font-face{
+    font-family:"Unbounded";font-style:normal;font-weight:200 900;font-display:swap;
+    src:url("assets/fonts/unbounded-latin.woff2") format("woff2");
+    unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+  }
+  @font-face{
+    font-family:"Manrope";font-style:normal;font-weight:200 800;font-display:swap;
+    src:url("assets/fonts/manrope-cyrillic.woff2") format("woff2");
+    unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+  }
+  @font-face{
+    font-family:"Manrope";font-style:normal;font-weight:200 800;font-display:swap;
+    src:url("assets/fonts/manrope-latin.woff2") format("woff2");
+    unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+  }
+  @font-face{
+    font-family:"JetBrains Mono";font-style:normal;font-weight:100 800;font-display:swap;
+    src:url("assets/fonts/mono-cyrillic.woff2") format("woff2");
+    unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+  }
+  @font-face{
+    font-family:"JetBrains Mono";font-style:normal;font-weight:100 800;font-display:swap;
+    src:url("assets/fonts/mono-latin.woff2") format("woff2");
+    unicode-range:U+0000-00FF,U+2026;
+  }
+
+  :root{
+    --ink:#20344b;
+    --muted:#536577;
+    --gold:#805e28;
+    --line:#20344b;
+    --font:"Manrope","Segoe UI",sans-serif;
+    --display:"Unbounded","Manrope",sans-serif;
+    --mono:"JetBrains Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:#e7e3d8;color:var(--ink);font-family:var(--font)}
+
+  .toolbar{
+    position:fixed;top:14px;right:14px;z-index:10;display:flex;gap:8px;align-items:center;
+  }
+  .toolbar a,.toolbar button{
+    font:700 14px var(--font);padding:10px 18px;border-radius:999px;
+    border:1px solid var(--ink);background:#fffefa;color:var(--ink);cursor:pointer;text-decoration:none;
+  }
+  .toolbar button{background:var(--ink);color:#fffefa}
+
+  @page{size:A4 portrait;margin:0}
+
+  .page{
+    width:210mm;min-height:297mm;padding:14mm 16mm 10mm;margin:10mm auto;background:#fff;
+    box-shadow:0 3px 14px rgba(32,52,75,.22);
+    display:flex;flex-direction:column;position:relative;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;
+  }
+  .eyebrow{
+    margin:0 0 3mm;font:700 8.5pt var(--mono);letter-spacing:.14em;
+    text-transform:uppercase;color:var(--gold);
+  }
+  h1{margin:0;font-family:var(--display);font-weight:700;font-size:27pt;line-height:1.04;letter-spacing:-.035em}
+  .lead{margin:3.5mm 0 0;font:600 11pt/1.4 var(--font);color:var(--muted);max-width:120mm}
+  .foot{
+    margin-top:auto;padding-top:5mm;display:flex;justify-content:space-between;gap:10mm;
+    font:700 7.5pt var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);
+  }
+  .foot .release{
+    display:inline-block;padding:1mm 2.4mm;border:1px solid var(--line);border-radius:999px;
+    letter-spacing:.04em;color:var(--ink);
+  }
+
+  @media print{
+    html,body{background:#fff}
+    .toolbar{display:none}
+    .page{width:auto;min-height:auto;margin:0;box-shadow:none;break-after:page}
+    .page:last-child{break-after:auto}
+  }
+
+  .marks{
+    flex:1;margin:7mm 0 0;display:grid;grid-template-columns:repeat(3,1fr);
+    grid-auto-rows:1fr;gap:6mm 8mm;align-content:space-between;
+  }
+  .marks figure{margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.5mm;text-align:center}
+  .mark{
+    width:38mm;height:38mm;padding:6mm;border-radius:50%;
+    background:var(--soft);color:var(--c);
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;
+  }
+  .mark svg{width:100%;height:100%;display:block;stroke-width:1.6}
+  .marks figcaption{
+    font-family:var(--display);font-weight:700;font-size:10pt;line-height:1.18;
+    letter-spacing:-.02em;max-width:52mm;
+  }
+  .marks .zone{
+    font:700 7.5pt var(--mono);letter-spacing:.06em;text-transform:uppercase;
+    color:var(--gold);margin-top:.5mm;
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <a href="mesta.html">← К каталогу</a>
+  <button type="button" onclick="window.print()">Печать A4</button>
+</div>
+
+<div class="page">
+  <header>
+    <p class="eyebrow">Карта мыслей · Нижний Новгород</p>
+    <h1>12 главных мест</h1>
+    <p class="lead">Значки-символы: один знак — одно место. Крупные линии, без мелких деталей.</p>
+  </header>
+
+  <div class="marks">
+    <figure style="--c:#B42318;--soft:#FFD9D6">
+      <div class="mark"><!-- @license lucide-static v1.88.0 - ISC -->
+<svg
+  class="lucide lucide-castle"
+  xmlns="http://www.w3.org/2000/svg"
+  width="100%"
+  height="100%"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M10 5V3" />
+  <path d="M14 5V3" />
+  <path d="M15 21v-3a3 3 0 0 0-6 0v3" />
+  <path d="M18 3v8" />
+  <path d="M18 5H6" />
+  <path d="M22 11H2" />
+  <path d="M22 9v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9" />
+  <path d="M6 3v8" />
+</svg></div>
+      <figcaption>Нижегородский кремль</figcaption>
+      <span class="zone">Вокруг Кремля</span>
+    </figure>
+    <figure style="--c:#20344B;--soft:#E3E8EC">
+      <div class="mark"><!-- «Карта мыслей»: собственный значок для печатных форм -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="9.1" cy="5.8" r="2.1" fill="currentColor" stroke="none"/>
+  <path d="M9.1 8.2v5.8"/>
+  <circle cx="15.1" cy="6.6" r="2.1" fill="currentColor" stroke="none"/>
+  <path d="M15.1 9v5"/>
+  <path d="M6.4 14h11.2"/>
+  <path d="M8.3 14v5.6h7.4V14"/>
+  <path d="M4.6 19.6h14.8"/>
+</svg></div>
+      <figcaption>Памятник Минину и Пожарскому</figcaption>
+      <span class="zone">Вокруг Кремля</span>
+    </figure>
+    <figure style="--c:#567CA0;--soft:#D9DAF2">
+      <div class="mark"><!-- @license lucide-static v1.88.0 - ISC -->
+<svg
+  class="lucide lucide-landmark"
+  xmlns="http://www.w3.org/2000/svg"
+  width="100%"
+  height="100%"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M10 18v-7" />
+  <path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z" />
+  <path d="M14 18v-7" />
+  <path d="M18 18v-7" />
+  <path d="M3 22h18" />
+  <path d="M6 18v-7" />
+</svg></div>
+      <figcaption>Усадьба Рукавишниковых</figcaption>
+      <span class="zone">Вокруг Кремля</span>
+    </figure>
+    <figure style="--c:#B66549;--soft:#F7E0D5">
+      <div class="mark"><!-- «Карта мыслей»: собственный значок для печатных форм -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M3 20.6h4.6v-4.2h4.6v-4.2h4.6V8h4.2"/>
+  <path d="M3 20.6V8"/>
+</svg></div>
+      <figcaption>Чкаловская лестница</figcaption>
+      <span class="zone">Вокруг Кремля</span>
+    </figure>
+    <figure style="--c:#aa7a31;--soft:#f0e3c7">
+      <div class="mark"><!-- «Карта мыслей»: собственный значок для печатных форм -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M2.8 20.4V13h6.2v7.4"/>
+  <path d="M9 20.4V10.6h6v9.8"/>
+  <path d="M15 20.4V13h6.2v7.4"/>
+  <path d="M2.8 13h18.4"/>
+  <path d="M1.6 20.4h20.8"/>
+</svg></div>
+      <figcaption>Рождественская улица</figcaption>
+      <span class="zone">Вокруг Кремля</span>
+    </figure>
+    <figure style="--c:#B0413E;--soft:#F5D8D4">
+      <div class="mark"><!-- @license lucide-static v1.88.0 - ISC -->
+<svg
+  class="lucide lucide-footprints"
+  xmlns="http://www.w3.org/2000/svg"
+  width="100%"
+  height="100%"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0" />
+  <path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0" />
+  <path d="M16 17h4" />
+  <path d="M4 13h4" />
+</svg></div>
+      <figcaption>Большая Покровская улица</figcaption>
+      <span class="zone">Большая Покровская</span>
+    </figure>
+    <figure style="--c:#0B63A6;--soft:#D6EEFD">
+      <div class="mark"><!-- «Карта мыслей»: собственный значок для печатных форм -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M2.6 20.6v-6.4a3.4 3.4 0 0 1 6.8 0v6.4"/>
+  <path d="M8.6 20.6v-6.4a3.4 3.4 0 0 1 6.8 0v6.4"/>
+  <path d="M14.6 20.6v-6.4a3.4 3.4 0 0 1 6.8 0v6.4"/>
+  <path d="M1.8 20.6h20.4"/>
+</svg></div>
+      <figcaption>Пакгаузы</figcaption>
+      <span class="zone">Стрелка и Заречная часть</span>
+    </figure>
+    <figure style="--c:#9E2B12;--soft:#F6D9CE">
+      <div class="mark"><!-- @license lucide-static v1.88.0 - ISC -->
+<svg
+  class="lucide lucide-church"
+  xmlns="http://www.w3.org/2000/svg"
+  width="100%"
+  height="100%"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M10 9h4" />
+  <path d="M12 7v5" />
+  <path d="M14 21v-3a2 2 0 0 0-4 0v3" />
+  <path d="m18 9 3.52 2.147a1 1 0 0 1 .48.854V19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6.999a1 1 0 0 1 .48-.854L6 9" />
+  <path d="M6 21V7a1 1 0 0 1 .376-.782l5-3.999a1 1 0 0 1 1.249.001l5 4A1 1 0 0 1 18 7v14" />
+</svg></div>
+      <figcaption>Собор Александра Невского</figcaption>
+      <span class="zone">Стрелка и Заречная часть</span>
+    </figure>
+    <figure style="--c:#1F6F54;--soft:#D3F2E3">
+      <div class="mark"><!-- «Карта мыслей»: собственный значок для печатных форм -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+  <ellipse cx="12" cy="12" rx="9.6" ry="6.8"/>
+  <ellipse cx="12" cy="12" rx="4.8" ry="3"/>
+</svg></div>
+      <figcaption>Стадион «Нижний Новгород»</figcaption>
+      <span class="zone">Стрелка и Заречная часть</span>
+    </figure>
+    <figure style="--c:#C2571B;--soft:#FBE3CE">
+      <div class="mark"><!-- «Карта мыслей»: собственный значок для печатных форм -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M8.4 20.4V12.4L12 7.8l3.6 4.6v8"/>
+  <path d="M12 7.8V4.4"/>
+  <path d="M2.8 20.4V10.6h4.4v9.8"/>
+  <path d="M16.8 20.4V10.6h4.4v9.8"/>
+  <path d="M1.8 20.4h20.4"/>
+</svg></div>
+      <figcaption>Нижегородская ярмарка</figcaption>
+      <span class="zone">Стрелка и Заречная часть</span>
+    </figure>
+    <figure style="--c:#267A9C;--soft:#D9EFF6">
+      <div class="mark"><!-- @license lucide-static v1.88.0 - ISC -->
+<svg
+  class="lucide lucide-waves"
+  xmlns="http://www.w3.org/2000/svg"
+  width="100%"
+  height="100%"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M2 12q2.5 2 5 0t5 0 5 0 5 0" />
+  <path d="M2 19q2.5 2 5 0t5 0 5 0 5 0" />
+  <path d="M2 5q2.5 2 5 0t5 0 5 0 5 0" />
+</svg></div>
+      <figcaption>Гребной канал</figcaption>
+      <span class="zone">Стрелка и Заречная часть</span>
+    </figure>
+    <figure style="--c:#22B573;--soft:#D3F2E3">
+      <div class="mark"><!-- @license lucide-static v1.88.0 - ISC -->
+<svg
+  class="lucide lucide-trees"
+  xmlns="http://www.w3.org/2000/svg"
+  width="100%"
+  height="100%"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0" />
+  <path d="M7 16v6" />
+  <path d="M13 19v3" />
+  <path d="M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5" />
+</svg></div>
+      <figcaption>Парк «Швейцария»</figcaption>
+      <span class="zone">Зелёные места</span>
+    </figure>
+  </div>
+
+  <footer class="foot">
+    <span>Проект AttractionsNN · НААШ 186</span>
+    <span>Карта мыслей · релиз <span class="release">v1.19</span></span>
+  </footer>
+</div>
+
+</body>
+</html>

@@ -30,7 +30,7 @@ jobs:
       - name: Собрать статический сайт
         run: |
           mkdir -p _site
-          cp -r index.html plan.html proekt.html mesta.html mindmap-kids.html _site/
+          cp index.html plan.html proekt.html mesta.html mindmap-kids.html print-12-spisok.html print-12-znachki.html _site/
           cp -r assets data docs _site/
           cp plan-zanyatiy-mentalkarty.md README.md HANDOFF.md _site/
           touch _site/.nojekyll

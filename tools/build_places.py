@@ -130,6 +130,24 @@ def build() -> None:
 
 {sections}
 
+    <div class="print-cta">
+      <div>
+        <h2>Две печатные формы A4</h2>
+        <p>Крупный список — чтобы читать с листа. Лист со значками — чтобы показать у доски.
+           Без мелких деталей: печатается на обычном принтере.</p>
+      </div>
+      <div class="print-cta-actions">
+        <a class="btn btn-quiet" href="print-12-spisok.html">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h10"/></svg>
+          Список
+        </a>
+        <a class="btn btn-quiet" href="print-12-znachki.html">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>
+          Значки
+        </a>
+      </div>
+    </div>
+
     <div class="places-cta">
       <div>
         <h2>Разложить эти места по веткам</h2>

@@ -17,7 +17,15 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 VERSION_FILE = ROOT / "VERSION"
-PAGES = ["index.html", "plan.html", "proekt.html", "mesta.html", "mindmap-kids.html"]
+PAGES = [
+    "index.html",
+    "plan.html",
+    "proekt.html",
+    "mesta.html",
+    "mindmap-kids.html",
+    "print-12-spisok.html",
+    "print-12-znachki.html",
+]
 PATTERN = re.compile(r'(<span class="release"[^>]*>)([^<]*)(</span>)')
 
 
@@ -32,9 +40,10 @@ def current() -> str:
 
 def bump() -> str:
     parts = version().split(".")
-    while len(parts) < 3:
+    if len(parts) < 2:
         parts.append("0")
-    parts[-1] = str(int(parts[-1]) + 1)
+    # 1.19 -> 1.20, а 1.19.3 -> 1.19.4
+    parts[-1] = str(int(parts[-1]) + 1) if len(parts) > 2 else str(int(parts[1]) + 1)
     new = ".".join(parts)
     VERSION_FILE.write_text(new + "\n", encoding="utf-8")
     return new
