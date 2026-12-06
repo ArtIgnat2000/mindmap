@@ -39,6 +39,8 @@ setTimeout(() => {
   ok(doc.querySelector('.g-card h3').textContent === 'История', 'шаг 2 — ветка «История»');
   click(act());
   ok(nodesText().includes('История'), 'ветка «История» появилась на карте');
+  const histNode = [...doc.querySelectorAll('#nodes .node')].find(n => n.textContent.trim() === 'История');
+  ok(!!histNode && !!histNode.querySelector('.n-pic svg'), 'у ветки на карте есть рисунок');
 
   // 3. первый пункт истории
   const h3 = doc.querySelector('.g-card h3').textContent;
@@ -114,6 +116,12 @@ setTimeout(() => {
   const place = doc.querySelector('.g-card h3').textContent;
   click(act());
   ok(nodesText().includes(place), 'место добавлено в ветку', place);
+  const zoneNode = [...doc.querySelectorAll('#nodes .node')].find(n => n.textContent.trim() === 'Вокруг Кремля');
+  ok(!!zoneNode && !!zoneNode.querySelector('.n-pic svg'), 'у ветки-зоны на карте есть рисунок');
+  const placeNode = [...doc.querySelectorAll('#nodes .node')].find(n => n.textContent.trim() === place);
+  const placeSvg = placeNode && placeNode.querySelector('.n-pic svg');
+  ok(!!placeSvg && placeSvg.getAttribute('viewBox') === '0 0 40 40', 'рисунок места виден на узле карты', place);
+  ok(!!placeNode.classList.contains('with-pic'), 'узел с рисунком размечен под картинку');
 
   // 10. закрытие
   click(doc.getElementById('gClose'));
