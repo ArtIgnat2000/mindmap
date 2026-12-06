@@ -89,6 +89,7 @@ body{
   background:var(--paper);
   -webkit-font-smoothing:antialiased;
   text-rendering:optimizeLegibility;
+  -webkit-tap-highlight-color:transparent;
   overflow-x:hidden;
 }
 
@@ -387,14 +388,28 @@ strong{font-weight:800}
   .signs-list{grid-template-columns:1fr}
   .footer-grid{grid-template-columns:1fr 1fr;gap:28px}
 }
-@media (max-width:880px){
-  .nav{display:none}
-  .release{
-  font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.06em;
-  color:var(--gold-ink);background:var(--gold-soft);border:1px solid #e2cda4;
-  border-radius:var(--pill);padding:5px 10px;white-space:nowrap;
+/* планшет и телефон: навигация переезжает во вторую строку шапки —
+   на iPad в портрете ссылки не исчезают, а прокручиваются пальцем */
+@media (max-width:940px){
+  .site-header .bar{flex-wrap:wrap;row-gap:8px;padding-block:10px;min-height:0}
+  .nav{
+    order:3;width:100%;margin:0;gap:6px;padding:2px 0 2px;
+    overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;
+  }
+  .nav::-webkit-scrollbar{height:0;display:none}
+  .nav a{white-space:nowrap;padding:9px 14px}
+  .header-cta{margin-left:auto}
+  html{scroll-padding-top:132px}
+  .zone,.article h1,.article h2,.article h3,.article h4{scroll-margin-top:132px}
 }
-.header-cta{margin-left:auto}
+/* на телефоне шапка сжимается, но номер релиза остаётся видимым */
+@media (max-width:640px){
+  .site-header .bar{gap:6px;padding-inline:0}
+  .brand span{font-size:12px}
+  .release{font-size:9.5px;padding:4px 7px}
+  .header-cta{padding:9px 13px;font-size:13.5px;min-height:40px}
+  .nav a{padding:8px 12px;font-size:14px}
 }
 @media (max-width:720px){
   .article table{display:block;overflow-x:auto;font-size:14px}
@@ -410,4 +425,33 @@ strong{font-weight:800}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{transition-duration:.01ms !important;animation-duration:.01ms !important}
+}
+
+/* ---------- iPad и тач-экраны ---------- */
+.site-header{padding-top:env(safe-area-inset-top)}
+.site-footer{padding-bottom:calc(48px + env(safe-area-inset-bottom))}
+@media (pointer:coarse){
+  .nav a{padding:10px 15px;font-size:15px}
+  .header-cta{min-height:46px;padding:11px 20px;font-size:15px}
+  .btn{min-height:54px}
+  .btn-sm{min-height:44px}
+  .zone-nav a{padding:11px 16px;font-size:14.5px}
+  .link-arrow{padding:6px 0}
+  .parents-list a{padding:18px 2px}
+  .toc a{padding:8px 0}
+  .place{padding:20px 22px}
+  .print-cta-actions .btn{min-height:52px}
+}
+@media (hover:none){
+  .place:hover{transform:none;box-shadow:none}
+  .btn-primary:hover,.btn-quiet:hover,.btn-light:hover{transform:none}
+  .btn-primary:hover{box-shadow:0 2px 0 rgba(32,52,75,.14)}
+  .btn-quiet:hover{background:var(--surface);border-color:#aebbbd}
+  .btn-light:hover{background:var(--gold-soft);box-shadow:none}
+  .header-cta:hover{transform:none;background:var(--ink)}
+  .nav a:hover{background:transparent;color:var(--muted)}
+  .nav a.is-active:hover{background:var(--gold-soft);color:var(--ink)}
+  .zone-nav a:hover{background:var(--surface);border-color:var(--line);color:var(--muted)}
+  .link-arrow:hover svg{transform:none}
+  .print-cta .btn:active,.places-cta .btn:active{transform:scale(.99)}
 }

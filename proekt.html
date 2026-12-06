@@ -2,8 +2,12 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f8f5ed">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Карта мыслей">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <title>О проекте — Карта мыслей</title>
 <meta name="description" content="Как устроен сайт, откуда взялись данные о местах, как запустить его локально и что проверяют автотесты.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23141413'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M50 50 31 31M50 50l19-19M50 50l20 4M50 50 34 68'/%3E%3C/g%3E%3Cg fill='%23fff'%3E%3Ccircle cx='50' cy='50' r='7'/%3E%3Ccircle cx='31' cy='31' r='5'/%3E%3Ccircle cx='69' cy='31' r='5'/%3E%3Ccircle cx='70' cy='54' r='5'/%3E%3Ccircle cx='34' cy='68' r='5'/%3E%3C/g%3E%3C/svg%3E">
@@ -23,7 +27,7 @@
       <a href="plan.html">План занятий</a>
       <a href="proekt.html" class="is-active">О проекте</a>
     </nav>
-    <span class="release" id="release">v1.19</span>
+    <span class="release" id="release">v1.20</span>
     <a class="header-cta" href="mindmap-kids.html">Открыть</a>
   </div>
 </header>
@@ -38,7 +42,7 @@
     </div>
 
     <article class="article">
-      <nav class="toc" aria-label="На этой странице"><h4>На этой странице</h4><ul><li><a href="#stranitsy-sayta">Страницы сайта</a></li><li><a href="#struktura-faylov">Структура файлов</a></li><li><a href="#kak-zapustit-lokalno">Как запустить локально</a></li><li><a href="#dizayn">Дизайн</a></li><li><a href="#publikatsiya">Публикация</a></li><li><a href="#nomer-reliza">Номер релиза</a></li><li><a href="#kak-obnovit-tekstovye-stranitsy">Как обновить текстовые страницы</a></li><li><a href="#dannye-o-mestah">Данные о местах</a></li><li><a href="#perenos-kart-na-drugoy-kompyuter">Перенос карт на другой компьютер</a></li><li><a href="#testy">Тесты</a></li><li><a href="#kak-ustroeno-prilozhenie">Как устроено приложение</a></li><li><a href="#izvestnye-ogranicheniya">Известные ограничения</a></li><li><a href="#idei-na-buduschee">Идеи на будущее</a></li></ul></nav>
+      <nav class="toc" aria-label="На этой странице"><h4>На этой странице</h4><ul><li><a href="#stranitsy-sayta">Страницы сайта</a></li><li><a href="#struktura-faylov">Структура файлов</a></li><li><a href="#kak-zapustit-lokalno">Как запустить локально</a></li><li><a href="#planshet-ipad-i-telefon">Планшет (iPad) и телефон</a></li><li><a href="#dizayn">Дизайн</a></li><li><a href="#publikatsiya">Публикация</a></li><li><a href="#nomer-reliza">Номер релиза</a></li><li><a href="#kak-obnovit-tekstovye-stranitsy">Как обновить текстовые страницы</a></li><li><a href="#dannye-o-mestah">Данные о местах</a></li><li><a href="#perenos-kart-na-drugoy-kompyuter">Перенос карт на другой компьютер</a></li><li><a href="#testy">Тесты</a></li><li><a href="#kak-ustroeno-prilozhenie">Как устроено приложение</a></li><li><a href="#izvestnye-ogranicheniya">Известные ограничения</a></li><li><a href="#idei-na-buduschee">Идеи на будущее</a></li></ul></nav>
       <p>Учебный сайт для детей 8–10 лет: ребёнок учится составлять <strong>ментальные карты</strong> на материале
 проекта <a href="https://github.com/ArtIgnat2000/AttractionsNN">AttractionsNN</a> — 27 достопримечательностей
 Нижнего Новгорода, собранных в 6 маршрутов.</p>
@@ -73,6 +77,14 @@
 <td><code>proekt.html</code></td>
 <td>Эта страница: устройство проекта, данные, тесты</td>
 </tr>
+<tr>
+<td><code>print-12-spisok.html</code></td>
+<td>Печатная форма A4: список 12 главных мест крупным шрифтом</td>
+</tr>
+<tr>
+<td><code>print-12-znachki.html</code></td>
+<td>Печатная форма A4: 12 значков-символов с подписями</td>
+</tr>
 </tbody>
 </table>
 <h2 id="struktura-faylov">Структура файлов</h2>
@@ -100,6 +112,9 @@ tests/smoke3.py                 плотная карта 27 мест, библ�
 tests/smoke4.py                 перенос карт: архивы, имена файлов, импорт без дубликатов
 tests/smoke5.py                 линии не пропадают при 1..10 ветках (регрессия shiftPath)
 tests/route_test.py             юнит-тест обхода линий вокруг карточек
+tests/touch_gestures.js         жесты на планшете без браузера: щипок, перетаскивание, двойной тап
+tools/make_icons.py             иконки приложения для iPad: apple-touch-icon и PNG 192/512
+tools/build_print.py            собирает две печатные формы A4 из данных и значков
 
 tools/build_pages.py            собирает plan.html и proekt.html из markdown
 tools/build_places.py           собирает mesta.html из data/nn-data.js
@@ -113,6 +128,55 @@ mentalkarty-perenos.zip         исходный архив, с которого
 # открыть http://localhost:8000
 </code></pre>
 <p>Файл <code>mindmap-kids.html</code> можно открыть и просто двойным кликом — он работает и с <code>file://</code>.</p>
+<h2 id="planshet-ipad-i-telefon">Планшет (iPad) и телефон</h2>
+<p>Приложение и сайт рассчитаны на работу пальцем, без мыши:</p>
+<table>
+<thead>
+<tr>
+<th>Что</th>
+<th>Как сделано</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Двигать карту</td>
+<td>палец по свободному месту — карта едет за рукой</td>
+</tr>
+<tr>
+<td>Масштаб</td>
+<td>щипок двумя пальцами вокруг точки между пальцами; вести двумя пальцами — сдвиг</td>
+</tr>
+<tr>
+<td>Изменить мысль</td>
+<td>двойной тап по карточке (на компьютере — двойной клик)</td>
+</tr>
+<tr>
+<td>Кнопки</td>
+<td>цели не меньше 44 px; у второстепенных кнопок в шапке на узком экране остаются иконки</td>
+</tr>
+<tr>
+<td>Ссылки в шапке сайта</td>
+<td>на iPad шапка складывается в две строки, разделы прокручиваются пальцем</td>
+</tr>
+<tr>
+<td>Клавиатура</td>
+<td>поля ввода 17 px — Safari не увеличивает страницу при фокусе; окно не уезжает под клавиатуру</td>
+</tr>
+<tr>
+<td>Поворот</td>
+<td>карта сама возвращается целиком в экран</td>
+</tr>
+<tr>
+<td>«На экран Домой»</td>
+<td><code>apple-touch-icon</code>, полноэкранный режим, статус-бар не перекрывает шапку (<code>env(safe-area-inset-*)</code>)</td>
+</tr>
+<tr>
+<td>Печать</td>
+<td>«Печать» в приложении или «Поделиться → Печать» в Safari — те же печатные формы A4</td>
+</tr>
+</tbody>
+</table>
+<p>Проверка жестов без браузера: <code>npm i jsdom &amp;&amp; node tests/touch_gestures.js</code>.</p>
 <h2 id="dizayn">Дизайн</h2>
 <p>Внешний вид собран на принципах из <code>docs/design.md</code>: исследования детской юзабилити
 (Nielsen Norman Group, IDC/TIDRC, Lullabot), типографика для начинающих читателей и
@@ -129,7 +193,7 @@ Settings → Pages → Source: <strong>GitHub Actions</strong>).</p>
 <p>Источник правды — файл <code>VERSION</code> (<code>1.18</code>). Номер выводится в шапке каждой страницы
 меткой <code>v1.18</code>. Правило: <strong>перед каждым деплоем (перед мержем в main) номер
 поднимается на единицу</strong>:</p>
-<pre><code class="language-bash">python3 tools/release.py --bump   # 1.18 → 1.19 и подставить во все страницы
+<pre><code class="language-bash">python3 tools/release.py --bump   # 1.19 → 1.20 и подставить во все страницы
 python3 tools/release.py --check  # убедиться, что страницы не отстают
 </code></pre>
 <p>CI прогоняет <code>--check</code> перед публикацией: если страницы отстают от <code>VERSION</code>,
