@@ -225,6 +225,12 @@
     border-left-width:5px;
   }
   .n-pic{display:inline-block;width:1.45em;height:1.45em;margin-right:6px;vertical-align:-.36em}
+  .node.with-pic .n-pic{
+    display:block;width:30px;height:30px;margin:0 auto 3px;color:var(--c,var(--ink));
+  }
+  .node.with-pic .n-pic svg{stroke-width:1.85}
+  .node.with-pic .n-pic .ac{fill:currentColor;stroke:none}
+  .node.root.with-pic .n-pic{width:30px;height:30px;color:var(--surface)}
   .n-pic svg,.n-pic img{width:100%;height:100%;display:block;object-fit:contain}
   .node.root{
     background:var(--ink);
@@ -912,7 +918,7 @@
   <a class="btn ghost home" id="btnHome" href="index.html">
     <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.6 10 3l6.8 5.6"/><path d="M4.8 9.4V16a1 1 0 0 0 1 1h8.4a1 1 0 0 0 1-1V9.4"/><path d="M8.4 17v-4h3.2v4"/></svg><span>На главную</span>
   </a>
-  <span class="release" id="release">v1.21</span>
+  <span class="release" id="release">v1.22</span>
   <div class="spacer"></div>
   <button class="btn ghost" id="btnTasks" aria-label="Задания"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M7 5.5h9M7 10h9M7 14.5h6"/><circle cx="4" cy="5.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="4" cy="10" r="1.1" fill="currentColor" stroke="none"/><circle cx="4" cy="14.5" r="1.1" fill="currentColor" stroke="none"/></svg><span>Задания</span></button>
   <button class="btn ghost" id="btnLib" aria-label="Мои карты"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="10" height="11" rx="2"/><path d="M6.5 3.5h8a2 2 0 0 1 2 2v9"/></svg><span>Карты</span></button>
@@ -1115,6 +1121,12 @@ const ART = {
   'spasopreobrazh':'<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 34V18h22v16z"/><path d="M17 7.5c2.7 2.3 3.6 4.1 3.6 5.6a3.6 3.6 0 0 1-7.2 0c0-1.5.9-3.3 3.6-5.6z" class="ac"/><path d="M17 4.8v2.7"/><path d="M11 18v-4l3-2.4V18M23 18v-4l-3-2.4V18"/><path d="M6 18h22"/><path d="M12 34v-6a2.5 2.5 0 0 1 5 0v6"/><path d="M28 34V16h6v18"/><path d="M31 9.5c1.7 1.4 2.3 2.6 2.3 3.6a2.3 2.3 0 0 1-4.6 0c0-1 .6-2.2 2.3-3.6z" class="ac"/><path d="M31 7.4v2.1"/><path d="M2 34h36"/></svg>'
 };
 const picOf = k => (k && ART[k]) || (k && PIC[k]) || PIC.kremlin;
+// у карт, собранных до появления рисунков, поля pic нет — подставляем рисунок по названию
+let sightByName = null;
+const picByName = t => {
+  if (!sightByName) sightByName = new Map(NN_SIGHTS.map(s => [s.n, s.pic]));
+  return sightByName.get(t) || (t && ZONE_PIC[t]) || null;
+};
 
 /* ================= мастер-ассистент: данные ================= */
 const ZONE_PIC = {'Вокруг Кремля':'kremlin','Большая Покровская':'pokrovskaya',
@@ -1614,11 +1626,15 @@ function render(){
     el.style.setProperty('--c', n.color);
     el.style.setProperty('--bg', n.color + '26');
     el.textContent = n.text;
-    if (n.pic && PIC[n.pic]){
+    let picKey = n.pic || (n.parent ? picByName(n.text) : null);
+    if (!picKey && !n.parent && /^Нижний\s+Новгород/.test(n.text)) picKey = 'coat';
+    const picHTML = picKey ? (ART[picKey] || PIC[picKey]) : null;
+    if (picHTML){
       const ip = document.createElement('span');
       ip.className = 'n-pic';
-      ip.innerHTML = PIC[n.pic];
+      ip.innerHTML = picHTML;
       el.insertBefore(ip, el.firstChild);
+      el.classList.add('with-pic');
     }
     if (n.collapsed && kids(n.id).length){
       const b = document.createElement('span');
@@ -1868,7 +1884,7 @@ function addSight(s){
   if (t.cards === 'zone'){
     let zoneNode = kids(state.root).find(k => k.text === s.z);
     if (!zoneNode){
-      const id = mkNode(s.z, state.root, PALETTE[kids(state.root).length % PALETTE.length]);
+      const id = mkNode(s.z, state.root, PALETTE[kids(state.root).length % PALETTE.length], ZONE_PIC[s.z]);
       zoneNode = state.nodes[id];
     }
     if (zoneNode.collapsed) zoneNode.collapsed = false;
@@ -1885,7 +1901,7 @@ function addSight(s){
     return;
   }
   const parent = state.nodes[parentId];
-  const nid = mkNode(s.n, parentId, parent.color);
+  const nid = mkNode(s.n, parentId, parent.color, s.pic);
   afterChange();
   if (t.cards === 'sign') select(parentId);   // чтобы подряд добавлять в один признак
   else select(nid);
@@ -2062,7 +2078,7 @@ function renderGuide(){
 
 function startGuideMap(g){
   state = { root:null, nodes:{}, task:null, seq:1, name:g.title, libId:null };
-  state.root = mkNode(g.root, null, '#334155', g === GUIDE.city ? 'coat' : null);
+  state.root = mkNode(g.root, null, '#334155', 'coat');
   celebrated = false; chipHidden = false; selected = null;
   save(); render(); fit();
 }
@@ -2090,7 +2106,7 @@ function guideAct(){
     return;
   }
   if (st.type === 'root'){
-    if (guideMap === 'city' && state.nodes[state.root]) state.nodes[state.root].pic = 'coat';
+    if (state.nodes[state.root]) state.nodes[state.root].pic = 'coat';
     if (state.nodes[state.root] && state.nodes[state.root].text === g.root){
       toast('Карта уже создана'); return;
     }
@@ -2106,17 +2122,17 @@ function guideAct(){
     }
   } else if (st.type === 'branch'){
     if (branchNode(st.b.name)){ toast('Такая ветка уже есть'); return; }
-    const id = mkNode(st.b.name, state.root, st.b.color);
+    const id = mkNode(st.b.name, state.root, st.b.color, st.b.pic);
     afterChange(); select(id);
   } else {
     let b = branchNode(st.b.name);
     if (!b){
-      const bid = mkNode(st.b.name, state.root, st.b.color);
+      const bid = mkNode(st.b.name, state.root, st.b.color, st.b.pic);
       b = state.nodes[bid];
     }
     if (kids(b.id).some(n => n.text === st.it.n)){ toast('Уже на карте'); return; }
     if (b.collapsed) b.collapsed = false;
-    const nid = mkNode(st.it.n, b.id, st.b.color, st.it.onMap ? st.it.pic : null);
+    const nid = mkNode(st.it.n, b.id, st.b.color, st.it.pic);
     afterChange(); select(nid);
   }
   guideStep = Math.min(guideStep + 1, guideSteps().length - 1);

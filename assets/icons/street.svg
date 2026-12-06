@@ -1,9 +1,0 @@
-<!-- «Карта мыслей»: собственный значок для печатных форм -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
-     stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M2.8 20.4V13h6.2v7.4"/>
-  <path d="M9 20.4V10.6h6v9.8"/>
-  <path d="M15 20.4V13h6.2v7.4"/>
-  <path d="M2.8 13h18.4"/>
-  <path d="M1.6 20.4h20.8"/>
-</svg>
