@@ -178,3 +178,17 @@
   .hero-meta{gap:8px 18px;padding:11px 14px}
   .hero-meta .m-note{display:none}
 }
+
+/* ---------- iPad и тач-экраны ---------- */
+@media (hover:none){
+  .card:hover{transform:none;box-shadow:none}
+  .parents-list a:hover{color:var(--ink)}
+  .parents-list a:hover svg{transform:none}
+  .parents-list a:active{background:var(--paper)}
+}
+@media (pointer:coarse){
+  .parents-list a{padding:18px 2px}
+  .hero-actions .btn{min-height:56px}
+  .final .btn{min-height:56px}
+  .chips-mini span{padding:7px 11px;font-size:11px}
+}

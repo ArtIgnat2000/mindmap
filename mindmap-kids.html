@@ -2,8 +2,15 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f8f5ed">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Карта мыслей">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="assets/icons/icon-192.png">
 <title>Карта мыслей — ментальные карты для детей</title>
 <style>
   /* ==========================================================
@@ -72,6 +79,7 @@
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{height:100%}
+  html{-webkit-text-size-adjust:100%}
   body{
     font-family:var(--font);
     font-size:15px;
@@ -79,17 +87,19 @@
     color:var(--ink-2);
     background:var(--paper);
     overflow:hidden;
+    overscroll-behavior:none;
     -webkit-font-smoothing:antialiased;
+    -webkit-tap-highlight-color:transparent;
   }
   :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
   /* ---------- header ---------- */
   header{
-    height:64px;
+    height:calc(64px + env(safe-area-inset-top));
     display:flex;
     align-items:center;
     gap:8px;
-    padding:0 16px;
+    padding:env(safe-area-inset-top) calc(16px + env(safe-area-inset-right)) 0 calc(16px + env(safe-area-inset-left));
     background:rgba(248,245,237,.92);
     backdrop-filter:saturate(160%) blur(12px);
     border-bottom:1px solid var(--line);
@@ -157,12 +167,19 @@
   .btn:disabled{opacity:.5;cursor:default;transform:none}
 
   /* ---------- layout ---------- */
-  main{position:absolute;inset:64px 0 0 0}
+  main{
+    position:absolute;
+    inset:calc(64px + env(safe-area-inset-top)) env(safe-area-inset-right)
+          env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
   #wrap{
     position:absolute;
     inset:0;
     overflow:hidden;
     cursor:grab;
+    touch-action:none;                 /* палец двигает карту, а не страницу */
+    -webkit-user-select:none;user-select:none;
+    -webkit-touch-callout:none;
     background-color:var(--paper);
     background-image:radial-gradient(rgba(32,52,75,.13) 1px, transparent 1px);
     background-size:24px 24px;
@@ -288,7 +305,7 @@
     color:var(--ink);
     max-width:340px;
   }
-  #taskChip{left:16px;bottom:16px}
+  #taskChip{left:calc(16px + env(safe-area-inset-left));bottom:calc(16px + env(safe-area-inset-bottom))}
   #taskChip .hint{
     display:block;
     font-weight:400;
@@ -312,11 +329,11 @@
     line-height:1;
   }
   #taskChip .x:hover{color:var(--ink);background:var(--panel)}
-  #countChip{right:16px;bottom:170px;font-family:var(--mono);font-size:11.5px;color:var(--ink-2);letter-spacing:.02em}
+  #countChip{right:calc(16px + env(safe-area-inset-right));bottom:calc(170px + env(safe-area-inset-bottom));font-family:var(--mono);font-size:11.5px;color:var(--ink-2);letter-spacing:.02em}
   #zoomBox{
     position:absolute;
-    right:16px;
-    bottom:16px;
+    right:calc(16px + env(safe-area-inset-right));
+    bottom:calc(16px + env(safe-area-inset-bottom));
     display:flex;
     flex-direction:column;
     gap:6px;
@@ -721,6 +738,77 @@
     header .btn{padding:9px 10px}
     header h1{font-size:12.5px}
   }
+  /* ==========================================================
+     iPad и планшеты: управление пальцем
+     ========================================================== */
+
+  /* палец — не мышь: ховер не «залипает», цели не меньше 44 px */
+  @media (pointer:coarse){
+    .btn{min-height:44px;padding:11px 16px}
+    header .btn{min-height:44px}
+    header .btn svg{width:18px;height:18px}
+    #toolbar{padding:4px;gap:0}
+    #toolbar button{min-height:44px;padding:10px 12px;font-size:14px;gap:7px}
+    #toolbar button svg{width:17px;height:17px}
+    #zoomBox button{width:46px;height:46px;font-size:19px}
+    #side .close,.cards-head button{width:40px;height:40px;font-size:15px}
+    #taskChip .x{width:30px;height:30px;font-size:14px}
+    .li-btns button{width:40px;height:40px}
+    .li-btns button svg{width:16px;height:16px}
+    .lib-item,.task-card{padding:15px}
+    .side-link{padding:11px 15px}
+    .modal-box{padding:24px 20px}
+    .modal-box input[type=text]{font-size:17px;padding:15px 16px}
+    .modal-actions .btn{flex:1;min-height:48px}
+    .node{padding:11px 15px}
+    .node.d1{font-size:16px}
+    .node.root{font-size:18px}
+    .cards-tab{padding:16px 10px}
+  }
+
+  /* на тач-экране убираем «подъём при наведении»: он остаётся после касания */
+  @media (hover:none){
+    .node:hover{transform:translate(-50%,-50%);box-shadow:var(--shadow)}
+    .btn:hover{transform:none;box-shadow:var(--shadow)}
+    .btn.ghost:hover{background:var(--surface);color:var(--ink);border-color:#aebbbd}
+    .btn.ink:hover,.btn.primary:hover,.btn.lib-primary:hover{background:var(--ink);color:var(--surface)}
+    .btn.warn:hover{background:var(--danger)}
+    .btn.lib-backup:hover{background:var(--gold-soft);color:var(--gold-ink)}
+    .btn:active{transform:scale(.985);background:var(--panel)}
+    .btn.ink:active,.btn.primary:active,.btn.warn:active{background:#16273a}
+    #toolbar button:hover{background:transparent}
+    #toolbar button:active{background:var(--panel)}
+    #toolbar button.danger:active{background:#fbeceb}
+    #zoomBox button:hover{background:var(--surface);border-color:var(--line)}
+    #zoomBox button:active{background:var(--panel)}
+    .lib-item:hover{transform:none;box-shadow:none;border-color:var(--line)}
+    .lib-item:active{background:var(--panel)}
+    .task-card:hover{transform:none;box-shadow:none;border-color:var(--line)}
+    .task-card:active{background:var(--panel)}
+    .cards-tab:hover{background:var(--surface);color:var(--ink)}
+    .cards-tab:active{background:var(--accent-soft)}
+    #side .close:hover,#taskChip .x:hover{background:var(--surface);color:var(--muted)}
+    #side .close:active,#taskChip .x:active{background:var(--panel)}
+    .side-link:hover{background:var(--accent-soft)}
+    header .brand:hover h1{color:var(--ink)}
+    header .brand:hover .mark{transform:none}
+  }
+
+  /* шапка на iPad в портрете: подписи у второстепенных кнопок убираем,
+     чтобы всё влезало в 768 px и не сжималось */
+  @media (max-width:900px){
+    #btnHelp span,#btnPrint span{display:none}
+    #btnHelp,#btnPrint{padding-left:12px;padding-right:12px}
+    header .brand>div{min-width:0}
+    header h1{overflow:hidden;text-overflow:ellipsis;max-width:34vw}
+  }
+
+  /* клавиатура на iPad: модальное окно не должно уезжать под неё */
+  @supports (height:100dvh){
+    .modal-box{max-height:calc(100dvh - 40px)}
+    #modal{padding:20px 20px calc(20px + env(safe-area-inset-bottom))}
+  }
+
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{transition-duration:.01ms !important;animation-duration:.01ms !important}
   }
@@ -746,7 +834,7 @@
   <a class="btn ghost home" id="btnHome" href="index.html">
     <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.6 10 3l6.8 5.6"/><path d="M4.8 9.4V16a1 1 0 0 0 1 1h8.4a1 1 0 0 0 1-1V9.4"/><path d="M8.4 17v-4h3.2v4"/></svg><span>На главную</span>
   </a>
-  <span class="release" id="release">v1.19</span>
+  <span class="release" id="release">v1.20</span>
   <div class="spacer"></div>
   <button class="btn ghost" id="btnTasks" aria-label="Задания"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M7 5.5h9M7 10h9M7 14.5h6"/><circle cx="4" cy="5.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="4" cy="10" r="1.1" fill="currentColor" stroke="none"/><circle cx="4" cy="14.5" r="1.1" fill="currentColor" stroke="none"/></svg><span>Задания</span></button>
   <button class="btn ghost" id="btnLib" aria-label="Мои карты"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="10" height="11" rx="2"/><path d="M6.5 3.5h8a2 2 0 0 1 2 2v9"/></svg><span>Карты</span></button>
@@ -2006,8 +2094,9 @@ function showModal(opts){
   if (input){
     setTimeout(()=>{ input.focus(); input.select(); }, 30);
     input.onkeydown = e => { if (e.key === 'Enter') modalOnOk(); };
+  } else {
+    ok.focus();
   }
-  ok.focus();
 }
 function okText(o){
   if (o.okText) return o.okText;
@@ -2093,9 +2182,11 @@ function showHelp(){
       </ul>
       <h3>Как двигать карту</h3>
       <ul>
-        <li>Тяни карту мышкой — она ездит</li>
-        <li>Колёсико мыши и кнопки «+» и «−» — масштаб</li>
+        <li>Пальцем по свободному месту — карта едет за рукой</li>
+        <li>Два пальца: сведи или разведи — масштаб, веди ими — сдвиг</li>
+        <li>Двойной тап по мысли — изменить текст</li>
         <li>Кнопка с домиком — вернуть карту целиком в экран</li>
+        <li>На компьютере: тяни мышкой, колёсико — масштаб, двойной клик — изменить</li>
       </ul>
       <h3>Сохранение карт</h3>
       <ul>
@@ -2133,14 +2224,78 @@ function bind(){
   });
 
   const wrap = $('#wrap');
+  const pointers = new Map();     // все пальцы/курсоры на карте: нужны для щипка
+  let pinch = null, lastTap = null;
+
+  // ---- щипок двумя пальцами: масштаб вокруг середины между пальцами ----
+  function pinchMid(a, b){
+    const rect = wrap.getBoundingClientRect();
+    return {
+      x: (a.x + b.x) / 2 - rect.left - rect.width / 2,
+      y: (a.y + b.y) / 2 - rect.top - rect.height / 2
+    };
+  }
+  function pinchStart(){
+    if (pointers.size < 2) return;
+    const [a, b] = [...pointers.values()];
+    const m = pinchMid(a, b);
+    pinch = {
+      dist: Math.max(1, Math.hypot(a.x - b.x, a.y - b.y)),
+      zoom,
+      wx: (m.x - panX) / zoom,
+      wy: (m.y - panY) / zoom
+    };
+    dragging = false;
+    wrap.classList.remove('grabbing');
+  }
+  function pinchMove(){
+    if (!pinch || pointers.size < 2) return;
+    const [a, b] = [...pointers.values()];
+    const m = pinchMid(a, b);
+    const k = Math.hypot(a.x - b.x, a.y - b.y) / pinch.dist;
+    zoom = Math.min(2.2, Math.max(0.25, pinch.zoom * k));
+    panX = m.x - pinch.wx * zoom;
+    panY = m.y - pinch.wy * zoom;
+    applyTransform();
+  }
+  function endPointer(e, allowTap){
+    const had = pointers.delete(e.pointerId);
+    if (pinch){
+      if (pointers.size < 2){ pinch = null; dragging = false; wrap.classList.remove('grabbing'); }
+      return;
+    }
+    if (!had) return;
+    if (dragging){
+      dragging = false;
+      wrap.classList.remove('grabbing');
+      if (allowTap && !dragMoved && !e.target.closest('.node, #toolbar, .chip, #zoomBox')) select(null);
+      return;
+    }
+    // палец: два быстрых касания одного узла — «изменить» (двойной клик на iPad не приходит)
+    if (allowTap && e.pointerType !== 'mouse'){
+      const node = e.target.closest('.node');
+      if (node){
+        const id = node.dataset.id, now = Date.now();
+        if (lastTap && lastTap.id === id && now - lastTap.t < 420){ lastTap = null; editNode(id); }
+        else lastTap = { id, t: now };
+      } else lastTap = null;
+    }
+  }
+
   wrap.addEventListener('pointerdown', e => {
+    pointers.set(e.pointerId, { x:e.clientX, y:e.clientY });
+    if (pointers.size === 2){ pinchStart(); return; }
+    if (pointers.size > 2) return;
     if (e.target.closest('.node, #toolbar, .chip, #zoomBox')) return;
     dragging = true; dragMoved = false;
     dragStart = { x:e.clientX, y:e.clientY, panX, panY };
     wrap.classList.add('grabbing');
-    wrap.setPointerCapture(e.pointerId);
+    try { wrap.setPointerCapture(e.pointerId); } catch(err){}
   });
   wrap.addEventListener('pointermove', e => {
+    if (!pointers.has(e.pointerId)) return;
+    pointers.set(e.pointerId, { x:e.clientX, y:e.clientY });
+    if (pinch){ pinchMove(); return; }
     if (!dragging) return;
     const dx = e.clientX - dragStart.x, dy = e.clientY - dragStart.y;
     if (Math.abs(dx) + Math.abs(dy) > 5) dragMoved = true;
@@ -2148,13 +2303,20 @@ function bind(){
     panY = dragStart.panY + dy;
     applyTransform();
   });
-  wrap.addEventListener('pointerup', e => {
-    if (!dragging) return;
-    dragging = false;
+  // страховка: если система «потеряла» палец, карта не должна застрять в жесте
+  const resetGestures = () => {
+    pointers.clear(); pinch = null; dragging = false;
     wrap.classList.remove('grabbing');
-    if (!dragMoved && !e.target.closest('.node, #toolbar, .chip, #zoomBox')) select(null);
-  });
-  wrap.addEventListener('pointercancel', () => { dragging = false; wrap.classList.remove('grabbing'); });
+  };
+  window.addEventListener('blur', resetGestures);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) resetGestures(); });
+
+  wrap.addEventListener('pointerup', e => endPointer(e, true));
+  wrap.addEventListener('pointercancel', e => endPointer(e, false));
+  wrap.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') endPointer(e, false); });
+  // Safari: свой щипок страницы поверх карты нам не нужен — масштаб считаем сами
+  ['gesturestart', 'gesturechange', 'gestureend'].forEach(t =>
+    wrap.addEventListener(t, e => e.preventDefault(), { passive:false }));
 
   wrap.addEventListener('wheel', e => {
     e.preventDefault();
@@ -2222,7 +2384,16 @@ function bind(){
     }
   });
 
-  window.addEventListener('resize', () => { updateToolbar(); });
+  let lastWidth = window.innerWidth;
+  window.addEventListener('resize', () => {
+    updateToolbar();
+    // поворот планшета: ширина меняется сильно — возвращаем карту в экран
+    if (Math.abs(window.innerWidth - lastWidth) > 120){
+      lastWidth = window.innerWidth;
+      const vis = Object.values(state.nodes).filter(n => n._x !== undefined);
+      if (vis.length) fit();
+    }
+  });
 }
 
 /* ================= boot ================= */
