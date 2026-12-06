@@ -4,15 +4,17 @@
     python3 tools/build_print.py
 
 1. print-12-spisok.html  — крупный список, хорошо видимые строки, галочки.
-2. print-12-znachki.html — 12 значков «как логотипы» + подписи.
+2. print-12-znachki.html — 12 рисунков мест (те же, что в карточках и в мастере) + подписи.
 
-Данные берутся из data/nn-data.js (места с key: true), значки — из assets/icons.
+Данные берутся из data/nn-data.js (места с key: true), рисунки — из набора ART
+в mindmap-kids.html: один источник правды, печать и приложение не расходятся.
 """
 from __future__ import annotations
 
 import html
 import json
 import pathlib
+import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -21,21 +23,25 @@ import release  # noqa: E402  — номер релиза из VERSION
 DATA = ROOT / "data" / "nn-data.js"
 ICONS = ROOT / "assets" / "icons"
 
-# место (ключ картинки в данных) -> файл значка
-ICON_FOR = {
-    "kremlin": "castle.svg",
-    "mininin-pomnik": "monument.svg",
-    "rukavishnikov": "landmark.svg",
-    "chkalov": "stairs.svg",
-    "rozhdestvenskaya": "street.svg",
-    "pokrovskaya": "footprints.svg",
-    "pakgauzy": "arches.svg",
-    "nevsky": "church.svg",
-    "stadion": "stadium.svg",
-    "yarmarka": "fair.svg",
-    "grebnoy": "waves.svg",
-    "park": "trees.svg",
-}
+APP = ROOT / "mindmap-kids.html"
+
+# набор рисунков мест живёт в приложении: строка вида  'kremlin':'<svg viewBox="0 0 40 40" ...></svg>'
+ART_RE = re.compile(r"  '([a-z0-9-]+)':'(<svg viewBox=\"0 0 40 40\".*?</svg>)'", re.S)
+
+
+def sight_art() -> dict[str, str]:
+    """Словарь рисунков из приложения — чтобы печать и карта не расходились."""
+    found = dict(ART_RE.findall(APP.read_text(encoding="utf-8")))
+    if len(found) < 27:
+        raise SystemExit(f"в {APP.name} найдено {len(found)} рисунков вместо 27")
+    return found
+
+
+def art_svg(art: dict[str, str], key: str) -> str:
+    if key not in art:
+        raise SystemExit(f"нет рисунка для места «{key}»")
+    return art[key].strip()
+
 
 BASE_CSS = """
   @font-face{
@@ -145,7 +151,9 @@ MARKS_CSS = """
     background:var(--soft);color:var(--c);
     -webkit-print-color-adjust:exact;print-color-adjust:exact;
   }
-  .mark svg{width:100%;height:100%;display:block;stroke-width:1.6}
+  .mark{display:flex;align-items:center;justify-content:center}
+  .mark svg{width:100%;height:100%;display:block;stroke-width:1.55}
+  .mark .ac{fill:currentColor;stroke:none}
   .marks figcaption{
     font-family:var(--display);font-weight:700;font-size:10pt;line-height:1.18;
     letter-spacing:-.02em;max-width:52mm;
@@ -226,10 +234,11 @@ def build_list(items: list[dict]) -> str:
 
 
 def build_marks(items: list[dict]) -> str:
+    art = sight_art()
     cells = []
     for s in items:
         cells.append(f"""    <figure style="--c:{s["color"]};--soft:{s["colorSoft"]}">
-      <div class="mark">{icon_svg(ICON_FOR[s["image"]])}</div>
+      <div class="mark">{art_svg(art, s["image"])}</div>
       <figcaption>{html.escape(s["name"])}</figcaption>
       <span class="zone">{html.escape(s["zone"])}</span>
     </figure>""")
@@ -237,7 +246,7 @@ def build_marks(items: list[dict]) -> str:
   <header>
     <p class="eyebrow">Карта мыслей · Нижний Новгород</p>
     <h1>{len(items)} главных мест</h1>
-    <p class="lead">Значки-символы: один знак — одно место. Крупные линии, без мелких деталей.</p>
+    <p class="lead">Те же рисунки, что в карточках мест и в мастере: один рисунок — одно место.</p>
   </header>
 
   <div class="marks">
@@ -249,7 +258,7 @@ def build_marks(items: list[dict]) -> str:
     <span>Карта мыслей · релиз <span class="release">{release.current()}</span></span>
   </footer>
 </div>"""
-    return page(f"Печать: {len(items)} главных мест — значки", MARKS_CSS, body)
+    return page(f"Печать: {len(items)} главных мест — рисунки", MARKS_CSS, body)
 
 
 def main() -> None:
