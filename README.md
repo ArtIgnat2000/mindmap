@@ -87,7 +87,7 @@ Settings → Pages → Source: **GitHub Actions**).
 поднимается на единицу**:
 
 ```bash
-python3 tools/release.py --bump   # 1.18 → 1.19 и подставить во все страницы
+python3 tools/release.py --bump   # 1.19 → 1.20 и подставить во все страницы
 python3 tools/release.py --check  # убедиться, что страницы не отстают
 ```
 
