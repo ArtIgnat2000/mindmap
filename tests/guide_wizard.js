@@ -22,8 +22,9 @@ setTimeout(() => {
   ok(panel.classList.contains('on'), 'кнопка «Мастер» открывает панель');
   ok(step() === 'Шаг 1 из 27', 'первый шаг — центр карты', step());
   ok(doc.getElementById('gTitle').textContent.includes('Нижний Новгород'), 'заголовок карты «Нижний Новгород»');
-  ok(doc.querySelector('.g-pic svg'), 'на карточке шага есть картинка');
-  ok(/viewBox="0 0 40 48"/.test(doc.querySelector('.g-pic svg').outerHTML), 'на шаге центра — герб города', doc.querySelector('.g-pic svg').outerHTML.slice(0, 40));
+  ok(doc.querySelector('.g-pic img, .g-pic svg'), 'на карточке шага есть картинка');
+  const coatImg = doc.querySelector('.g-pic img');
+  ok(!!coatImg && /^data:image\/png;base64,/.test(coatImg.getAttribute('src')), 'на шаге центра — присланный герб', coatImg && coatImg.getAttribute('alt'));
 
   // 1. создаём карту
   click(act());
@@ -32,7 +33,7 @@ setTimeout(() => {
 
   // 1б. герб виден на самой карте
   const rootNode = [...doc.querySelectorAll('#nodes .node')].find(n => n.textContent.includes('Нижний Новгород'));
-  ok(!!rootNode.querySelector('.n-pic svg'), 'герб виден на самой карте, в центре');
+  ok(!!rootNode.querySelector('.n-pic img'), 'герб виден на самой карте, в центре');
 
   // 2. ветка «История»
   ok(doc.querySelector('.g-card h3').textContent === 'История', 'шаг 2 — ветка «История»');
@@ -51,7 +52,7 @@ setTimeout(() => {
   ok(doc.querySelector('.g-card h3').textContent === 'Герб Нижнего Новгорода', 'есть отдельная карточка герба', doc.querySelector('.g-card h3').textContent);
   click(act());
   const coatNode = [...doc.querySelectorAll('#nodes .node')].find(n => n.textContent.includes('Герб Нижнего Новгорода'));
-  ok(!!coatNode && !!coatNode.querySelector('.n-pic svg'), 'картинка герба появилась на узле карты');
+  ok(!!coatNode && !!coatNode.querySelector('.n-pic img'), 'картинка герба появилась на узле карты');
 
   // 4. повторное добавление не дублирует
   const before = doc.querySelectorAll('#nodes .node').length;
