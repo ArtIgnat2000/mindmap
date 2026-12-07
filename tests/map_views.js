@@ -54,16 +54,14 @@ setTimeout(() => {
   ok(rb.length >= 4, 'ветки на карте есть', rb.length);
   ok(rb.some(n => n.x < 0) && rb.some(n => n.x > 0), 'в «лучах» ветки расходятся в разные стороны');
 
-  // --- схема «кости» ---
-  const vp = doc.getElementById('viewPanel');
-  ok(vp.hidden, 'панель вида закрыта');
-  click(doc.getElementById('viewBtn'));
-  ok(!vp.hidden, 'кнопка «Вид» открывает панель');
-  click(doc.querySelector('#segStyle button[data-v="fish"]'));
-  ok(window.__mk.state.style === 'fish', 'схема переключилась на «кости»', window.__mk.state.style);
-  ok(vp.hidden, 'после выбора панель закрывается');
-  ok(doc.querySelector('#segStyle button[data-v="fish"]').getAttribute('aria-pressed') === 'true',
-     'кнопка «Кости» отмечена нажатой');
+  // --- схема «кости»: одна кнопка, один тап ---
+  const schemeBtn = doc.getElementById('viewScheme');
+  ok(!!schemeBtn, 'кнопка схемы есть на карте');
+  ok(schemeBtn.getAttribute('aria-pressed') === 'false', 'по умолчанию нажата схема «лучи»');
+  click(schemeBtn);
+  ok(window.__mk.state.style === 'fish', 'тап по кнопке схемы включает «кости»', window.__mk.state.style);
+  ok(schemeBtn.getAttribute('aria-pressed') === 'true', 'кнопка схемы показывает «кости»');
+  ok(schemeBtn.classList.contains('alt'), 'кнопка схемы подсвечена');
 
   const fb = pos().filter(n => n.d === window.__mk.state.root);
   ok(fb.every(n => n.x > 0), 'в «костях» все ветки выходят вправо', fb.map(n => Math.round(n.x)).join(','));
@@ -103,18 +101,18 @@ setTimeout(() => {
   ok(bones2.length >= 20, 'косточки к пунктам нарисованы', bones2.length);
 
   // --- оформление «раскраска» ---
-  click(doc.getElementById('viewBtn'));
-  click(doc.querySelector('#segSkin button[data-v="ink"]'));
+  const skinBtn = doc.getElementById('viewSkin');
+  click(skinBtn);
   ok(window.__mk.state.skin === 'ink', 'оформление переключилось на «раскраску»', window.__mk.state.skin);
   ok(doc.body.classList.contains('ink'), 'на body появился класс ink — срабатывает ч/б стиль');
+  ok(skinBtn.getAttribute('aria-pressed') === 'true', 'кнопка оформления показывает «раскраску»');
 
-  click(doc.getElementById('viewBtn'));
-  click(doc.querySelector('#segSkin button[data-v="color"]'));
+  click(skinBtn);
+  ok(window.__mk.state.skin === 'color', 'повторный тап возвращает цвет', window.__mk.state.skin);
   ok(!doc.body.classList.contains('ink'), 'возврат к цвету снимает класс ink');
 
   // --- сохранение выбора ---
-  click(doc.getElementById('viewBtn'));
-  click(doc.querySelector('#segSkin button[data-v="ink"]'));
+  click(skinBtn);
   const saved = JSON.parse(window.localStorage.getItem('mindmap-kid-v1'));
   ok(saved.style === 'fish' && saved.skin === 'ink', 'выбор схемы и оформления сохраняется', saved.style + '/' + saved.skin);
 
@@ -127,7 +125,8 @@ setTimeout(() => {
     ok(w2.__mk.state.style === 'fish' && w2.__mk.state.skin === 'ink', 'после перезагрузки вид сохраняется',
        w2.__mk.state.style + '/' + w2.__mk.state.skin);
     ok(w2.document.body.classList.contains('ink'), 'после перезагрузки карта сразу в «раскраске»');
-    ok(w2.document.querySelector('#segStyle button[data-v="fish"]').getAttribute('aria-pressed') === 'true',
+    ok(w2.document.getElementById('viewScheme').getAttribute('aria-pressed') === 'true' &&
+       w2.document.getElementById('viewSkin').getAttribute('aria-pressed') === 'true',
        'кнопки вида показывают сохранённый выбор');
 
     console.log(fails ? `\n${fails} проверка(и) не прошли` : '\nвсе проверки прошли');

@@ -362,28 +362,9 @@
   }
   #zoomBox button:hover{background:var(--panel);border-color:var(--line-2)}
 
-  /* ---------- вид карты: схема и оформление ---------- */
-  #viewPanel{
-    position:absolute;
-    right:calc(16px + env(safe-area-inset-right));
-    bottom:calc(16px + env(safe-area-inset-bottom) + 50px);
-    width:236px;z-index:16;
-    background:var(--surface);border:1px solid var(--line);border-radius:16px;
-    box-shadow:0 18px 40px -22px rgba(32,52,75,.55);
-    padding:12px;display:grid;gap:8px;
-  }
-  #viewPanel[hidden]{display:none}
-  #viewPanel h3{
-    margin:2px 0 0;font:700 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
-  }
-  .seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--panel);padding:4px;border-radius:12px}
-  .seg button{
-    border:0;background:transparent;border-radius:9px;padding:9px 6px;
-    font:600 13.5px var(--font);color:var(--ink);cursor:pointer;font-family:inherit;
-    min-height:40px;
-  }
-  .seg button[aria-pressed="true"]{background:var(--surface);box-shadow:0 1px 4px rgba(32,52,75,.2);color:var(--gold-ink)}
-  .seg button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  /* ---------- вид карты: кнопки схемы и оформления ---------- */
+  #zoomBox button.view-toggle{color:var(--gold-ink)}
+  #zoomBox button.view-toggle.alt{background:var(--gold-soft)}
 
   /* карта-раскраска: без заливок, чёрным по белому */
   body.ink #wrap{background:#fff;background-image:none}
@@ -399,7 +380,8 @@
   body.ink .node .n-pic img{filter:grayscale(1) contrast(1.25)}
   body.ink .node .badge{background:#fff;color:#1b1b1b;border:1px solid #1b1b1b}
   body.ink .node.sel{outline:2px dashed #1b1b1b;outline-offset:3px}
-  body.ink #countChip,body.ink #zoomBox button,body.ink #viewPanel{background:#fff;color:#1b1b1b}
+  body.ink #countChip,body.ink #zoomBox button{background:#fff;color:#1b1b1b}
+  body.ink #zoomBox button.view-toggle.alt{background:var(--gold-soft)}
 
   /* ---------- side panels ---------- */
   #backdrop{
@@ -936,7 +918,7 @@
     *,*::before,*::after{transition-duration:.01ms !important;animation-duration:.01ms !important}
   }
   @media print{
-    header,#side,#libPanel,#guidePanel,#backdrop,#toolbar,#zoomBox,#countChip,.modal-actions,.cards-tab,#cardsPanel,#viewPanel{display:none!important}
+    header,#side,#libPanel,#guidePanel,#backdrop,#toolbar,#zoomBox,#countChip,.modal-actions,.cards-tab,#cardsPanel{display:none!important}
     main{inset:0}
     #wrap{background:#fff}
     #wrap{background-image:none}
@@ -990,24 +972,13 @@
     <div class="chip" id="countChip">Идей: 0</div>
 
     <div id="zoomBox">
-      <button id="viewBtn" title="Вид карты" aria-label="Вид карты" aria-expanded="false"><svg viewBox="0 0 20 20" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 3.5 6.5 10 10l6.5-3.5z"/><path d="M3.5 10.5 10 14l6.5-3.5"/><path d="M3.5 14.5 10 18l6.5-3.5"/></svg></button>
+      <button id="viewScheme" class="view-toggle" title="Схема карты: лучи" aria-label="Схема карты"><svg viewBox="0 0 20 20" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="2.2"/><path d="M10 7.8V3.4M12 8.7l3.4-2.4M12.2 10.7l4.2 1.2M10 12.2v4.4M8 11.3l-3.4 2.4M7.8 9.3 3.6 8.1"/></svg></button>
+      <button id="viewSkin" class="view-toggle" title="Оформление: цвет" aria-label="Оформление карты"><svg viewBox="0 0 20 20" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.2c3.4 3.6 5 5.9 5 7.8a5 5 0 0 1-10 0c0-1.9 1.6-4.2 5-7.8z"/><path d="M7.6 11.4a2.6 2.6 0 0 0 2.4 2.2"/></svg></button>
       <button id="zoomIn" title="Ближе">+</button>
       <button id="zoomFit" title="Вместить" aria-label="Вместить карту">⌂</button>
       <button id="zoomOut" title="Дальше">−</button>
     </div>
 
-    <div id="viewPanel" hidden role="group" aria-label="Вид карты">
-      <h3>Схема карты</h3>
-      <div class="seg" id="segStyle">
-        <button type="button" data-v="radial">Лучи</button>
-        <button type="button" data-v="fish">Кости</button>
-      </div>
-      <h3>Оформление</h3>
-      <div class="seg" id="segSkin">
-        <button type="button" data-v="color">Цвет</button>
-        <button type="button" data-v="ink">Раскраска</button>
-      </div>
-    </div>
   </div>
 
   <button id="cardsTab" class="cards-tab" hidden><span class="ct-label">Карточки</span><span class="ct-count" id="cardsCount"></span></button>
@@ -2332,30 +2303,34 @@ function guideAct(){
   renderGuide();
 }
 
-/* ================= вид карты: панель ================= */
+/* ================= вид карты: кнопки ================= */
+const ICON_SCHEME_RADIAL = '<svg viewBox="0 0 20 20" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="2.2"/><path d="M10 7.8V3.4M12 8.7l3.4-2.4M12.2 10.7l4.2 1.2M10 12.2v4.4M8 11.3l-3.4 2.4M7.8 9.3 3.6 8.1"/></svg>';
+const ICON_SCHEME_FISH = '<svg viewBox="0 0 20 20" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 10h13.6"/><path d="M7 10 4.6 6.4M7 10 4.6 13.6M11.4 10l-2.4-3.6M11.4 10l-2.4 3.6M15.4 10l-2.2-3.2M15.4 10l-2.2 3.2"/></svg>';
+const ICON_SKIN_COLOR = '<svg viewBox="0 0 20 20" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.2c3.4 3.6 5 5.9 5 7.8a5 5 0 0 1-10 0c0-1.9 1.6-4.2 5-7.8z"/><path d="M7.6 11.4a2.6 2.6 0 0 0 2.4 2.2"/></svg>';
+const ICON_SKIN_INK = '<svg viewBox="0 0 20 20" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.6 3.4l3 3L8 15.4l-3.6 1 1-3.6z"/><path d="M11.8 5.2l3 3"/></svg>';
+
 function updateViewUI(){
-  const st = $('#segStyle'), sk = $('#segSkin');
-  if (!st || !sk) return;
-  const curStyle = (state && state.style) || STYLE_DEFAULT;
-  const curSkin  = (state && state.skin)  || SKIN_DEFAULT;
-  st.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === curStyle)));
-  sk.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === curSkin)));
+  const bs = $('#viewScheme'), bk = $('#viewSkin');
+  if (!bs || !bk) return;
+  const fish = (state && state.style) === 'fish';
+  const ink  = (state && state.skin)  === 'ink';
+  bs.innerHTML = fish ? ICON_SCHEME_FISH : ICON_SCHEME_RADIAL;
+  bs.title = fish ? 'Схема карты: кости — нажми для «лучей»' : 'Схема карты: лучи — нажми для «костей»';
+  bs.setAttribute('aria-pressed', String(fish));
+  bs.classList.toggle('alt', fish);
+  bk.innerHTML = ink ? ICON_SKIN_INK : ICON_SKIN_COLOR;
+  bk.title = ink ? 'Оформление: раскраска — нажми для цвета' : 'Оформление: цвет — нажми для раскраски';
+  bk.setAttribute('aria-pressed', String(ink));
+  bk.classList.toggle('alt', ink);
 }
-function toggleViewPanel(force){
-  const vp = $('#viewPanel'), vb = $('#viewBtn');
-  if (!vp || !vb) return;
-  const open = (force === undefined) ? vp.hidden : !!force;
-  vp.hidden = !open;
-  vb.setAttribute('aria-expanded', String(open));
-}
-function setView(patch){
+function setView(patch, say){
   Object.assign(state, patch);
   normalizeView();
   save();
   render();
   fit();
   updateViewUI();
-  toggleViewPanel(false);
+  if (say) toast(say);
 }
 
 /* ================= selection & edits ================= */
@@ -3117,26 +3092,20 @@ function bind(){
   $('#btnHelp').onclick = showHelp;
   $('#btnPrint').onclick = () => window.print();
 
-  // вид карты: схема (лучи / кости) и оформление (цвет / раскраска)
-  const viewBtn = $('#viewBtn'), viewPanel = $('#viewPanel');
-  if (viewBtn && viewPanel){
-    viewBtn.onclick = (e) => { e.stopPropagation(); toggleViewPanel(); };
-    viewPanel.addEventListener('click', (e) => {
-      const b = e.target.closest('button[data-v]');
-      if (!b) return;
-      if (b.parentElement && b.parentElement.id === 'segStyle') setView({ style: b.dataset.v });
-      else setView({ skin: b.dataset.v });
-    });
-    document.addEventListener('pointerdown', (e) => {
-      if (viewPanel.hidden) return;
-      if (viewPanel.contains(e.target) || viewBtn.contains(e.target)) return;
-      toggleViewPanel(false);
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !viewPanel.hidden) toggleViewPanel(false);
-    });
+  // вид карты: схема (лучи / кости) и оформление (цвет / раскраска) — две кнопки у масштаба
+  const schemeBtn = $('#viewScheme'), skinBtn = $('#viewSkin');
+  if (schemeBtn && skinBtn){
+    schemeBtn.onclick = () => {
+      const fish = state.style === 'fish';
+      setView({ style: fish ? 'radial' : 'fish' }, fish ? 'Схема: лучи' : 'Схема: кости');
+    };
+    skinBtn.onclick = () => {
+      const ink = state.skin === 'ink';
+      setView({ skin: ink ? 'color' : 'ink' }, ink ? 'Оформление: цвет' : 'Оформление: раскраска');
+    };
     updateViewUI();
   }
+
   $('#btnNew').onclick = newMap;
   $('#taskChipX').onclick = () => { chipHidden = true; updateChips(); };
   $('#cardsTab').onclick = () => {
