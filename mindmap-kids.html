@@ -362,6 +362,45 @@
   }
   #zoomBox button:hover{background:var(--panel);border-color:var(--line-2)}
 
+  /* ---------- вид карты: схема и оформление ---------- */
+  #viewPanel{
+    position:absolute;
+    right:calc(16px + env(safe-area-inset-right));
+    bottom:calc(16px + env(safe-area-inset-bottom) + 50px);
+    width:236px;z-index:16;
+    background:var(--surface);border:1px solid var(--line);border-radius:16px;
+    box-shadow:0 18px 40px -22px rgba(32,52,75,.55);
+    padding:12px;display:grid;gap:8px;
+  }
+  #viewPanel[hidden]{display:none}
+  #viewPanel h3{
+    margin:2px 0 0;font:700 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+  }
+  .seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--panel);padding:4px;border-radius:12px}
+  .seg button{
+    border:0;background:transparent;border-radius:9px;padding:9px 6px;
+    font:600 13.5px var(--font);color:var(--ink);cursor:pointer;font-family:inherit;
+    min-height:40px;
+  }
+  .seg button[aria-pressed="true"]{background:var(--surface);box-shadow:0 1px 4px rgba(32,52,75,.2);color:var(--gold-ink)}
+  .seg button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+  /* карта-раскраска: без заливок, чёрным по белому */
+  body.ink #wrap{background:#fff;background-image:none}
+  body.ink #links path,body.ink #links line{stroke:#1b1b1b !important;opacity:1 !important}
+  body.ink .node{
+    background:#fff !important;color:#1b1b1b !important;
+    border-color:#1b1b1b !important;box-shadow:none !important;
+  }
+  body.ink .node.root,body.ink .node.d0{background:#fff !important;color:#1b1b1b !important;border-color:#1b1b1b !important}
+  body.ink .node .n-pic{color:#1b1b1b !important}
+  body.ink .node .n-pic svg *{fill:none !important}
+  body.ink .node .n-pic .ac{fill:none !important;stroke:#1b1b1b !important}
+  body.ink .node .n-pic img{filter:grayscale(1) contrast(1.25)}
+  body.ink .node .badge{background:#fff;color:#1b1b1b;border:1px solid #1b1b1b}
+  body.ink .node.sel{outline:2px dashed #1b1b1b;outline-offset:3px}
+  body.ink #countChip,body.ink #zoomBox button,body.ink #viewPanel{background:#fff;color:#1b1b1b}
+
   /* ---------- side panels ---------- */
   #backdrop{
     position:absolute;
@@ -897,7 +936,7 @@
     *,*::before,*::after{transition-duration:.01ms !important;animation-duration:.01ms !important}
   }
   @media print{
-    header,#side,#libPanel,#guidePanel,#backdrop,#toolbar,#zoomBox,#countChip,.modal-actions,.cards-tab,#cardsPanel{display:none!important}
+    header,#side,#libPanel,#guidePanel,#backdrop,#toolbar,#zoomBox,#countChip,.modal-actions,.cards-tab,#cardsPanel,#viewPanel{display:none!important}
     main{inset:0}
     #wrap{background:#fff}
     #wrap{background-image:none}
@@ -918,7 +957,7 @@
   <a class="btn ghost home" id="btnHome" href="index.html">
     <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.6 10 3l6.8 5.6"/><path d="M4.8 9.4V16a1 1 0 0 0 1 1h8.4a1 1 0 0 0 1-1V9.4"/><path d="M8.4 17v-4h3.2v4"/></svg><span>На главную</span>
   </a>
-  <span class="release" id="release">v1.23</span>
+  <span class="release" id="release">v1.24</span>
   <div class="spacer"></div>
   <button class="btn ghost" id="btnTasks" aria-label="Задания"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M7 5.5h9M7 10h9M7 14.5h6"/><circle cx="4" cy="5.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="4" cy="10" r="1.1" fill="currentColor" stroke="none"/><circle cx="4" cy="14.5" r="1.1" fill="currentColor" stroke="none"/></svg><span>Задания</span></button>
   <button class="btn ghost" id="btnLib" aria-label="Мои карты"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="10" height="11" rx="2"/><path d="M6.5 3.5h8a2 2 0 0 1 2 2v9"/></svg><span>Карты</span></button>
@@ -951,9 +990,23 @@
     <div class="chip" id="countChip">Идей: 0</div>
 
     <div id="zoomBox">
+      <button id="viewBtn" title="Вид карты" aria-label="Вид карты" aria-expanded="false"><svg viewBox="0 0 20 20" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 3.5 6.5 10 10l6.5-3.5z"/><path d="M3.5 10.5 10 14l6.5-3.5"/><path d="M3.5 14.5 10 18l6.5-3.5"/></svg></button>
       <button id="zoomIn" title="Ближе">+</button>
       <button id="zoomFit" title="Вместить" aria-label="Вместить карту">⌂</button>
       <button id="zoomOut" title="Дальше">−</button>
+    </div>
+
+    <div id="viewPanel" hidden role="group" aria-label="Вид карты">
+      <h3>Схема карты</h3>
+      <div class="seg" id="segStyle">
+        <button type="button" data-v="radial">Лучи</button>
+        <button type="button" data-v="fish">Кости</button>
+      </div>
+      <h3>Оформление</h3>
+      <div class="seg" id="segSkin">
+        <button type="button" data-v="color">Цвет</button>
+        <button type="button" data-v="ink">Раскраска</button>
+      </div>
     </div>
   </div>
 
@@ -1293,8 +1346,12 @@ function depthOf(id){
 }
 function totalIdeas(){ return Object.keys(state.nodes).length - 1; }
 
+const STYLE_DEFAULT = 'radial';   // radial | fish
+const SKIN_DEFAULT  = 'color';    // color | ink (карта-раскраска)
+
 function defaultState(){
-  state = { root:null, nodes:{}, task:null, seq:1, name:'Мои мысли', libId:null };
+  state = { root:null, nodes:{}, task:null, seq:1, name:'Мои мысли', libId:null,
+            style:STYLE_DEFAULT, skin:SKIN_DEFAULT };
   const r = mkNode('Мои мысли', null, '#334155');
   state.root = r;
   ['Кто я?','Любимое дело','Мечта'].forEach((t,i)=> mkNode(t, r, PALETTE[i]));
@@ -1305,6 +1362,7 @@ function serialize(){
   const clean = {
     root:state.root, task:state.task, seq:state.seq,
     name:state.name || 'Моя карта', libId:state.libId || null,
+    style:state.style || STYLE_DEFAULT, skin:state.skin || SKIN_DEFAULT,
     nodes:{}
   };
   for (const id of Object.keys(state.nodes)){
@@ -1325,6 +1383,7 @@ function load(){
       state.seq = state.seq || 1;
       state.name = state.name || 'Моя карта';
       state.libId = state.libId || null;
+      normalizeView();
       return;
     }
   }catch(e){}
@@ -1601,6 +1660,127 @@ function shiftPath(d, dx, dy){
   });
 }
 
+/* ================= вид карты: схема и оформление ================= */
+function normalizeView(){
+  if (state.style !== 'fish') state.style = STYLE_DEFAULT;
+  if (state.skin  !== 'ink')  state.skin  = SKIN_DEFAULT;
+}
+function applySkin(){
+  document.body.classList.toggle('ink', (state && state.skin) === 'ink');
+}
+
+// «Рыбья кость» (как диаграмма Исикавы): из центрального узла выходят рёбра-ветки,
+// карточки висят на коротких «косточках» по обе стороны ребра.
+const FISH_ANG = [20, 45, 70];     // градусы от горизонтали: 1-я, 2-я, 3-я ветка на сторону
+const FISH_START = 310;            // где сидит сама ветка
+const FISH_BONE  = 250;            // шаг косточек вдоль ребра
+const FISH_OFF   = 152;            // насколько карточка отстоит от ребра
+
+function layoutFish(visible){
+  const root = state.nodes[state.root];
+  if (!root) return;
+  root._x = 0; root._y = 0; root._ang = 0; root._rib = null;
+  const seen = { u:0, d:0 };
+  kids(state.root).forEach((b, i) => {
+    const up = (i % 2 === 0);
+    const m  = up ? seen.u++ : seen.d++;
+    const deg = FISH_ANG[Math.min(m, FISH_ANG.length - 1)] + Math.max(0, m - 2) * 16;
+    const ang = (up ? -1 : 1) * deg * Math.PI / 180;
+    const dx = Math.cos(ang), dy = Math.sin(ang);
+    const dist = FISH_START + m * 34;
+    b._x = dx * dist; b._y = dy * dist; b._ang = ang; b._rib = b.id;
+    placeBones(b, dx, dy, dist, m, b.id);
+  });
+  visible.forEach(n => { if (n._x === undefined){ n._x = 220; n._y = 0; n._ang = 0; n._rib = null; } });
+}
+
+function placeBones(node, dx, dy, dist, seed, ribId){
+  const ch = node.collapsed ? [] : kids(node.id);
+  ch.forEach((c, j) => {
+    const t   = dist + FISH_BONE * (j + 1);
+    const off = ((seed + j) % 2 ? 1 : -1) * FISH_OFF;
+    c._x = dx * t - dy * off;
+    c._y = dy * t + dx * off;
+    c._ang = Math.atan2(c._y, c._x);
+    c._rib = ribId;
+    placeBones(c, dx, dy, t + 120, seed + 1, ribId);
+  });
+}
+
+// мягкая разводка: карточки расходятся только вдоль своего луча — «косточки» не ломаются
+function separateFish(visible){
+  const list = visible.slice();
+  for (let iter = 0; iter < 60; iter++){
+    let moved = false;
+    for (let i = 0; i < list.length; i++){
+      for (let j = i + 1; j < list.length; j++){
+        const a = list[i], b = list[j];
+        const ox = Math.min(a._x + a._w/2, b._x + b._w/2) - Math.max(a._x - a._w/2, b._x - b._w/2) + GAP_NODES;
+        const oy = Math.min(a._y + a._h/2, b._y + b._h/2) - Math.max(a._y - a._h/2, b._y - b._h/2) + GAP_NODES;
+        if (ox <= 0 || oy <= 0) continue;
+        const ra = Math.hypot(a._x, a._y), rb = Math.hypot(b._x, b._y);
+        let far = ra > rb ? a : b;
+        if (far.id === state.root) far = far === a ? b : a;
+        const len = Math.hypot(far._x, far._y) || 1;
+        const step = Math.min(Math.max(ox, oy), 140);
+        far._x += (far._x / len) * step;
+        far._y += (far._y / len) * step;
+        moved = true;
+      }
+    }
+    if (!moved) break;
+  }
+}
+
+function ribBranchId(n){
+  let cur = n;
+  while (cur && cur.parent && cur.parent !== state.root) cur = state.nodes[cur.parent];
+  return (cur && cur.parent === state.root) ? cur.id : null;
+}
+
+function drawRibLinks(visible){
+  const svg = $('#links');
+  const root = state.nodes[state.root];
+  const ribs = {};
+  kids(state.root).forEach(b => {
+    const len = Math.hypot(b._x, b._y) || 1;
+    ribs[b.id] = { dx: b._x / len, dy: b._y / len, color: b.color, end: len + 60 };
+  });
+  visible.forEach(n => {
+    const bid = n.id === state.root ? null : ribBranchId(n);
+    if (bid && ribs[bid]) ribs[bid].end = Math.max(ribs[bid].end, Math.hypot(n._x, n._y) + 110);
+  });
+  // рёбра
+  Object.keys(ribs).forEach(bid => {
+    const r = ribs[bid];
+    const ln = document.createElementNS('http://www.w3.org/2000/svg','line');
+    ln.setAttribute('x1', OFF); ln.setAttribute('y1', OFF);
+    ln.setAttribute('x2', rnd(OFF + r.dx * r.end));
+    ln.setAttribute('y2', rnd(OFF + r.dy * r.end));
+    ln.setAttribute('stroke', r.color);
+    ln.setAttribute('stroke-width', 4);
+    ln.setAttribute('stroke-linecap', 'round');
+    ln.setAttribute('opacity', '0.55');
+    svg.appendChild(ln);
+  });
+  // косточки: от ребра к карточке
+  visible.forEach(n => {
+    if (n.id === state.root) return;
+    const bid = ribBranchId(n);
+    if (!bid || !ribs[bid]) return;
+    const r = ribs[bid];
+    const proj = Math.max(n._x * r.dx + n._y * r.dy - 70, 30);
+    const path = document.createElementNS('http://www.w3.org/2000/svg','path');
+    path.setAttribute('d', `M${rnd(OFF + r.dx * proj)} ${rnd(OFF + r.dy * proj)} L${rnd(OFF + n._x)} ${rnd(OFF + n._y)}`);
+    path.setAttribute('fill', 'none');
+    path.setAttribute('stroke', r.color);
+    path.setAttribute('stroke-width', 2.4);
+    path.setAttribute('stroke-linecap', 'round');
+    path.setAttribute('opacity', '0.38');
+    svg.appendChild(path);
+  });
+}
+
 /* ================= layout & render ================= */
 function render(){
   const nodesEl = $('#nodes');
@@ -1651,7 +1831,10 @@ function render(){
     n._el = el;
   });
 
-  // 3) angles (radial, weighted by leaf count)
+  applySkin();
+  const fish = (state.style || STYLE_DEFAULT) === 'fish';
+
+  // 3) углы (для радиальной схемы, с учётом числа листьев)
   const leaf = {};
   function countLeaves(id){
     const n = state.nodes[id];
@@ -1673,37 +1856,46 @@ function render(){
       a += span;
     }
   }
-  if (kids(state.root).length){
-    countLeaves(state.root);
-    assignAng(state.root, -Math.PI, Math.PI);
-  } else {
-    state.nodes[state.root].ang = 0;
+  if (!fish){
+    if (kids(state.root).length){
+      countLeaves(state.root);
+      assignAng(state.root, -Math.PI, Math.PI);
+    } else {
+      state.nodes[state.root].ang = 0;
+    }
   }
 
-  // 4) positions
-  fitRadii(visible);
+  // 4) позиции: радиальная схема или «рыбья кость»
+  if (fish){
+    layoutFish(visible);
+  } else {
+    fitRadii(visible);
+    visible.forEach(n => {
+      const d = depthOf(n.id);
+      const r = n._r !== undefined ? n._r : baseR(d);
+      n._x = d === 0 ? 0 : r * Math.sin(n.ang);
+      n._y = d === 0 ? 0 : -r * Math.cos(n.ang);
+    });
+  }
   visible.forEach(n => {
-    const d = depthOf(n.id);
-    const r = n._r !== undefined ? n._r : baseR(d);
-    n._x = d === 0 ? 0 : r * Math.sin(n.ang);
-    n._y = d === 0 ? 0 : -r * Math.cos(n.ang);
     n._el.style.left = n._x + 'px';
     n._el.style.top  = n._y + 'px';
     n._el.style.visibility = 'visible';
   });
 
-  // 4.5) развести пересекающиеся карточки
-  separateNodes(visible);
+  // 4.5) развести пересекающиеся карточки: лучи — как раньше, кости — только вдоль лучей
+  if (fish) separateFish(visible); else separateNodes(visible);
   visible.forEach(n => {
     n._el.style.left = n._x + 'px';
     n._el.style.top  = n._y + 'px';
   });
 
-  // 5) links
-  drawLinks(visible);
+  // 5) links: радиальная схема — дуги между карточками, «кости» — рёбра и косточки
+  if (fish) drawRibLinks(visible); else drawLinks(visible);
 
   updateToolbar();
   updateChips();
+  updateViewUI();
 }
 
 function applyTransform(){
@@ -2077,7 +2269,8 @@ function renderGuide(){
 }
 
 function startGuideMap(g){
-  state = { root:null, nodes:{}, task:null, seq:1, name:g.title, libId:null };
+  state = { root:null, nodes:{}, task:null, seq:1, name:g.title, libId:null,
+            style:(state && state.style) || STYLE_DEFAULT, skin:(state && state.skin) || SKIN_DEFAULT };
   state.root = mkNode(g.root, null, '#334155', 'coat');
   celebrated = false; chipHidden = false; selected = null;
   save(); render(); fit();
@@ -2137,6 +2330,32 @@ function guideAct(){
   }
   guideStep = Math.min(guideStep + 1, guideSteps().length - 1);
   renderGuide();
+}
+
+/* ================= вид карты: панель ================= */
+function updateViewUI(){
+  const st = $('#segStyle'), sk = $('#segSkin');
+  if (!st || !sk) return;
+  const curStyle = (state && state.style) || STYLE_DEFAULT;
+  const curSkin  = (state && state.skin)  || SKIN_DEFAULT;
+  st.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === curStyle)));
+  sk.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === curSkin)));
+}
+function toggleViewPanel(force){
+  const vp = $('#viewPanel'), vb = $('#viewBtn');
+  if (!vp || !vb) return;
+  const open = (force === undefined) ? vp.hidden : !!force;
+  vp.hidden = !open;
+  vb.setAttribute('aria-expanded', String(open));
+}
+function setView(patch){
+  Object.assign(state, patch);
+  normalizeView();
+  save();
+  render();
+  fit();
+  updateViewUI();
+  toggleViewPanel(false);
 }
 
 /* ================= selection & edits ================= */
@@ -2235,7 +2454,8 @@ function toggleCollapse(id){
 
 function newMap(){
   confirmModal('Начать новую карту? Текущая карта будет заменена.', 'Начать', false, () => {
-    state = { root:null, nodes:{}, task:null, seq:1, name:'Новая карта', libId:null };
+    state = { root:null, nodes:{}, task:null, seq:1, name:'Новая карта', libId:null,
+              style:(state && state.style) || STYLE_DEFAULT, skin:(state && state.skin) || SKIN_DEFAULT };
     state.root = mkNode('Новая карта', null, '#334155');
     celebrated = false; chipHidden = false; selected = null;
     save(); render(); fit();
@@ -2245,7 +2465,8 @@ function newMap(){
 
 function openTask(t){
   const go = () => {
-    state = { root:null, nodes:{}, task:t.id, seq:1, name:t.title, libId:null };
+    state = { root:null, nodes:{}, task:t.id, seq:1, name:t.title, libId:null,
+              style:(state && state.style) || STYLE_DEFAULT, skin:(state && state.skin) || SKIN_DEFAULT };
     // карта про город — с гербом в центре
     const cityRoot = /Нижн/.test(t.root);
     state.root = mkNode(t.root, null, '#334155', cityRoot ? 'coat' : null);
@@ -2895,6 +3116,27 @@ function bind(){
   $('#backdrop').onclick = () => { closeSide(); closeLib(); closeGuide(); };
   $('#btnHelp').onclick = showHelp;
   $('#btnPrint').onclick = () => window.print();
+
+  // вид карты: схема (лучи / кости) и оформление (цвет / раскраска)
+  const viewBtn = $('#viewBtn'), viewPanel = $('#viewPanel');
+  if (viewBtn && viewPanel){
+    viewBtn.onclick = (e) => { e.stopPropagation(); toggleViewPanel(); };
+    viewPanel.addEventListener('click', (e) => {
+      const b = e.target.closest('button[data-v]');
+      if (!b) return;
+      if (b.parentElement && b.parentElement.id === 'segStyle') setView({ style: b.dataset.v });
+      else setView({ skin: b.dataset.v });
+    });
+    document.addEventListener('pointerdown', (e) => {
+      if (viewPanel.hidden) return;
+      if (viewPanel.contains(e.target) || viewBtn.contains(e.target)) return;
+      toggleViewPanel(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !viewPanel.hidden) toggleViewPanel(false);
+    });
+    updateViewUI();
+  }
   $('#btnNew').onclick = newMap;
   $('#taskChipX').onclick = () => { chipHidden = true; updateChips(); };
   $('#cardsTab').onclick = () => {

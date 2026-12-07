@@ -27,7 +27,7 @@
       <a href="plan.html">План занятий</a>
       <a href="proekt.html" class="is-active">О проекте</a>
     </nav>
-    <span class="release" id="release">v1.23</span>
+    <span class="release" id="release">v1.24</span>
     <a class="header-cta" href="mindmap-kids.html">Открыть</a>
   </div>
 </header>
@@ -42,7 +42,7 @@
     </div>
 
     <article class="article">
-      <nav class="toc" aria-label="На этой странице"><h4>На этой странице</h4><ul><li><a href="#stranitsy-sayta">Страницы сайта</a></li><li><a href="#struktura-faylov">Структура файлов</a></li><li><a href="#kak-zapustit-lokalno">Как запустить локально</a></li><li><a href="#master-assistent">Мастер-ассистент</a></li><li><a href="#planshet-ipad-i-telefon">Планшет (iPad) и телефон</a></li><li><a href="#dizayn">Дизайн</a></li><li><a href="#publikatsiya">Публикация</a></li><li><a href="#nomer-reliza">Номер релиза</a></li><li><a href="#kak-obnovit-tekstovye-stranitsy">Как обновить текстовые страницы</a></li><li><a href="#dannye-o-mestah">Данные о местах</a></li><li><a href="#perenos-kart-na-drugoy-kompyuter">Перенос карт на другой компьютер</a></li><li><a href="#testy">Тесты</a></li><li><a href="#kak-ustroeno-prilozhenie">Как устроено приложение</a></li><li><a href="#izvestnye-ogranicheniya">Известные ограничения</a></li><li><a href="#idei-na-buduschee">Идеи на будущее</a></li></ul></nav>
+      <nav class="toc" aria-label="На этой странице"><h4>На этой странице</h4><ul><li><a href="#stranitsy-sayta">Страницы сайта</a></li><li><a href="#struktura-faylov">Структура файлов</a></li><li><a href="#kak-zapustit-lokalno">Как запустить локально</a></li><li><a href="#master-assistent">Мастер-ассистент</a></li><li><a href="#vid-karty-shema-i-oformlenie">Вид карты: схема и оформление</a></li><li><a href="#planshet-ipad-i-telefon">Планшет (iPad) и телефон</a></li><li><a href="#dizayn">Дизайн</a></li><li><a href="#publikatsiya">Публикация</a></li><li><a href="#nomer-reliza">Номер релиза</a></li><li><a href="#kak-obnovit-tekstovye-stranitsy">Как обновить текстовые страницы</a></li><li><a href="#dannye-o-mestah">Данные о местах</a></li><li><a href="#perenos-kart-na-drugoy-kompyuter">Перенос карт на другой компьютер</a></li><li><a href="#testy">Тесты</a></li><li><a href="#kak-ustroeno-prilozhenie">Как устроено приложение</a></li><li><a href="#izvestnye-ogranicheniya">Известные ограничения</a></li><li><a href="#idei-na-buduschee">Идеи на будущее</a></li></ul></nav>
       <p>Учебный сайт для детей 8–10 лет: ребёнок учится составлять <strong>ментальные карты</strong> на материале
 проекта <a href="https://github.com/ArtIgnat2000/AttractionsNN">AttractionsNN</a> — 27 достопримечательностей
 Нижнего Новгорода, собранных в 6 маршрутов.</p>
@@ -119,6 +119,7 @@ tests/route_test.py             юнит-тест обхода линий вок
 tests/touch_gestures.js         жесты на планшете без браузера: щипок, перетаскивание, двойной тап
 tests/guide_wizard.js           мастер-ассистент: шаги, ветки, карточки, счётчики (jsdom)
 tests/map_pictures.js           рисунки в узлах карты: новые узлы и старые карты (jsdom)
+tests/map_views.js              вид карты: схема (лучи / кости) и оформление (цвет / раскраска)
 tools/make_icons.py             иконки приложения для iPad: apple-touch-icon и PNG 192/512
 tools/build_print.py            собирает три печатные формы A4: данные из nn-data.js, рисунки — из приложения
 
@@ -188,6 +189,30 @@ mentalkarty-perenos.zip         исходный архив, с которого
 дублируется. Прогресс виден в полосе, в счётчике «Добавлено 7 из 21» и в чипах веток:
 нажатие на чип прыгает к этой ветке. Если на карте уже что-то было, перед созданием новой
 она автоматически сохраняется в «Мои карты».</p>
+<h2 id="vid-karty-shema-i-oformlenie">Вид карты: схема и оформление</h2>
+<p>Кнопка «Вид» на карте (иконка слоёв у кнопок масштаба) переключает две вещи:</p>
+<table>
+<thead>
+<tr>
+<th>Что</th>
+<th>Варианты</th>
+<th>Чем отличаются</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Схема</td>
+<td><strong>Лучи</strong> / <strong>Кости</strong></td>
+<td>«Лучи» — привычная радиальная карта: ветки расходятся от центра во все стороны. «Кости» — как диаграмма Исикавы: из центра выходят прямые рёбра, а карточки висят на коротких косточках по обе стороны своего ребра</td>
+</tr>
+<tr>
+<td>Оформление</td>
+<td><strong>Цвет</strong> / <strong>Раскраска</strong></td>
+<td>«Раскраска» — карта без заливок: белый фон, чёрные рамки и текст, рисунки мест тоже контуром. Центральный блок — чёрным по белому. Так удобно печатать и раскрашивать карандашом</td>
+</tr>
+</tbody>
+</table>
+<p>Выбор сохраняется в карте и в браузере, старые карты открываются в «лучах».</p>
 <h2 id="planshet-ipad-i-telefon">Планшет (iPad) и телефон</h2>
 <p>Приложение и сайт рассчитаны на работу пальцем, без мыши:</p>
 <table>
