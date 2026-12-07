@@ -216,6 +216,12 @@
     transform:translate(-50%,-50%) translateY(-1px);
     box-shadow:0 10px 24px -14px rgba(32,52,75,.45);
   }
+  .node{cursor:grab;touch-action:none}
+  .node.dragging{
+    cursor:grabbing;z-index:6;
+    box-shadow:0 20px 36px -18px rgba(32,52,75,.55);
+    transition:none;
+  }
   .node.d1{
     background:var(--surface);
     color:var(--ink);
@@ -939,7 +945,7 @@
   <a class="btn ghost home" id="btnHome" href="index.html">
     <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.6 10 3l6.8 5.6"/><path d="M4.8 9.4V16a1 1 0 0 0 1 1h8.4a1 1 0 0 0 1-1V9.4"/><path d="M8.4 17v-4h3.2v4"/></svg><span>На главную</span>
   </a>
-  <span class="release" id="release">v1.26</span>
+  <span class="release" id="release">v1.27</span>
   <div class="spacer"></div>
   <button class="btn ghost" id="btnTasks" aria-label="Задания"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M7 5.5h9M7 10h9M7 14.5h6"/><circle cx="4" cy="5.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="4" cy="10" r="1.1" fill="currentColor" stroke="none"/><circle cx="4" cy="14.5" r="1.1" fill="currentColor" stroke="none"/></svg><span>Задания</span></button>
   <button class="btn ghost" id="btnLib" aria-label="Мои карты"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="10" height="11" rx="2"/><path d="M6.5 3.5h8a2 2 0 0 1 2 2v9"/></svg><span>Карты</span></button>
@@ -974,6 +980,7 @@
     <div id="zoomBox">
       <button id="viewScheme" class="view-toggle" title="Схема карты: лучи" aria-label="Схема карты"><svg viewBox="0 0 20 20" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="2.2"/><path d="M10 7.8V3.4M12 8.7l3.4-2.4M12.2 10.7l4.2 1.2M10 12.2v4.4M8 11.3l-3.4 2.4M7.8 9.3 3.6 8.1"/></svg></button>
       <button id="viewSkin" class="view-toggle" title="Оформление: цвет" aria-label="Оформление карты"><svg viewBox="0 0 20 20" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.2c3.4 3.6 5 5.9 5 7.8a5 5 0 0 1-10 0c0-1.9 1.6-4.2 5-7.8z"/><path d="M7.6 11.4a2.6 2.6 0 0 0 2.4 2.2"/></svg></button>
+      <button id="mapAuto" title="Разложить карточки автоматически" aria-label="Разложить карточки"><svg viewBox="0 0 20 20" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.6 6.2A6.4 6.4 0 1 0 16.4 12"/><path d="M16.2 2.6v4h-4"/></svg></button>
       <button id="zoomIn" title="Ближе">+</button>
       <button id="zoomFit" title="Вместить" aria-label="Вместить карту">⌂</button>
       <button id="zoomOut" title="Дальше">−</button>
@@ -1340,6 +1347,11 @@ function serialize(){
     const n = state.nodes[id];
     clean.nodes[id] = { id:n.id, parent:n.parent, text:n.text, color:n.color, collapsed:!!n.collapsed };
     if (n.pic) clean.nodes[id].pic = n.pic;
+    // карточку двигали руками — запомним, где она стоит
+    if (typeof n.fx === 'number' && typeof n.fy === 'number'){
+      clean.nodes[id].fx = Math.round(n.fx);
+      clean.nodes[id].fy = Math.round(n.fy);
+    }
   }
   return clean;
 }
@@ -1578,6 +1590,8 @@ function separateNodes(list){
     if (!pairs.length) break;
     pairs.sort((p, q) => (q.ox + q.oy) - (p.ox + p.oy));
     for (const { a, b, ox, oy } of pairs){
+      const fixA = typeof a.fx === 'number', fixB = typeof b.fx === 'number';
+      if (fixA && fixB) continue;                       // обе карточки поставлены руками — не трогаем
       let ux = b._x - a._x, uy = b._y - a._y;
       const len = Math.hypot(ux, uy);
       if (len < 1e-6){ ux = 1; uy = 0; }
@@ -1585,8 +1599,8 @@ function separateNodes(list){
       // насколько нужно разойтись вдоль направления центров
       const t = Math.min(ox / Math.max(Math.abs(ux), 1e-3), oy / Math.max(Math.abs(uy), 1e-3));
       const step = Math.min(t, 240);
-      if (isRoot(a)) { b._x += ux * step; b._y += uy * step; }
-      else if (isRoot(b)){ a._x -= ux * step; a._y -= uy * step; }
+      if (isRoot(a) || fixA) { b._x += ux * step; b._y += uy * step; }
+      else if (isRoot(b) || fixB){ a._x -= ux * step; a._y -= uy * step; }
       else {
         a._x -= ux * step / 2; a._y -= uy * step / 2;
         b._x += ux * step / 2; b._y += uy * step / 2;
@@ -1754,6 +1768,26 @@ function drawRibLinks(visible){
 }
 
 /* ================= layout & render ================= */
+function visibleNodes(){
+  const out = [];
+  (function walk(id){
+    const n = state.nodes[id];
+    if (!n) return;
+    out.push(n);
+    if (!n.collapsed) kids(id).forEach(k => walk(k.id));
+  })(state.root);
+  return out;
+}
+
+// перерисовать только линии: карточку тащат — связи тянутся за ней
+function redrawLinks(){
+  const svg = $('#links');
+  if (!svg) return;
+  svg.innerHTML = '';
+  const vis = visibleNodes();
+  if ((state.style || STYLE_DEFAULT) === 'fish') drawRibLinks(vis); else drawLinks(vis);
+}
+
 function render(){
   const nodesEl = $('#nodes');
   const svg = $('#links');
@@ -1853,6 +1887,11 @@ function render(){
     n._el.style.left = n._x + 'px';
     n._el.style.top  = n._y + 'px';
     n._el.style.visibility = 'visible';
+  });
+
+  // 4.4) карточки, которые двигали руками, стоят там, где их оставили
+  visible.forEach(n => {
+    if (typeof n.fx === 'number' && typeof n.fy === 'number'){ n._x = n.fx; n._y = n.fy; }
   });
 
   // 4.5) развести пересекающиеся карточки: лучи — как раньше, кости — только вдоль лучей
@@ -2916,6 +2955,8 @@ function showHelp(){
         <li>Пальцем по свободному месту — карта едет за рукой</li>
         <li>Два пальца: сведи или разведи — масштаб, веди ими — сдвиг</li>
         <li>Двойной тап по мысли — изменить текст</li>
+        <li>Карточку можно перетащить на другое место — линии подтянутся сами</li>
+        <li>Кнопка со стрелкой-кругом у масштаба — разложить карточки автоматически</li>
         <li>Кнопка с домиком — вернуть карту целиком в экран</li>
         <li>На компьютере: тяни мышкой, колёсико — масштаб, двойной клик — изменить</li>
       </ul>
@@ -2935,6 +2976,7 @@ function showHelpSeen(){ try{ localStorage.setItem('mk-help-seen','1'); }catch(e
 /* ================= events ================= */
 function bind(){
   $('#nodes').addEventListener('click', e => {
+    if (Date.now() - (window.__dragAt || 0) < 300) return;   // это было перетаскивание, а не клик
     const el = e.target.closest('.node');
     if (el){ e.stopPropagation(); select(el.dataset.id); }
   });
@@ -3013,9 +3055,53 @@ function bind(){
     }
   }
 
+  /* ---- карточку можно двигать руками: линии тянутся и сжимаются сами ---- */
+  let nodeDrag = null;
+  const nodesLayer = $('#nodes');
+  nodesLayer.addEventListener('pointerdown', e => {
+    if (e.button && e.button !== 0) return;
+    if (nodeDrag) return;                       // второй палец — это уже щипок, а не перетаскивание
+    const el = e.target.closest('.node');
+    if (!el) return;
+    const n = state.nodes[el.dataset.id];
+    if (!n) return;
+    nodeDrag = { id: n.id, el, sx: e.clientX, sy: e.clientY, x0: n._x, y0: n._y, moved: false };
+    el.classList.add('dragging');
+    try { el.setPointerCapture(e.pointerId); } catch(err){}
+  });
+  nodesLayer.addEventListener('pointermove', e => {
+    if (!nodeDrag || pointers.size > 1) return;
+    const dx = e.clientX - nodeDrag.sx, dy = e.clientY - nodeDrag.sy;
+    if (!nodeDrag.moved && Math.abs(dx) + Math.abs(dy) < 4) return;
+    nodeDrag.moved = true;
+    const n = state.nodes[nodeDrag.id];
+    if (!n) return;
+    n.fx = Math.round(nodeDrag.x0 + dx / zoom);
+    n.fy = Math.round(nodeDrag.y0 + dy / zoom);
+    n._x = n.fx; n._y = n.fy;
+    nodeDrag.el.style.left = n._x + 'px';
+    nodeDrag.el.style.top  = n._y + 'px';
+    redrawLinks();
+    e.preventDefault();
+  });
+  const endNodeDrag = () => {
+    if (!nodeDrag) return;
+    const moved = nodeDrag.moved;
+    nodeDrag.el.classList.remove('dragging');
+    if (moved){
+      window.__dragAt = Date.now();
+      lastTap = null;
+      save();
+      toast('Карточка на новом месте');
+    }
+    nodeDrag = null;
+  };
+  nodesLayer.addEventListener('pointerup', endNodeDrag);
+  nodesLayer.addEventListener('pointercancel', endNodeDrag);
+
   wrap.addEventListener('pointerdown', e => {
     pointers.set(e.pointerId, { x:e.clientX, y:e.clientY });
-    if (pointers.size === 2){ pinchStart(); return; }
+    if (pointers.size === 2){ endNodeDrag(); pinchStart(); return; }
     if (pointers.size > 2) return;
     if (e.target.closest('.node, #toolbar, .chip, #zoomBox')) return;
     dragging = true; dragMoved = false;
@@ -3062,6 +3148,15 @@ function bind(){
     applyTransform();
   }, { passive:false });
 
+  $('#mapAuto').onclick = () => {
+    let had = 0;
+    Object.values(state.nodes).forEach(n => {
+      if (typeof n.fx === 'number'){ had++; delete n.fx; delete n.fy; }
+    });
+    if (!had){ toast('Карточки и так разложены автоматически'); return; }
+    save(); render(); fit();
+    toast('Карточки разложены заново');
+  };
   $('#zoomIn').onclick = () => { zoom = Math.min(2.2, zoom * 1.2); applyTransform(); };
   $('#zoomOut').onclick = () => { zoom = Math.max(0.25, zoom / 1.2); applyTransform(); };
   $('#zoomFit').onclick = fit;
