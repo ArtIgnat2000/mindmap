@@ -10,19 +10,24 @@ const ok = (c, name, extra = '') => {
   if (!c) fails++;
 };
 
-// jsdom не считает размеры — подставляем оценку, чтобы раскладка работала
+// jsdom не считает размеры — подставляем оценку по новой карточке:
+// иконка в строку с текстом, 15.5px, max-width 216
 function sizePatch(w){
   const proto = w.HTMLElement.prototype;
-  const isNode = el => el.classList && el.classList.contains('node');
+  const CH = 8.4, ICON = 24, PAD = 28;
+  const text = el => (el.textContent || '').trim();
+  const hasPic = el => !!(el.querySelector && el.querySelector('.n-pic'));
   Object.defineProperty(proto, 'offsetWidth', { configurable:true, get(){
-    if (!isNode(this)) return 0;
-    const t = (this.textContent || '').trim();
-    return Math.min(190, 30 + Math.min(22, Math.max(8, t.length)) * 7.2);
+    if (!(this.classList && this.classList.contains('node'))) return 0;
+    const maxW = this.classList.contains('root') ? 320 : 216;
+    return Math.min(maxW, PAD + (hasPic(this) ? ICON + 7 : 0) + text(this).length * CH);
   }});
   Object.defineProperty(proto, 'offsetHeight', { configurable:true, get(){
-    if (!isNode(this)) return 0;
-    const t = (this.textContent || '').trim();
-    return 20 + (t.length > 22 ? 2 : 1) * 19 + (this.querySelector && this.querySelector('.n-pic') ? 30 : 0);
+    if (!(this.classList && this.classList.contains('node'))) return 0;
+    const w = this.offsetWidth, icon = hasPic(this) ? ICON : 0;
+    const avail = Math.max(40, w - PAD - (icon ? icon + 7 : 0));
+    const lines = Math.max(1, Math.ceil(text(this).length * CH / avail));
+    return 14 + Math.max(icon, lines * 20.5);
   }});
 }
 
@@ -68,8 +73,11 @@ setTimeout(() => {
   const angs = fb.map(n => (Math.atan2(n.y, n.x) * 180 / Math.PI + 360) % 360).sort((p, q) => p - q);
   const gaps = angs.map((a, i) => ((angs[(i + 1) % angs.length] - a) + 360) % 360);
   const want = 360 / fb.length;
-  ok(gaps.every(g => Math.abs(g - want) < 12), 'ветки расходятся равномерно во все стороны',
+  ok(gaps.every(g => Math.abs(g - want) < want * 0.35), 'ветки расходятся равномерно во все стороны',
      angs.map(a => Math.round(a) + '°').join(' '));
+  const rad = fb.map(n => Math.atan2(n.y, n.x));
+  ok(rad.every(a => rad.some(b => Math.abs(Math.abs(b - a) - Math.PI) < 0.2)),
+     'ветки идут парами — напротив друг друга');
   ok(fb.some(n => n.x < 0) && fb.some(n => n.x > 0) && fb.some(n => n.y < 0) && fb.some(n => n.y > 0),
      'ветки есть во всех четырёх сторонах — ни одна не уходит «только вправо»');
   ok(Math.max(...gaps) < 180, 'между ветками нет пустой половины', Math.round(Math.max(...gaps)) + '°');

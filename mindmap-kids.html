@@ -193,16 +193,16 @@
   .node{
     position:absolute;
     transform:translate(-50%,-50%);
-    padding:9px 13px 9px 12px;
+    padding:7px 12px 7px 11px;
     border-radius:var(--r);
     background:var(--surface);
     color:var(--ink);
     border:1px solid var(--line);
     border-left:4px solid var(--c,var(--gold));
     font-weight:700;
-    font-size:14.5px;
+    font-size:15.5px;
     letter-spacing:-.01em;
-    max-width:190px;
+    max-width:216px;
     text-align:center;
     line-height:1.32;
     cursor:pointer;
@@ -219,18 +219,18 @@
   .node.d1{
     background:var(--surface);
     color:var(--ink);
-    font-size:15.5px;
+    font-size:16.5px;
     font-weight:800;
-    padding:10px 15px 10px 14px;
+    padding:8px 14px 8px 13px;
     border-left-width:5px;
   }
   .n-pic{display:inline-block;width:1.45em;height:1.45em;margin-right:6px;vertical-align:-.36em}
   .node.with-pic .n-pic{
-    display:block;width:30px;height:30px;margin:0 auto 3px;color:var(--c,var(--ink));
+    width:1.55em;height:1.55em;margin:0 7px 0 0;vertical-align:-.4em;color:var(--c,var(--ink));
   }
   .node.with-pic .n-pic svg{stroke-width:1.85}
   .node.with-pic .n-pic .ac{fill:currentColor;stroke:none}
-  .node.root.with-pic .n-pic{width:30px;height:30px;color:var(--surface)}
+  .node.root.with-pic .n-pic{width:1.55em;height:1.55em;margin:0 8px 0 0;vertical-align:-.4em;color:var(--surface)}
   .n-pic svg,.n-pic img{width:100%;height:100%;display:block;object-fit:contain}
   .node.root{
     background:var(--ink);
@@ -939,7 +939,7 @@
   <a class="btn ghost home" id="btnHome" href="index.html">
     <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.6 10 3l6.8 5.6"/><path d="M4.8 9.4V16a1 1 0 0 0 1 1h8.4a1 1 0 0 0 1-1V9.4"/><path d="M8.4 17v-4h3.2v4"/></svg><span>На главную</span>
   </a>
-  <span class="release" id="release">v1.25</span>
+  <span class="release" id="release">v1.26</span>
   <div class="spacer"></div>
   <button class="btn ghost" id="btnTasks" aria-label="Задания"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M7 5.5h9M7 10h9M7 14.5h6"/><circle cx="4" cy="5.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="4" cy="10" r="1.1" fill="currentColor" stroke="none"/><circle cx="4" cy="14.5" r="1.1" fill="currentColor" stroke="none"/></svg><span>Задания</span></button>
   <button class="btn ghost" id="btnLib" aria-label="Мои карты"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="10" height="11" rx="2"/><path d="M6.5 3.5h8a2 2 0 0 1 2 2v9"/></svg><span>Карты</span></button>
@@ -1643,14 +1643,15 @@ function applySkin(){
 // «Кости»: ветки расходятся от центрального узла равномерно во все стороны — каждая
 // занимает свой сектор (360°/число ветвей), карточки висят на коротких «косточках»
 // парами по обе стороны своего ребра.
-const FISH_START = 300;            // где сидит сама ветка
-const FISH_BONE  = 236;            // шаг косточек вдоль ребра
-const FISH_OFF   = 146;            // насколько карточка отстоит от ребра
+const FISH_START = 205;            // где сидит сама ветка
+const FISH_GAP   = 14;             // зазор между карточками
+const FISH_KY    = 0.8;            // сжатие по вертикали: 1 — без сжатия, 0.8 — под широкий экран
 
 function layoutFish(visible){
   const root = state.nodes[state.root];
   if (!root) return;
   root._x = 0; root._y = 0; root._ang = 0; root._rib = null;
+  const placed = [{ x: 0, y: 0, w: root._w, h: root._h }];
   const br = kids(state.root);
   const n = br.length;
   const step = n ? 2 * Math.PI / n : 0;
@@ -1658,50 +1659,46 @@ function layoutFish(visible){
   br.forEach((b, i) => {
     const ang = start + step * i;
     const dx = Math.cos(ang), dy = Math.sin(ang);
-    b._x = dx * FISH_START; b._y = dy * FISH_START;
+    b._x = dx * FISH_START; b._y = dy * FISH_START * FISH_KY;   // по вертикали слегка сжато — под широкий экран
     b._ang = ang; b._rib = b.id;
-    placeBones(b, dx, dy, FISH_START, i, b.id);
+    placed.push({ x: b._x, y: b._y, w: b._w, h: b._h });
+    placeBones(b, dx, dy, FISH_START + b._h / 2 + 20, i, b.id, placed);
   });
   visible.forEach(n2 => { if (n2._x === undefined){ n2._x = 220; n2._y = 0; n2._ang = 0; n2._rib = null; } });
 }
 
-function placeBones(node, dx, dy, dist, seed, ribId){
-  const ch = node.collapsed ? [] : kids(node.id);
-  ch.forEach((c, j) => {
-    const row = Math.floor(j / 2);                 // по две карточки на косточку: слева и справа
-    const t   = dist + FISH_BONE * (row + 1);
-    const off = ((seed + j) % 2 ? 1 : -1) * FISH_OFF;
-    c._x = dx * t - dy * off;
-    c._y = dy * t + dx * off;
-    c._ang = Math.atan2(c._y, c._x);
-    c._rib = ribId;
-    placeBones(c, dx, dy, t + 120, seed + 1, ribId);
-  });
+// Карточки висят на коротких «косточках» с двух сторон ребра. Место ищется жадно:
+// идём вдоль ребра, пока карточка не встанет, не задев уже поставленные, —
+// поэтому пустого места между карточками нет, а карта остаётся компактной.
+function fitBox(placed, x, y, w, h){
+  return !placed.some(p =>
+    Math.abs(p.x - x) < (p.w + w) / 2 + FISH_GAP &&
+    Math.abs(p.y - y) < (p.h + h) / 2 + FISH_GAP);
 }
 
-// мягкая разводка: карточки расходятся только вдоль своего луча — «косточки» не ломаются
-function separateFish(visible){
-  const list = visible.slice();
-  for (let iter = 0; iter < 60; iter++){
-    let moved = false;
-    for (let i = 0; i < list.length; i++){
-      for (let j = i + 1; j < list.length; j++){
-        const a = list[i], b = list[j];
-        const ox = Math.min(a._x + a._w/2, b._x + b._w/2) - Math.max(a._x - a._w/2, b._x - b._w/2) + GAP_NODES;
-        const oy = Math.min(a._y + a._h/2, b._y + b._h/2) - Math.max(a._y - a._h/2, b._y - b._h/2) + GAP_NODES;
-        if (ox <= 0 || oy <= 0) continue;
-        const ra = Math.hypot(a._x, a._y), rb = Math.hypot(b._x, b._y);
-        let far = ra > rb ? a : b;
-        if (far.id === state.root) far = far === a ? b : a;
-        const len = Math.hypot(far._x, far._y) || 1;
-        const step = Math.min(Math.max(ox, oy), 140);
-        far._x += (far._x / len) * step;
-        far._y += (far._y / len) * step;
-        moved = true;
-      }
+function placeBones(node, dx, dy, dist, seed, ribId, placed){
+  const ch = node.collapsed ? [] : kids(node.id);
+  const px = -dy, py = dx;                 // перпендикуляр к ребру
+  let last = dist, slot = seed % 2;
+  const nested = [];
+  ch.forEach(c => {
+    const off = Math.min(150, c._w * 0.5 + 30);
+    const s = slot ? 1 : -1;
+    let t = last, guard = 0;
+    for (;;){
+      const x = dx * t + px * s * off, y = (dy * t + py * s * off) * FISH_KY;
+      if (fitBox(placed, x, y, c._w, c._h)){ c._x = x; c._y = y; last = t; break; }
+      t += 12;
+      if (guard++ > 500){ c._x = x; c._y = y; break; }
     }
-    if (!moved) break;
-  }
+    c._ang = Math.atan2(c._y, c._x);
+    c._rib = ribId;
+    placed.push({ x: c._x, y: c._y, w: c._w, h: c._h });
+    nested.push(c);
+    slot = 1 - slot;
+  });
+  const tEnd = last + 30;
+  nested.forEach(c => placeBones(c, dx, dy, tEnd, seed + 1, ribId, placed));
 }
 
 function ribBranchId(n){
@@ -1859,7 +1856,7 @@ function render(){
   });
 
   // 4.5) развести пересекающиеся карточки: лучи — как раньше, кости — только вдоль лучей
-  if (fish) separateFish(visible); else separateNodes(visible);
+  if (!fish) separateNodes(visible);   // в «костях» карточки расставлены без наложений при раскладке
   visible.forEach(n => {
     n._el.style.left = n._x + 'px';
     n._el.style.top  = n._y + 'px';
