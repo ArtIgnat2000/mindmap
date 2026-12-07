@@ -10,19 +10,24 @@ const ok = (c, name, extra = '') => {
   if (!c) fails++;
 };
 
-// jsdom не считает размеры — подставляем оценку, чтобы раскладка работала
+// jsdom не считает размеры — подставляем оценку по новой карточке:
+// иконка в строку с текстом, 15.5px, max-width 216
 function sizePatch(w){
   const proto = w.HTMLElement.prototype;
-  const isNode = el => el.classList && el.classList.contains('node');
+  const CH = 8.4, ICON = 24, PAD = 28;
+  const text = el => (el.textContent || '').trim();
+  const hasPic = el => !!(el.querySelector && el.querySelector('.n-pic'));
   Object.defineProperty(proto, 'offsetWidth', { configurable:true, get(){
-    if (!isNode(this)) return 0;
-    const t = (this.textContent || '').trim();
-    return Math.min(190, 30 + Math.min(22, Math.max(8, t.length)) * 7.2);
+    if (!(this.classList && this.classList.contains('node'))) return 0;
+    const maxW = this.classList.contains('root') ? 320 : 216;
+    return Math.min(maxW, PAD + (hasPic(this) ? ICON + 7 : 0) + text(this).length * CH);
   }});
   Object.defineProperty(proto, 'offsetHeight', { configurable:true, get(){
-    if (!isNode(this)) return 0;
-    const t = (this.textContent || '').trim();
-    return 20 + (t.length > 22 ? 2 : 1) * 19 + (this.querySelector && this.querySelector('.n-pic') ? 30 : 0);
+    if (!(this.classList && this.classList.contains('node'))) return 0;
+    const w = this.offsetWidth, icon = hasPic(this) ? ICON : 0;
+    const avail = Math.max(40, w - PAD - (icon ? icon + 7 : 0));
+    const lines = Math.max(1, Math.ceil(text(this).length * CH / avail));
+    return 14 + Math.max(icon, lines * 20.5);
   }});
 }
 
@@ -63,9 +68,19 @@ setTimeout(() => {
   ok(schemeBtn.getAttribute('aria-pressed') === 'true', 'кнопка схемы показывает «кости»');
   ok(schemeBtn.classList.contains('alt'), 'кнопка схемы подсвечена');
 
+  // ветки расходятся от центра равномерно во все стороны: у каждой свой сектор
   const fb = pos().filter(n => n.d === window.__mk.state.root);
-  ok(fb.every(n => n.x > 0), 'в «костях» все ветки выходят вправо', fb.map(n => Math.round(n.x)).join(','));
-  ok(fb.some(n => n.y < 0) && fb.some(n => n.y > 0), 'ветки идут и вверх, и вниз');
+  const angs = fb.map(n => (Math.atan2(n.y, n.x) * 180 / Math.PI + 360) % 360).sort((p, q) => p - q);
+  const gaps = angs.map((a, i) => ((angs[(i + 1) % angs.length] - a) + 360) % 360);
+  const want = 360 / fb.length;
+  ok(gaps.every(g => Math.abs(g - want) < want * 0.35), 'ветки расходятся равномерно во все стороны',
+     angs.map(a => Math.round(a) + '°').join(' '));
+  const rad = fb.map(n => Math.atan2(n.y, n.x));
+  ok(rad.every(a => rad.some(b => Math.abs(Math.abs(b - a) - Math.PI) < 0.2)),
+     'ветки идут парами — напротив друг друга');
+  ok(fb.some(n => n.x < 0) && fb.some(n => n.x > 0) && fb.some(n => n.y < 0) && fb.some(n => n.y > 0),
+     'ветки есть во всех четырёх сторонах — ни одна не уходит «только вправо»');
+  ok(Math.max(...gaps) < 180, 'между ветками нет пустой половины', Math.round(Math.max(...gaps)) + '°');
 
   const all = pos();
   const root = all.find(n => !n.d);
@@ -99,6 +114,30 @@ setTimeout(() => {
   const bones2 = doc.querySelectorAll('#links path');
   ok(lines.length === fb.length, 'на каждую ветку — своё ребро', lines.length);
   ok(bones2.length >= 20, 'косточки к пунктам нарисованы', bones2.length);
+
+  // карточки висят по обе стороны своего ребра — как косточки у рыбы
+  const rootId = window.__mk.state.root;
+  const allN = Object.values(window.__mk.state.nodes);
+  const branches = allN.filter(n => n.parent === rootId);
+  const bothSides = branches.every(br => {
+    const len = Math.hypot(br._x, br._y) || 1, dx = br._x / len, dy = br._y / len;
+    const cross = allN.filter(n => n._rib === br.id && n.id !== br.id)
+                       .map(n => dx * n._y - dy * n._x);
+    return cross.some(c => c > 30) && cross.some(c => c < -30);
+  });
+  ok(bothSides, 'у каждой ветки карточки по обе стороны ребра');
+
+  // ребро не торчит далеко за последнюю косточку
+  const maxTail = Math.max(...[...doc.querySelectorAll('#links line')].map(ln => {
+    const x2 = +ln.getAttribute('x2') - 4000, y2 = +ln.getAttribute('y2') - 4000;
+    const len = Math.hypot(x2, y2), dx = x2 / len, dy = y2 / len;
+    const br = ids.find(n => n.parent === rootId &&
+      Math.abs(Math.atan2(n._y, n._x) - Math.atan2(dy, dx)) < 0.2);
+    if (!br) return 0;
+    const proj = Math.max(...ids.filter(n => n._rib === br.id).map(n => n._x * dx + n._y * dy));
+    return len - proj;
+  }));
+  ok(maxTail < 90, 'ребро заканчивается у последней косточки, без длинного хвоста', Math.round(maxTail));
 
   // --- оформление «раскраска» ---
   const skinBtn = doc.getElementById('viewSkin');

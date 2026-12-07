@@ -27,7 +27,7 @@
       <a href="plan.html">План занятий</a>
       <a href="proekt.html" class="is-active">О проекте</a>
     </nav>
-    <span class="release" id="release">v1.24</span>
+    <span class="release" id="release">v1.27</span>
     <a class="header-cta" href="mindmap-kids.html">Открыть</a>
   </div>
 </header>
@@ -42,7 +42,7 @@
     </div>
 
     <article class="article">
-      <nav class="toc" aria-label="На этой странице"><h4>На этой странице</h4><ul><li><a href="#stranitsy-sayta">Страницы сайта</a></li><li><a href="#struktura-faylov">Структура файлов</a></li><li><a href="#kak-zapustit-lokalno">Как запустить локально</a></li><li><a href="#master-assistent">Мастер-ассистент</a></li><li><a href="#vid-karty-shema-i-oformlenie">Вид карты: схема и оформление</a></li><li><a href="#planshet-ipad-i-telefon">Планшет (iPad) и телефон</a></li><li><a href="#dizayn">Дизайн</a></li><li><a href="#publikatsiya">Публикация</a></li><li><a href="#nomer-reliza">Номер релиза</a></li><li><a href="#kak-obnovit-tekstovye-stranitsy">Как обновить текстовые страницы</a></li><li><a href="#dannye-o-mestah">Данные о местах</a></li><li><a href="#perenos-kart-na-drugoy-kompyuter">Перенос карт на другой компьютер</a></li><li><a href="#testy">Тесты</a></li><li><a href="#kak-ustroeno-prilozhenie">Как устроено приложение</a></li><li><a href="#izvestnye-ogranicheniya">Известные ограничения</a></li><li><a href="#idei-na-buduschee">Идеи на будущее</a></li></ul></nav>
+      <nav class="toc" aria-label="На этой странице"><h4>На этой странице</h4><ul><li><a href="#stranitsy-sayta">Страницы сайта</a></li><li><a href="#struktura-faylov">Структура файлов</a></li><li><a href="#kak-zapustit-lokalno">Как запустить локально</a></li><li><a href="#master-assistent">Мастер-ассистент</a></li><li><a href="#vid-karty-shema-i-oformlenie">Вид карты: схема и оформление</a></li><li><a href="#dvigat-kartochki-rukami">Двигать карточки руками</a></li><li><a href="#planshet-ipad-i-telefon">Планшет (iPad) и телефон</a></li><li><a href="#dizayn">Дизайн</a></li><li><a href="#publikatsiya">Публикация</a></li><li><a href="#nomer-reliza">Номер релиза</a></li><li><a href="#kak-obnovit-tekstovye-stranitsy">Как обновить текстовые страницы</a></li><li><a href="#dannye-o-mestah">Данные о местах</a></li><li><a href="#perenos-kart-na-drugoy-kompyuter">Перенос карт на другой компьютер</a></li><li><a href="#testy">Тесты</a></li><li><a href="#kak-ustroeno-prilozhenie">Как устроено приложение</a></li><li><a href="#izvestnye-ogranicheniya">Известные ограничения</a></li><li><a href="#idei-na-buduschee">Идеи на будущее</a></li></ul></nav>
       <p>Учебный сайт для детей 8–10 лет: ребёнок учится составлять <strong>ментальные карты</strong> на материале
 проекта <a href="https://github.com/ArtIgnat2000/AttractionsNN">AttractionsNN</a> — 27 достопримечательностей
 Нижнего Новгорода, собранных в 6 маршрутов.</p>
@@ -203,7 +203,7 @@ mentalkarty-perenos.zip         исходный архив, с которого
 <tr>
 <td>Схема (иконка лучей / костей)</td>
 <td>как расположены ветки</td>
-<td><strong>Лучи</strong> — привычная радиальная карта; <strong>Кости</strong> — как диаграмма Исикавы: из центра выходят прямые рёбра, карточки висят на коротких косточках по обе стороны своего ребра</td>
+<td><strong>Лучи</strong> — привычная радиальная карта; <strong>Кости</strong> — как диаграмма Исикавы: из центра выходят прямые рёбра-ветки, карточки висят на коротких косточках по обе стороны своего ребра, а сами ветки расходятся <strong>равномерно во все стороны</strong> — каждая в своём секторе (у четырёх веток это диагонали: ↖ ↗ ↙ ↘)</td>
 </tr>
 <tr>
 <td>Оформление (капля / карандаш)</td>
@@ -212,8 +212,18 @@ mentalkarty-perenos.zip         исходный архив, с которого
 </tr>
 </tbody>
 </table>
+<p>Карточка на карте — <strong>значок и название в одну строку</strong>, 15.5 px: карточка вдвое ниже, чем со
+значком-плашкой сверху, а высота карты прямо задаёт масштаб автоподбора. В схеме «кости» карточки
+ставятся вплотную (ищется первое свободное место вдоль ребра), поэтому вся карта — примерно
+1180 × 930 px: на ноутбуке текст читается без увеличения.</p>
 <p>Один тап — переключение, всплывает подсказка («Схема: кости», «Оформление: раскраска»),
 выбор сохраняется в карте и в браузере. Старые карты открываются в «лучах» и в цвете.</p>
+<h2 id="dvigat-kartochki-rukami">Двигать карточки руками</h2>
+<p>Любую карточку можно перетащить мышкой или пальцем — она останется на новом месте,
+а линии (лучи, рёбра и косточки) подтянутся к ней сами: тянутся и сжимаются автоматически.
+Позиция сохраняется в карте и в браузере, поэтому переживает перезагрузку.</p>
+<p>Если раскладка «расползлась», кнопка со стрелкой-кругом у масштаба возвращает
+автоматическую раскладку и подгоняет карту в экран.</p>
 <h2 id="planshet-ipad-i-telefon">Планшет (iPad) и телефон</h2>
 <p>Приложение и сайт рассчитаны на работу пальцем, без мыши:</p>
 <table>
