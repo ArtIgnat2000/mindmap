@@ -25,6 +25,7 @@ PAGES = [
     "mindmap-kids.html",
     "print-12-spisok.html",
     "print-12-znachki.html",
+    "print-raskraski.html",
 ]
 PATTERN = re.compile(r'(<span class="release"[^>]*>)([^<]*)(</span>)')
 

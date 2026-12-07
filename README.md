@@ -18,6 +18,7 @@
 | `proekt.html` | Эта страница: устройство проекта, данные, тесты |
 | `print-12-spisok.html` | Печатная форма A4: список 12 главных мест крупным шрифтом |
 | `print-12-znachki.html` | Печатная форма A4: 12 рисунков мест (как в приложении) с подписями |
+| `print-raskraski.html` | **Раскраски** A4, 3 листа: 27 контурных рисунков с подписями — раскрасить, вырезать, наклеить на карту |
 
 ## Структура файлов
 
@@ -50,7 +51,7 @@ tests/touch_gestures.js         жесты на планшете без брау
 tests/guide_wizard.js           мастер-ассистент: шаги, ветки, карточки, счётчики (jsdom)
 tests/map_pictures.js           рисунки в узлах карты: новые узлы и старые карты (jsdom)
 tools/make_icons.py             иконки приложения для iPad: apple-touch-icon и PNG 192/512
-tools/build_print.py            собирает две печатные формы A4: данные из nn-data.js, рисунки — из приложения
+tools/build_print.py            собирает три печатные формы A4: данные из nn-data.js, рисунки — из приложения
 
 tools/build_pages.py            собирает plan.html и proekt.html из markdown
 tools/build_places.py           собирает mesta.html из data/nn-data.js

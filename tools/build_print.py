@@ -5,6 +5,7 @@
 
 1. print-12-spisok.html  — крупный список, хорошо видимые строки, галочки.
 2. print-12-znachki.html — 12 рисунков мест (те же, что в карточках и в мастере) + подписи.
+3. print-raskraski.html — 27 контурных рисунков-раскрасок: печатать и наклеивать на карту.
 
 Данные берутся из data/nn-data.js (места с key: true), рисунки — из набора ART
 в mindmap-kids.html: один источник правды, печать и приложение не расходятся.
@@ -165,6 +166,75 @@ MARKS_CSS = """
 """
 
 
+COLORING_CSS = """
+  .cut{
+    flex:1;margin:6mm 0 0;display:grid;grid-template-columns:repeat(3,1fr);
+    gap:5mm 6mm;align-content:start;
+  }
+  .tile{
+    border:1.1pt dashed rgba(32,52,75,.65);border-radius:3mm;
+    padding:3.5mm 3mm 3mm;display:flex;flex-direction:column;align-items:center;gap:2mm;
+    break-inside:avoid;
+  }
+  .tile svg{width:46mm;height:46mm;display:block;stroke-width:1.9}
+  .tile .cap{
+    font-family:var(--display);font-weight:700;font-size:9pt;line-height:1.12;
+    text-align:center;letter-spacing:-.02em;max-width:50mm;
+  }
+  .tile .num{font:700 7.5pt var(--mono);letter-spacing:.08em;color:var(--muted)}
+  .hint{margin:4mm 0 0;font:600 9.5pt/1.4 var(--font);color:var(--muted)}
+"""
+
+# раскраска = тот же рисунок без заливок: только контур, чтобы раскрашивать карандашом
+FILL_TINT = ' fill="currentColor" fill-opacity=".14"'
+NO_STROKE = ' stroke="none"'
+ACCENT = 'class="ac"'
+
+
+def outline_svg(svg: str) -> str:
+    """Убирает заливки и мягкую подложку — остаётся контур для раскрашивания."""
+    out = svg.strip().replace(ACCENT, "").replace(FILL_TINT, "").replace(NO_STROKE, "")
+    return out.replace("currentColor", "#2f2f2f")
+
+
+def pack(items: list[dict], size: int) -> list[list[dict]]:
+    return [items[i:i + size] for i in range(0, len(items), size)]
+
+
+def build_coloring(items: list[dict]) -> str:
+    art = sight_art()
+    per_page = 9
+    total = len(items)
+    pages = []
+    for page_no, chunk in enumerate(pack(list(enumerate(items, 1)), per_page), 1):
+        cells = []
+        for i, s in chunk:
+            cells.append(f"""    <div class="tile">
+      <span class="num">{i:02d} / {total}</span>
+      {outline_svg(art[s["image"]])}
+      <span class="cap">{html.escape(s["name"])}</span>
+    </div>""")
+        pages.append(f"""<div class="page">
+  <header>
+    <p class="eyebrow">Карта мыслей · Нижний Новгород · лист {page_no}</p>
+    <h1>Раскраски: {total} мест</h1>
+    <p class="lead">Раскрась карандашами, вырежь по пунктиру и наклей на свою карту —
+      рядом с подписью места.</p>
+  </header>
+
+  <div class="cut">
+{chr(10).join(cells)}
+  </div>
+
+  <footer class="foot">
+    <span>Проект AttractionsNN · НААШ 186</span>
+    <span>Карта мыслей · релиз <span class="release">{release.current()}</span></span>
+  </footer>
+</div>""")
+    body = "\n\n".join(pages)
+    return page(f"Печать: раскраски — {total} мест", COLORING_CSS, body)
+
+
 def sights() -> list[dict]:
     raw = DATA.read_text(encoding="utf-8")
     data = json.loads(raw[raw.index("{"): raw.rindex("}") + 1])
@@ -261,11 +331,20 @@ def build_marks(items: list[dict]) -> str:
     return page(f"Печать: {len(items)} главных мест — рисунки", MARKS_CSS, body)
 
 
+def all_sights() -> list[dict]:
+    raw = DATA.read_text(encoding="utf-8")
+    data = json.loads(raw[raw.index("{"): raw.rindex("}") + 1])
+    return data["sights"]
+
+
 def main() -> None:
     items = sights()
     (ROOT / "print-12-spisok.html").write_text(build_list(items), encoding="utf-8")
     (ROOT / "print-12-znachki.html").write_text(build_marks(items), encoding="utf-8")
-    print(f"print-12-spisok.html и print-12-znachki.html — по {len(items)} мест")
+    coloring = all_sights()
+    (ROOT / "print-raskraski.html").write_text(build_coloring(coloring), encoding="utf-8")
+    print(f"print-12-spisok.html и print-12-znachki.html — по {len(items)} мест; "
+          f"print-raskraski.html — {len(coloring)} раскрасок")
 
 
 if __name__ == "__main__":
