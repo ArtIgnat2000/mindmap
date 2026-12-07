@@ -939,7 +939,7 @@
   <a class="btn ghost home" id="btnHome" href="index.html">
     <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.6 10 3l6.8 5.6"/><path d="M4.8 9.4V16a1 1 0 0 0 1 1h8.4a1 1 0 0 0 1-1V9.4"/><path d="M8.4 17v-4h3.2v4"/></svg><span>На главную</span>
   </a>
-  <span class="release" id="release">v1.24</span>
+  <span class="release" id="release">v1.25</span>
   <div class="spacer"></div>
   <button class="btn ghost" id="btnTasks" aria-label="Задания"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M7 5.5h9M7 10h9M7 14.5h6"/><circle cx="4" cy="5.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="4" cy="10" r="1.1" fill="currentColor" stroke="none"/><circle cx="4" cy="14.5" r="1.1" fill="currentColor" stroke="none"/></svg><span>Задания</span></button>
   <button class="btn ghost" id="btnLib" aria-label="Мои карты"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="10" height="11" rx="2"/><path d="M6.5 3.5h8a2 2 0 0 1 2 2v9"/></svg><span>Карты</span></button>
@@ -1640,35 +1640,36 @@ function applySkin(){
   document.body.classList.toggle('ink', (state && state.skin) === 'ink');
 }
 
-// «Рыбья кость» (как диаграмма Исикавы): из центрального узла выходят рёбра-ветки,
-// карточки висят на коротких «косточках» по обе стороны ребра.
-const FISH_ANG = [20, 45, 70];     // градусы от горизонтали: 1-я, 2-я, 3-я ветка на сторону
-const FISH_START = 310;            // где сидит сама ветка
-const FISH_BONE  = 250;            // шаг косточек вдоль ребра
-const FISH_OFF   = 152;            // насколько карточка отстоит от ребра
+// «Кости»: ветки расходятся от центрального узла равномерно во все стороны — каждая
+// занимает свой сектор (360°/число ветвей), карточки висят на коротких «косточках»
+// парами по обе стороны своего ребра.
+const FISH_START = 300;            // где сидит сама ветка
+const FISH_BONE  = 236;            // шаг косточек вдоль ребра
+const FISH_OFF   = 146;            // насколько карточка отстоит от ребра
 
 function layoutFish(visible){
   const root = state.nodes[state.root];
   if (!root) return;
   root._x = 0; root._y = 0; root._ang = 0; root._rib = null;
-  const seen = { u:0, d:0 };
-  kids(state.root).forEach((b, i) => {
-    const up = (i % 2 === 0);
-    const m  = up ? seen.u++ : seen.d++;
-    const deg = FISH_ANG[Math.min(m, FISH_ANG.length - 1)] + Math.max(0, m - 2) * 16;
-    const ang = (up ? -1 : 1) * deg * Math.PI / 180;
+  const br = kids(state.root);
+  const n = br.length;
+  const step = n ? 2 * Math.PI / n : 0;
+  const start = -Math.PI / 2 + step / 2;   // равные сектора; ни одна ветка не висит «столбиком» вверх
+  br.forEach((b, i) => {
+    const ang = start + step * i;
     const dx = Math.cos(ang), dy = Math.sin(ang);
-    const dist = FISH_START + m * 34;
-    b._x = dx * dist; b._y = dy * dist; b._ang = ang; b._rib = b.id;
-    placeBones(b, dx, dy, dist, m, b.id);
+    b._x = dx * FISH_START; b._y = dy * FISH_START;
+    b._ang = ang; b._rib = b.id;
+    placeBones(b, dx, dy, FISH_START, i, b.id);
   });
-  visible.forEach(n => { if (n._x === undefined){ n._x = 220; n._y = 0; n._ang = 0; n._rib = null; } });
+  visible.forEach(n2 => { if (n2._x === undefined){ n2._x = 220; n2._y = 0; n2._ang = 0; n2._rib = null; } });
 }
 
 function placeBones(node, dx, dy, dist, seed, ribId){
   const ch = node.collapsed ? [] : kids(node.id);
   ch.forEach((c, j) => {
-    const t   = dist + FISH_BONE * (j + 1);
+    const row = Math.floor(j / 2);                 // по две карточки на косточку: слева и справа
+    const t   = dist + FISH_BONE * (row + 1);
     const off = ((seed + j) % 2 ? 1 : -1) * FISH_OFF;
     c._x = dx * t - dy * off;
     c._y = dy * t + dx * off;
@@ -1719,7 +1720,10 @@ function drawRibLinks(visible){
   });
   visible.forEach(n => {
     const bid = n.id === state.root ? null : ribBranchId(n);
-    if (bid && ribs[bid]) ribs[bid].end = Math.max(ribs[bid].end, Math.hypot(n._x, n._y) + 110);
+    if (!bid || !ribs[bid]) return;
+    const r = ribs[bid];
+    // конец ребра — по проекции карточки на его направление, иначе ребро вылезает «хвостом»
+    r.end = Math.max(r.end, n._x * r.dx + n._y * r.dy - 40);
   });
   // рёбра
   Object.keys(ribs).forEach(bid => {
