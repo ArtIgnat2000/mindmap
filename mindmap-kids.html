@@ -629,29 +629,22 @@
     margin-top:9px;border:1px solid var(--line);border-radius:var(--r);
     background:var(--paper);overflow:hidden;
   }
-  .hv-scene{display:block;width:100%;height:auto}
-  .hv-el{
-    opacity:0;transform:scale(.9);
-    transform-box:fill-box;transform-origin:center;
-    transition:opacity .32s var(--ease),transform .32s var(--ease);
-  }
-  .hv-el.show{opacity:1;transform:scale(1)}
+  .hv-video{display:block;width:100%;height:auto;background:var(--paper)}
+  .hv-fallback{margin:0;padding:14px;font-size:13.5px;line-height:1.5;color:var(--muted)}
   .hv-bar{
     display:flex;align-items:center;gap:10px;
-    padding:7px 10px;border-top:1px solid var(--line);background:var(--surface);
+    padding:8px 10px;border-top:1px solid var(--line);background:var(--surface);
   }
   .hv-btn{
-    flex:none;width:32px;height:32px;padding:0;
+    flex:none;width:34px;height:34px;padding:0;
     border-radius:50%;border:1px solid var(--line-2);
     background:var(--surface);color:var(--ink);cursor:pointer;
     display:flex;align-items:center;justify-content:center;
   }
   .hv-btn:hover{background:var(--gold-soft);color:var(--gold-ink);border-color:var(--gold)}
   .hv-btn svg{width:14px;height:14px}
-  .hv-cap{font-size:12.5px;line-height:1.35;color:var(--ink-2)}
-  @media (prefers-reduced-motion:reduce){
-    .hv-el{transition:none}
-  }
+  .hv-track{flex:1;height:6px;border-radius:999px;background:var(--panel);overflow:hidden;cursor:pointer}
+  .hv-fill{height:100%;width:0;background:var(--gold);border-radius:999px;transition:width .12s linear}
 
   /* ---------- toast & confetti ---------- */
   #toast{
@@ -2944,7 +2937,12 @@ function confirmModal(msg, okTextStr, danger, onOk){
     msg, okText: okTextStr || 'Да', cancelText:'Отмена', danger, onOk: () => { onOk(); }
   });
 }
-function hideModal(){ $('#modal').hidden = true; modalOnOk = null; }
+function hideModal(){
+  const v = document.getElementById('hvVideo');
+  if (v) v.pause();
+  $('#modal').hidden = true;
+  modalOnOk = null;
+}
 
 /* ================= toast / confetti ================= */
 let toastTimer = null;
@@ -3065,42 +3063,15 @@ function showHelp(){
           <span>Показать, как строится карта</span>
         </button>
         <div class="help-video-box" id="hvBox" hidden>
-          <svg class="hv-scene" viewBox="0 0 340 190" role="img" aria-label="Ролик: в центре появляется главная мысль, от неё растут ветки, от веток — новые идеи">
-            <!-- 1. центр -->
-            <g class="hv-el" data-step="1">
-              <rect x="128" y="79" width="84" height="32" rx="16" fill="#20344b"/>
-              <text x="170" y="99" text-anchor="middle" font-size="10" font-weight="700" fill="#f8f5ed">Мой город</text>
-            </g>
-            <!-- 2. ветки -->
-            <g class="hv-el" data-step="2">
-              <g stroke="#c4beb0" stroke-width="1.8" stroke-linecap="round">
-                <path d="M128 86 90 56M212 86 250 56M128 96 90 134M212 96 250 134"/>
-              </g>
-              <rect x="26" y="40" width="64" height="24" rx="12" fill="#fffefa" stroke="#ef4444" stroke-width="2"/>
-              <text x="58" y="56" text-anchor="middle" font-size="9" font-weight="700" fill="#33495f">История</text>
-              <rect x="250" y="40" width="64" height="24" rx="12" fill="#fffefa" stroke="#3b82f6" stroke-width="2"/>
-              <text x="282" y="56" text-anchor="middle" font-size="9" font-weight="700" fill="#33495f">Ремёсла</text>
-              <rect x="26" y="126" width="64" height="24" rx="12" fill="#fffefa" stroke="#10b981" stroke-width="2"/>
-              <text x="58" y="142" text-anchor="middle" font-size="9" font-weight="700" fill="#33495f">Парки</text>
-              <rect x="250" y="126" width="64" height="24" rx="12" fill="#fffefa" stroke="#a855f7" stroke-width="2"/>
-              <text x="282" y="142" text-anchor="middle" font-size="9" font-weight="700" fill="#33495f">Люди</text>
-            </g>
-            <!-- 3. подветки -->
-            <g class="hv-el" data-step="3">
-              <g stroke="#d8d3c6" stroke-width="1.5" stroke-linecap="round">
-                <path d="M48 40 44 32M82 40 86 32M258 40 254 32M292 40 296 32M48 150 44 158M82 150 86 158M258 150 254 158M292 150 296 158"/>
-              </g>
-              <circle cx="44" cy="26" r="5" fill="#ef4444"/><circle cx="86" cy="26" r="5" fill="#ef4444"/>
-              <circle cx="254" cy="26" r="5" fill="#3b82f6"/><circle cx="296" cy="26" r="5" fill="#3b82f6"/>
-              <circle cx="44" cy="164" r="5" fill="#10b981"/><circle cx="86" cy="164" r="5" fill="#10b981"/>
-              <circle cx="254" cy="164" r="5" fill="#a855f7"/><circle cx="296" cy="164" r="5" fill="#a855f7"/>
-            </g>
-          </svg>
+          <video class="hv-video" id="hvVideo" playsinline preload="metadata" poster="assets/help/kak-stroitsya-karta.png">
+            <source src="assets/help/kak-stroitsya-karta.mp4" type="video/mp4">
+            <p class="hv-fallback">Видео не загрузилось — приложение всё равно работает, карточки ниже.</p>
+          </video>
           <div class="hv-bar">
             <button class="hv-btn" id="hvPlay" aria-label="Пустить ролик">
               <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M7 4.5v11l9-5.5z"/></svg>
             </button>
-            <span class="hv-cap" id="hvCap">Главная мысль — в центре</span>
+            <div class="hv-track" id="hvTrack" role="presentation"><div class="hv-fill" id="hvFill"></div></div>
           </div>
         </div>
       </div>
@@ -3137,70 +3108,64 @@ function showHelp(){
 }
 function showHelpSeen(){ try{ localStorage.setItem('mk-help-seen','1'); }catch(e){} }
 
-/* ролик «как строится карта» в справке: центр → ветки → подветки */
+/* ролик «как строится карта» в справке: своя панель, без нативных controls,
+   чтобы подписи в кадре не перекрывались */
 function initHelpVideo(){
   const box = document.getElementById('hvBox');
   const toggle = document.getElementById('hvToggle');
+  const video = document.getElementById('hvVideo');
   const btn = document.getElementById('hvPlay');
-  const cap = document.getElementById('hvCap');
-  if (!box || !toggle || !btn || !cap) return;
+  const fill = document.getElementById('hvFill');
+  const track = document.getElementById('hvTrack');
+  if (!box || !toggle || !video || !btn) return;
 
   const ICON_PLAY = '<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M7 4.5v11l9-5.5z"/></svg>';
   const ICON_PAUSE = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 4.5v11M13 4.5v11"/></svg>';
   const ICON_REPLAY = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.6 6.2A6.4 6.4 0 1 0 16.4 12"/><path d="M16.2 2.6v4h-4"/></svg>';
-  const CAPS = ['Главная мысль — в центре', 'От неё растут ветки', 'Из веток — новые идеи', 'Готово: карта собрана'];
-  const reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-
-  let step = 0, timer = null, playing = false;
 
   function render(){
-    box.querySelectorAll('.hv-el').forEach(el => {
-      el.classList.toggle('show', Number(el.dataset.step) <= step);
-    });
-    cap.textContent = CAPS[Math.min(step, CAPS.length - 1)];
-    const done = step >= 3;
-    btn.innerHTML = playing ? ICON_PAUSE : (done ? ICON_REPLAY : ICON_PLAY);
-    btn.setAttribute('aria-label', playing ? 'Пауза' : (done ? 'Ещё раз' : 'Пустить ролик'));
-  }
-  function stop(){ playing = false; clearTimeout(timer); timer = null; }
-  function tick(){
-    if (!box.isConnected){ stop(); return; }   // справку закрыли и открыли заново
-    if (step >= 3){ stop(); render(); return; }
-    step++;
-    render();
-    timer = setTimeout(tick, 1000);
+    const ended = video.ended;
+    btn.innerHTML = video.paused ? (ended ? ICON_REPLAY : ICON_PLAY) : ICON_PAUSE;
+    btn.setAttribute('aria-label', video.paused ? (ended ? 'Ещё раз' : 'Пустить ролик') : 'Пауза');
   }
   function play(){
-    clearTimeout(timer);
-    if (step >= 3) step = 0;
-    playing = true;
-    step = Math.max(step, 1);
-    render();
-    timer = setTimeout(tick, 1000);
+    if (video.ended){ try{ video.currentTime = 0; }catch(e){} }
+    const p = video.play();
+    if (p && p.catch) p.catch(() => {});
   }
 
-  btn.onclick = () => {
-    if (playing){ stop(); render(); } else { play(); }
-  };
+  btn.onclick = () => { video.paused ? play() : video.pause(); };
+  video.addEventListener('play', render);
+  video.addEventListener('pause', render);
+  video.addEventListener('ended', render);
+  video.addEventListener('timeupdate', () => {
+    if (!video.duration) return;
+    fill.style.width = (video.currentTime / video.duration * 100).toFixed(1) + '%';
+  });
+  if (track){
+    track.onclick = e => {
+      const r = track.getBoundingClientRect();
+      const k = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+      try{ video.currentTime = k * (video.duration || 0); }catch(err){}
+    };
+  }
 
   toggle.onclick = () => {
     if (box.hasAttribute('hidden')){
       box.removeAttribute('hidden');
       toggle.setAttribute('aria-expanded', 'true');
       toggle.querySelector('span').textContent = 'Скрыть ролик';
-      box.scrollIntoView({ block:'nearest', behavior: reduce ? 'auto' : 'smooth' });
-      // каждый раз раскрываем — ролик начинается сначала
-      if (reduce){ step = 3; render(); }
-      else { step = 0; play(); }
+      box.scrollIntoView({ block:'nearest', behavior:'smooth' });
+      try{ video.currentTime = 0; }catch(e){}
+      play();                       // звуковой дорожки нет — браузер пустит сам
     } else {
       box.setAttribute('hidden', '');
       toggle.setAttribute('aria-expanded', 'false');
       toggle.querySelector('span').textContent = 'Показать, как строится карта';
-      stop();
+      video.pause();
     }
   };
 
-  if (reduce) step = 3;
   render();
 }
 
