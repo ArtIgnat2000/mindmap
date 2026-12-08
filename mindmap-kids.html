@@ -612,6 +612,40 @@
   .help-note{font-size:13px;line-height:1.45;color:var(--muted);margin:7px 0 0}
   body.ink .help-pic{filter:grayscale(1)}
 
+  /* ---------- help: ролик «как строится карта» ---------- */
+  .help-video{margin:12px 0 2px}
+  .help-video-toggle{
+    display:inline-flex;align-items:center;gap:8px;
+    border:1px solid var(--line-2);border-radius:var(--pill);
+    background:var(--paper);color:var(--ink);
+    padding:8px 14px;min-height:38px;
+    font-family:inherit;font-size:13.5px;font-weight:600;
+    cursor:pointer;
+    transition:background .16s var(--ease),color .16s var(--ease),border-color .16s var(--ease);
+  }
+  .help-video-toggle svg{width:16px;height:16px;flex:none;color:var(--gold-ink)}
+  .help-video-toggle:hover{background:var(--gold-soft);color:var(--gold-ink);border-color:var(--gold)}
+  .help-video-box{
+    margin-top:9px;border:1px solid var(--line);border-radius:var(--r);
+    background:var(--paper);overflow:hidden;
+  }
+  .hv-video{display:block;width:100%;height:auto;background:var(--paper)}
+  .hv-fallback{margin:0;padding:14px;font-size:13.5px;line-height:1.5;color:var(--muted)}
+  .hv-bar{
+    display:flex;align-items:center;gap:10px;
+    padding:8px 10px;border-top:1px solid var(--line);background:var(--surface);
+  }
+  .hv-btn{
+    flex:none;width:34px;height:34px;padding:0;
+    border-radius:50%;border:1px solid var(--line-2);
+    background:var(--surface);color:var(--ink);cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .hv-btn:hover{background:var(--gold-soft);color:var(--gold-ink);border-color:var(--gold)}
+  .hv-btn svg{width:14px;height:14px}
+  .hv-track{flex:1;height:6px;border-radius:999px;background:var(--panel);overflow:hidden;cursor:pointer}
+  .hv-fill{height:100%;width:0;background:var(--gold);border-radius:999px;transition:width .12s linear}
+
   /* ---------- toast & confetti ---------- */
   #toast{
     position:absolute;
@@ -780,6 +814,12 @@
   #wrap.cards-open #countChip{right:368px}
   #zoomBox,#countChip{transition:right .26s var(--ease)}
 
+  /* кнопка «Сохранить» раньше остальных становится иконкой:
+     иначе между 1200 и 1280 px не влезает подпись бренда */
+  @media (max-width:1280px){
+    #btnSave span{display:none}
+    #btnSave{padding-left:12px;padding-right:12px}
+  }
   @media (max-width:1040px){
     header .home span{display:none}
     header .home{padding:9px 11px}
@@ -797,13 +837,24 @@
     header h1{font-size:14.5px}
     .btn{padding:9px 12px}
   }
-  @media (max-width:600px){
+  /* на планшете и уже места в шапке мало: номер релиза прячем раньше */
+  @media (max-width:800px){
     header .release{display:none}
   }
-  @media (max-width:480px){
+  @media (max-width:640px){
+    /* на узком экране «На главную» дублирует логотип-ссылку —
+       прячем, чтобы название в шапке не обрезалось */
+    header .home{display:none}
+  }
+  @media (max-width:540px){
     header .btn span{display:none}
     header .btn{padding:9px 10px}
     header h1{font-size:12.5px}
+  }
+  /* самый узкий телефон: чуть плотнее кнопки, чтобы название не резалось */
+  @media (max-width:380px){
+    header{gap:6px}
+    header .btn{padding:9px 8px}
   }
   /* ---------- мастер-ассистент ---------- */
   #guidePanel{
@@ -932,8 +983,8 @@
      чтобы всё влезало в 768 px и не сжималось */
   @media (max-width:1000px){
     header{gap:6px}
-    #btnHelp span,#btnPrint span,#btnGuide span{display:none}
-    #btnHelp,#btnPrint,#btnGuide{padding-left:12px;padding-right:12px}
+    #btnHelp span,#btnPrint span,#btnGuide span,#btnSave span{display:none}
+    #btnHelp,#btnPrint,#btnGuide,#btnSave{padding-left:12px;padding-right:12px}
     header .brand>div{min-width:0}
     header h1{overflow:hidden;text-overflow:ellipsis;max-width:34vw}
   }
@@ -969,10 +1020,11 @@
   <a class="btn ghost home" id="btnHome" href="index.html">
     <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.6 10 3l6.8 5.6"/><path d="M4.8 9.4V16a1 1 0 0 0 1 1h8.4a1 1 0 0 0 1-1V9.4"/><path d="M8.4 17v-4h3.2v4"/></svg><span>На главную</span>
   </a>
-  <span class="release" id="release">v1.28</span>
+  <span class="release" id="release">v1.29</span>
   <div class="spacer"></div>
   <button class="btn ghost" id="btnTasks" aria-label="Задания"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M7 5.5h9M7 10h9M7 14.5h6"/><circle cx="4" cy="5.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="4" cy="10" r="1.1" fill="currentColor" stroke="none"/><circle cx="4" cy="14.5" r="1.1" fill="currentColor" stroke="none"/></svg><span>Задания</span></button>
   <button class="btn ghost" id="btnLib" aria-label="Мои карты"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="10" height="11" rx="2"/><path d="M6.5 3.5h8a2 2 0 0 1 2 2v9"/></svg><span>Карты</span></button>
+  <button class="btn ghost" id="btnSave" title="Сохранить карту" aria-label="Сохранить карту"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3.5h8.5L16.5 7.5V16a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 16V5A1.5 1.5 0 0 1 5 3.5z"/><path d="M6.5 3.5v4h6v-4M6.8 17.5v-5h6.4v5"/></svg><span>Сохранить</span></button>
   <button class="btn ghost" id="btnGuide" aria-label="Мастер: собрать карту по шагам"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.2"/><path d="M13.4 6.6 11.5 11.5 6.6 13.4l1.9-4.9z"/></svg><span>Мастер</span></button>
   <button class="btn ghost" id="btnHelp" aria-label="Как строить карту"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.2"/><path d="M8 8.2a2 2 0 1 1 2.9 1.8c-.6.3-.9.8-.9 1.5"/><circle cx="10" cy="14.2" r=".9" fill="currentColor" stroke="none"/></svg><span>Как строить</span></button>
   <button class="btn ghost" id="btnPrint" title="Печать" aria-label="Печать"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7V3.5h8V7"/><rect x="3" y="7" width="14" height="6.5" rx="1.6"/><path d="M6 11h8v5.5H6z"/></svg><span>Печать</span></button>
@@ -2885,7 +2937,12 @@ function confirmModal(msg, okTextStr, danger, onOk){
     msg, okText: okTextStr || 'Да', cancelText:'Отмена', danger, onOk: () => { onOk(); }
   });
 }
-function hideModal(){ $('#modal').hidden = true; modalOnOk = null; }
+function hideModal(){
+  const v = document.getElementById('hvVideo');
+  if (v) v.pause();
+  $('#modal').hidden = true;
+  modalOnOk = null;
+}
 
 /* ================= toast / confetti ================= */
 let toastTimer = null;
@@ -3000,6 +3057,24 @@ function showHelp(){
           <p><b>Из ветки растут новые.</b></p>
         </div>
       </div>
+      <div class="help-video">
+        <button class="help-video-toggle" id="hvToggle" aria-expanded="false" aria-controls="hvBox">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.2"/><path d="M8.2 7.2v5.6l4.6-2.8z" fill="currentColor" stroke="none"/></svg>
+          <span>Показать, как строится карта</span>
+        </button>
+        <div class="help-video-box" id="hvBox" hidden>
+          <video class="hv-video" id="hvVideo" playsinline preload="metadata" poster="assets/help/kak-stroitsya-karta.png">
+            <source src="assets/help/kak-stroitsya-karta.mp4" type="video/mp4">
+            <p class="hv-fallback">Видео не загрузилось — приложение всё равно работает, карточки ниже.</p>
+          </video>
+          <div class="hv-bar">
+            <button class="hv-btn" id="hvPlay" aria-label="Пустить ролик">
+              <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M7 4.5v11l9-5.5z"/></svg>
+            </button>
+            <div class="hv-track" id="hvTrack" role="presentation"><div class="hv-fill" id="hvFill"></div></div>
+          </div>
+        </div>
+      </div>
       <h3>Три правила</h3>
       <ul class="help-rules">
         <li>Одна мысль — одна фраза</li>
@@ -3026,11 +3101,73 @@ function showHelp(){
           Карточку можно перетащить — линии подтянутся сами
         </li>
       </ul>
-      <p class="help-note">Карта сохраняется сама. «Карты» — сохранить, «Все карты файлом» — перенести на другой компьютер.</p>`,
+      <p class="help-note">Карта сохраняется сама. «Сохранить» — с именем, «Карты» — открыть. «Все карты файлом» — перенести на другой компьютер.</p>`,
     onOk(){ showHelpSeen(); return true; }
   });
+  initHelpVideo();
 }
 function showHelpSeen(){ try{ localStorage.setItem('mk-help-seen','1'); }catch(e){} }
+
+/* ролик «как строится карта» в справке: своя панель, без нативных controls,
+   чтобы подписи в кадре не перекрывались */
+function initHelpVideo(){
+  const box = document.getElementById('hvBox');
+  const toggle = document.getElementById('hvToggle');
+  const video = document.getElementById('hvVideo');
+  const btn = document.getElementById('hvPlay');
+  const fill = document.getElementById('hvFill');
+  const track = document.getElementById('hvTrack');
+  if (!box || !toggle || !video || !btn) return;
+
+  const ICON_PLAY = '<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M7 4.5v11l9-5.5z"/></svg>';
+  const ICON_PAUSE = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 4.5v11M13 4.5v11"/></svg>';
+  const ICON_REPLAY = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.6 6.2A6.4 6.4 0 1 0 16.4 12"/><path d="M16.2 2.6v4h-4"/></svg>';
+
+  function render(){
+    const ended = video.ended;
+    btn.innerHTML = video.paused ? (ended ? ICON_REPLAY : ICON_PLAY) : ICON_PAUSE;
+    btn.setAttribute('aria-label', video.paused ? (ended ? 'Ещё раз' : 'Пустить ролик') : 'Пауза');
+  }
+  function play(){
+    if (video.ended){ try{ video.currentTime = 0; }catch(e){} }
+    const p = video.play();
+    if (p && p.catch) p.catch(() => {});
+  }
+
+  btn.onclick = () => { video.paused ? play() : video.pause(); };
+  video.addEventListener('play', render);
+  video.addEventListener('pause', render);
+  video.addEventListener('ended', render);
+  video.addEventListener('timeupdate', () => {
+    if (!video.duration) return;
+    fill.style.width = (video.currentTime / video.duration * 100).toFixed(1) + '%';
+  });
+  if (track){
+    track.onclick = e => {
+      const r = track.getBoundingClientRect();
+      const k = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+      try{ video.currentTime = k * (video.duration || 0); }catch(err){}
+    };
+  }
+
+  toggle.onclick = () => {
+    if (box.hasAttribute('hidden')){
+      box.removeAttribute('hidden');
+      toggle.setAttribute('aria-expanded', 'true');
+      toggle.querySelector('span').textContent = 'Скрыть ролик';
+      box.scrollIntoView({ block:'nearest', behavior:'smooth' });
+      try{ video.currentTime = 0; }catch(e){}
+      play();                       // звуковой дорожки нет — браузер пустит сам
+    } else {
+      box.setAttribute('hidden', '');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.querySelector('span').textContent = 'Показать, как строится карта';
+      video.pause();
+    }
+  };
+
+  render();
+}
 
 /* ================= events ================= */
 function bind(){
@@ -3223,6 +3360,7 @@ function bind(){
   $('#btnTasks').onclick = openSide;
   $('#sideClose').onclick = closeSide;
   $('#btnLib').onclick = openLib;
+  $('#btnSave').onclick = saveToLib;
   $('#btnGuide').onclick = () => openGuide('city');
   $('#gClose').onclick = closeGuide;
   $('#gPrev').onclick = () => guideGoto(guideStep - 1);
@@ -3278,6 +3416,12 @@ function bind(){
   $('#modal').addEventListener('click', e => { if (e.target === $('#modal')) hideModal(); });
 
   document.addEventListener('keydown', e => {
+    // Ctrl/Cmd+S — сохранить карту (в любой раскладке)
+    if ((e.ctrlKey || e.metaKey) && e.code === 'KeyS'){
+      e.preventDefault();
+      if ($('#modal').hidden) saveToLib();
+      return;
+    }
     if (e.key === 'Escape'){
       if (!$('#modal').hidden){ hideModal(); return; }
       if ($('#side').classList.contains('on')){ closeSide(); return; }
