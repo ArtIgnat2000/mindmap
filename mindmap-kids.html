@@ -612,6 +612,47 @@
   .help-note{font-size:13px;line-height:1.45;color:var(--muted);margin:7px 0 0}
   body.ink .help-pic{filter:grayscale(1)}
 
+  /* ---------- help: ролик «как строится карта» ---------- */
+  .help-video{margin:12px 0 2px}
+  .help-video-toggle{
+    display:inline-flex;align-items:center;gap:8px;
+    border:1px solid var(--line-2);border-radius:var(--pill);
+    background:var(--paper);color:var(--ink);
+    padding:8px 14px;min-height:38px;
+    font-family:inherit;font-size:13.5px;font-weight:600;
+    cursor:pointer;
+    transition:background .16s var(--ease),color .16s var(--ease),border-color .16s var(--ease);
+  }
+  .help-video-toggle svg{width:16px;height:16px;flex:none;color:var(--gold-ink)}
+  .help-video-toggle:hover{background:var(--gold-soft);color:var(--gold-ink);border-color:var(--gold)}
+  .help-video-box{
+    margin-top:9px;border:1px solid var(--line);border-radius:var(--r);
+    background:var(--paper);overflow:hidden;
+  }
+  .hv-scene{display:block;width:100%;height:auto}
+  .hv-el{
+    opacity:0;transform:scale(.9);
+    transform-box:fill-box;transform-origin:center;
+    transition:opacity .32s var(--ease),transform .32s var(--ease);
+  }
+  .hv-el.show{opacity:1;transform:scale(1)}
+  .hv-bar{
+    display:flex;align-items:center;gap:10px;
+    padding:7px 10px;border-top:1px solid var(--line);background:var(--surface);
+  }
+  .hv-btn{
+    flex:none;width:32px;height:32px;padding:0;
+    border-radius:50%;border:1px solid var(--line-2);
+    background:var(--surface);color:var(--ink);cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .hv-btn:hover{background:var(--gold-soft);color:var(--gold-ink);border-color:var(--gold)}
+  .hv-btn svg{width:14px;height:14px}
+  .hv-cap{font-size:12.5px;line-height:1.35;color:var(--ink-2)}
+  @media (prefers-reduced-motion:reduce){
+    .hv-el{transition:none}
+  }
+
   /* ---------- toast & confetti ---------- */
   #toast{
     position:absolute;
@@ -3018,6 +3059,51 @@ function showHelp(){
           <p><b>Из ветки растут новые.</b></p>
         </div>
       </div>
+      <div class="help-video">
+        <button class="help-video-toggle" id="hvToggle" aria-expanded="false" aria-controls="hvBox">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.2"/><path d="M8.2 7.2v5.6l4.6-2.8z" fill="currentColor" stroke="none"/></svg>
+          <span>Показать, как строится карта</span>
+        </button>
+        <div class="help-video-box" id="hvBox" hidden>
+          <svg class="hv-scene" viewBox="0 0 340 190" role="img" aria-label="Ролик: в центре появляется главная мысль, от неё растут ветки, от веток — новые идеи">
+            <!-- 1. центр -->
+            <g class="hv-el" data-step="1">
+              <rect x="128" y="79" width="84" height="32" rx="16" fill="#20344b"/>
+              <text x="170" y="99" text-anchor="middle" font-size="10" font-weight="700" fill="#f8f5ed">Мой город</text>
+            </g>
+            <!-- 2. ветки -->
+            <g class="hv-el" data-step="2">
+              <g stroke="#c4beb0" stroke-width="1.8" stroke-linecap="round">
+                <path d="M128 86 90 56M212 86 250 56M128 96 90 134M212 96 250 134"/>
+              </g>
+              <rect x="26" y="40" width="64" height="24" rx="12" fill="#fffefa" stroke="#ef4444" stroke-width="2"/>
+              <text x="58" y="56" text-anchor="middle" font-size="9" font-weight="700" fill="#33495f">История</text>
+              <rect x="250" y="40" width="64" height="24" rx="12" fill="#fffefa" stroke="#3b82f6" stroke-width="2"/>
+              <text x="282" y="56" text-anchor="middle" font-size="9" font-weight="700" fill="#33495f">Ремёсла</text>
+              <rect x="26" y="126" width="64" height="24" rx="12" fill="#fffefa" stroke="#10b981" stroke-width="2"/>
+              <text x="58" y="142" text-anchor="middle" font-size="9" font-weight="700" fill="#33495f">Парки</text>
+              <rect x="250" y="126" width="64" height="24" rx="12" fill="#fffefa" stroke="#a855f7" stroke-width="2"/>
+              <text x="282" y="142" text-anchor="middle" font-size="9" font-weight="700" fill="#33495f">Люди</text>
+            </g>
+            <!-- 3. подветки -->
+            <g class="hv-el" data-step="3">
+              <g stroke="#d8d3c6" stroke-width="1.5" stroke-linecap="round">
+                <path d="M48 40 44 32M82 40 86 32M258 40 254 32M292 40 296 32M48 150 44 158M82 150 86 158M258 150 254 158M292 150 296 158"/>
+              </g>
+              <circle cx="44" cy="26" r="5" fill="#ef4444"/><circle cx="86" cy="26" r="5" fill="#ef4444"/>
+              <circle cx="254" cy="26" r="5" fill="#3b82f6"/><circle cx="296" cy="26" r="5" fill="#3b82f6"/>
+              <circle cx="44" cy="164" r="5" fill="#10b981"/><circle cx="86" cy="164" r="5" fill="#10b981"/>
+              <circle cx="254" cy="164" r="5" fill="#a855f7"/><circle cx="296" cy="164" r="5" fill="#a855f7"/>
+            </g>
+          </svg>
+          <div class="hv-bar">
+            <button class="hv-btn" id="hvPlay" aria-label="Пустить ролик">
+              <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M7 4.5v11l9-5.5z"/></svg>
+            </button>
+            <span class="hv-cap" id="hvCap">Главная мысль — в центре</span>
+          </div>
+        </div>
+      </div>
       <h3>Три правила</h3>
       <ul class="help-rules">
         <li>Одна мысль — одна фраза</li>
@@ -3047,8 +3133,76 @@ function showHelp(){
       <p class="help-note">Карта сохраняется сама. «Сохранить» — с именем, «Карты» — открыть. «Все карты файлом» — перенести на другой компьютер.</p>`,
     onOk(){ showHelpSeen(); return true; }
   });
+  initHelpVideo();
 }
 function showHelpSeen(){ try{ localStorage.setItem('mk-help-seen','1'); }catch(e){} }
+
+/* ролик «как строится карта» в справке: центр → ветки → подветки */
+function initHelpVideo(){
+  const box = document.getElementById('hvBox');
+  const toggle = document.getElementById('hvToggle');
+  const btn = document.getElementById('hvPlay');
+  const cap = document.getElementById('hvCap');
+  if (!box || !toggle || !btn || !cap) return;
+
+  const ICON_PLAY = '<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M7 4.5v11l9-5.5z"/></svg>';
+  const ICON_PAUSE = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 4.5v11M13 4.5v11"/></svg>';
+  const ICON_REPLAY = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.6 6.2A6.4 6.4 0 1 0 16.4 12"/><path d="M16.2 2.6v4h-4"/></svg>';
+  const CAPS = ['Главная мысль — в центре', 'От неё растут ветки', 'Из веток — новые идеи', 'Готово: карта собрана'];
+  const reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  let step = 0, timer = null, playing = false;
+
+  function render(){
+    box.querySelectorAll('.hv-el').forEach(el => {
+      el.classList.toggle('show', Number(el.dataset.step) <= step);
+    });
+    cap.textContent = CAPS[Math.min(step, CAPS.length - 1)];
+    const done = step >= 3;
+    btn.innerHTML = playing ? ICON_PAUSE : (done ? ICON_REPLAY : ICON_PLAY);
+    btn.setAttribute('aria-label', playing ? 'Пауза' : (done ? 'Ещё раз' : 'Пустить ролик'));
+  }
+  function stop(){ playing = false; clearTimeout(timer); timer = null; }
+  function tick(){
+    if (!box.isConnected){ stop(); return; }   // справку закрыли и открыли заново
+    if (step >= 3){ stop(); render(); return; }
+    step++;
+    render();
+    timer = setTimeout(tick, 1000);
+  }
+  function play(){
+    clearTimeout(timer);
+    if (step >= 3) step = 0;
+    playing = true;
+    step = Math.max(step, 1);
+    render();
+    timer = setTimeout(tick, 1000);
+  }
+
+  btn.onclick = () => {
+    if (playing){ stop(); render(); } else { play(); }
+  };
+
+  toggle.onclick = () => {
+    if (box.hasAttribute('hidden')){
+      box.removeAttribute('hidden');
+      toggle.setAttribute('aria-expanded', 'true');
+      toggle.querySelector('span').textContent = 'Скрыть ролик';
+      box.scrollIntoView({ block:'nearest', behavior: reduce ? 'auto' : 'smooth' });
+      // каждый раз раскрываем — ролик начинается сначала
+      if (reduce){ step = 3; render(); }
+      else { step = 0; play(); }
+    } else {
+      box.setAttribute('hidden', '');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.querySelector('span').textContent = 'Показать, как строится карта';
+      stop();
+    }
+  };
+
+  if (reduce) step = 3;
+  render();
+}
 
 /* ================= events ================= */
 function bind(){
